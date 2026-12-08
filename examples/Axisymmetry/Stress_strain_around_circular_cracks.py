@@ -46,7 +46,7 @@ a = 0.04
 # line of observation points
 
 rr =np.linspace(0.00001,3*a,1000)
-z_obs = 0.015
+z_obs = 0.1
 
 #2d grid of points
 x = np.linspace(-3*a,3*a,100)
@@ -62,6 +62,7 @@ sxx,syy,szz,sxy,sxz,syz  =stresses_shear_penny_shaped(xy[:,0],xy[:,1],z_obs,a=a,
 #plt.plot(rr,sxx,label='sxx')
 #plt.title(' Load over a finite patch )')
 
+#%%
 allStress= np.array([sxx,syy,szz,sxy,sxz,syz])
 
 allStrain=allStress
@@ -73,6 +74,7 @@ for i in range(len(xy[:,0])):
 # plt.title('Eps_xx (micro-strain) - circular crack under shear ct loading')
 
 Z=allStrain[0,:].reshape(xx.shape)*1e6
+
 
 
 # This custom formatter removes trailing zeros, e.g. "1.0" becomes "1", and
@@ -95,6 +97,7 @@ plt.plot(xy[:,0],allStrain[0,:]*1e6,'b',label='exx')
 plt.title('Circular crack under constant shear loading')
 plt.xlabel('x (m)')
 plt.ylabel('$\epsilon_{xx}$ (micro-strain)')
+plt.ylim(-1,1)
 
 #%% plot for different x
 
@@ -119,7 +122,7 @@ plt.title('$\epsilon_{xx}$ (micro-strain) - circular crack under tensile ct load
 
 #%%%% TENSILE loading 
 ct_tens = ct_shear
-
+z_obs = 0.006
 sxx,syy,szz,sxy,sxz,syz  =stresses_tensile_penny_shaped(rr*1,rr*0.,z_obs,a=a,sig=ct_tens,G=G,nu=nu)
 
 # # %%
@@ -134,6 +137,7 @@ for i in range(len(rr)):
 
 plt.plot(rr,allStrain[0,:]*1e6,label='exx')
 plt.title('Eps_xx (micro-strain) - circular crack under tensile ct loading')
+plt.ylim(-50,50)
 
 
 # %%
