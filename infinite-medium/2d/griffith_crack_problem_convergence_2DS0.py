@@ -2,9 +2,9 @@
 import sys
 import os
 
+import bigwham4py as bw
 from bigwham4py import BEMatrix
 import numpy as np
-from scipy.sparse.linalg import gmres
 
 from bwtutorials.solutions.griffith_crack import width_griffith
 
@@ -27,24 +27,26 @@ def solveGriffith(nelts,a=1,kernel = "2DS0-H"):
     eps_aca=1.e-5
     elas_prop = np.array([E, nu])
     h = BEMatrix(kernel, coor, conn, elas_prop, max_leaf_size, eta, eps_aca)
-    t = np.ones(h.shape[0])
-    t[0::2] = 0.
-    jac_prec =h.H_jacobi_prec()
-    jac_ilu= h.H_ILU_prec()
-    d = gmres(h, t,M=jac_ilu,rtol=1e-6)[0]
+    # right-hand side -T^inf for a unit remote tension sigma_22^inf = 1 (DD = u+ - u-, opening positive):
+    # element normal n = +e2, local components (shear, normal) at each collocation point
+    t = np.zeros(h.shape[0])
+    t[1::2] = -1.
+    # GMRES with an ILU decomposition of the full blocks as preconditioner
+    d, info = bw.solve(h, t, method="gmres", M="ilu", rtol=1e-6)
+    assert info.converged
     dd = d.reshape((-1, 2))
     col_pts = h.getMeshCollocationPoints()
     x_coor_=col_pts[:,0]
     # Crack opening displacement discontinuity from analytical solution 
-    # note that 2DP1 segment have their solution at nodes.... 
-    # note that 2DP1 segment have displacement disconinuity at element vertex for each element
+    # note that 2DS1 segment have their solution at nodes.... 
+    # note that 2DS1 segment have displacement disconinuity at element vertex for each element
     if (kernel =="2DS1-H"):
         x_coor_ = np.ones(2*nelts)
         for e in range(nelts):
             x_coor_[e*2:e*2+2]=coor1D[conn[e]]
     
     w_true=width_griffith(x_coor_,a=1,sig=1,G=1,nu=0.25)
-    rmse = np.sqrt((np.sum(dd[:,1]-w_true)**2)/(w_true.size))
+    rmse = np.sqrt(np.sum((dd[:,1]-w_true)**2)/(w_true.size))
     l2rel = (np.linalg.norm((dd[:,1]-w_true)))/(np.linalg.norm(w_true))
     return col_pts,dd,w_true,rmse,l2rel 
 
@@ -56,7 +58,8 @@ import matplotlib.pyplot as plt
 plt.plot(col_pts[:, 0], dd_sol[:,1], "-*")
 plt.plot(col_pts[:, 0], w_true, "-r*")
 
-rmse = np.sqrt((np.sum(dd_sol[:,1]-w_true)**2)/(w_true.size))
+rmse = np.sqrt(np.sum((dd_sol[:,1]-w_true)**2)/(w_true.size))
+print(f"30 elements: RMSE {rmse:.2e}, relative L2 error {l2rel:.2e}")
 
 
 # %%
@@ -72,6 +75,9 @@ for n in list_nelts:
 # computing the rate of convergence
 beta_rmse = [1 * np.log(rmse[i]/rmse[i-1])/np.log(list_nelts[i-1]/list_nelts[i]) for i in range(2,list_nelts.size-1)]
 beta_l2 = [1 * np.log(l2_rel[i]/l2_rel[i-1])/np.log(list_nelts[i-1]/list_nelts[i]) for i in range(2,list_nelts.size-1)]
+for n, e_rmse, e_l2 in zip(list_nelts, rmse, l2_rel):
+    print(f"N = {n:5d}: RMSE {e_rmse:.2e}, relative L2 error {e_l2:.2e}")
+print("local rates, RMSE:", np.round(beta_rmse, 2), "; L2:", np.round(beta_l2, 2))
 
 # %%
 plt.loglog(list_nelts, rmse, "-*")
