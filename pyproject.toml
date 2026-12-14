@@ -17,7 +17,6 @@ dependencies = [
   "ipykernel",
   "ghp-import",
   "gmsh",
-  "pygmsh",
 ]
 
 [build-system]
@@ -34,3 +33,10 @@ dev = ["pytest", "jupyterlab"]
 # BigWham 2.0 from the local checkout (branch dev) until it is tagged.
 # After a change in BigWham: uv sync --reinstall-package bigwham4py
 bigwham4py = { path = "../BigWham_dev" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "notebooks: execute every notebook of the book (slow, about two minutes)",
+]
+filterwarnings = ["ignore::RuntimeWarning:bwtutorials.solutions"]
