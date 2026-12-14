@@ -16,20 +16,21 @@ kernelspec:
 Plane-Elasticity example - using segment element with constant displacement discontinuity elements (kernel '2DS0-H').
 
 We investigate the case of cohesive crack with a rectangular (Dugdale/Barenblatt type) traction separation law under uniform remote tension $\sigma_A$. 
-The corresponding normal traction for the BCSD crack is given as
+The crack lies on $-c \leq x \leq c$, with the normal $\mathbf{n}=\mathbf{e}_2$, and we use the sign convention of BigWham (version 2.0 on): the displacement discontinuity $\Delta u_i = u_i^+ - u_i^-$ is positive in opening, and the traction $T_n = \sigma_{22}$ is positive in tension. The faces are free of traction for $|x| < a$, while in the cohesive zone $a < |x| \leq c$ the cohesive stress $\sigma_c$ holds them together (a tensile traction $T_n = \sigma_c$ on the faces). The total traction is the sum of the remote one, $\sigma_A$, and of the one induced by the displacement discontinuity, $\mathbb{E}_H \cdot \Delta\mathbf{u}$; the latter is thus
 $$
-T_n(x) =
+(\mathbb{E}_H \cdot \Delta\mathbf{u})_n(x) =
     \begin{cases}
-        \sigma_A & \text{if } x \leq |a|\\
-        \sigma_A-\sigma_c & \text{if } |c| \geq x > |a|
+        -\sigma_A & \text{if } |x| \leq a\\
+        \sigma_c-\sigma_A & \text{if } a < |x| \leq c
     \end{cases}
 $$
 with $ \sigma_c$ the peak tensile strength, and $c-a$ the cohesive zone length.
 
-The corresponding normal displacement discontinuity solution  is given as seen in Weertman (1996), 
+The corresponding normal displacement discontinuity (opening) solution is given as seen in Weertman (1996), 
 $$
-d_n(x) = {2 (1-\nu) \sigma_c \over \pi G} \{ x \ln \big| {x\sqrt{c^2 - a^2} + a\sqrt{c^2 - x^2} \over x\sqrt{c^2 - a^2} - a\sqrt{c^2 - x^2}} \big| - a \ln \big| {\sqrt{c^2 - a^2} + \sqrt{c^2 - x^2} \over \sqrt{c^2 - a^2} - \sqrt{c^2 - x^2}} \big| \}
+\Delta u_n(x) = {2 (1-\nu) \sigma_c \over \pi G} \{ a \ln \big| {\sqrt{c^2 - a^2} + \sqrt{c^2 - x^2} \over \sqrt{c^2 - a^2} - \sqrt{c^2 - x^2}} \big| - x \ln \big| {x\sqrt{c^2 - a^2} + a\sqrt{c^2 - x^2} \over x\sqrt{c^2 - a^2} - a\sqrt{c^2 - x^2}} \big| \}
 $$
+The length of the cohesive zone follows from the condition that the stress is finite at $x=\pm c$: $c = a / \cos\left(\pi \sigma_A / (2 \sigma_c)\right)$.
 
 ```{code-cell} ipython3
 import numpy as np
@@ -130,12 +131,6 @@ plt.ylim([0, 2])
 ```
 
 ```{code-cell} ipython3
-t_anal = np.zeros(col_pts.shape)
-t_anal[:, 1] = -ct_pressure
-for i in range(len(t_anal)):
-    if abs(col_pts[i][0])>=a:
-        t_anal[i][1] = -pz_pressure
-
 plt.plot(col_pts[:, 0], t.reshape(-1, 2)[:, 1], ".")
 plt.plot(col_pts[:, 0], t_anal[:, 1])
 
@@ -147,7 +142,13 @@ plt.ylabel("Traction")
 
 print("Calculated pressure between x = -", a , " and +", a , "is = ", t[101])
 print("Calculated pressure between |x| = ", a , " and ", c , " is = ", t[1])
+
+err_t = np.abs(t.reshape(-1, 2)[:, 1] - t_anal[:, 1]) / sig_C
+near_a = np.abs(np.abs(col_pts[:, 0]) - a) < 2 * (2 * c / nelts)  # the two elements on each side of |x| = a
+print(f"max error on the normal traction / sigma_c: {err_t.max():.2e} (all elements), {err_t[~near_a].max():.2e} (away from |x| = a)")
 ```
+
+The traction computed from the exact opening matches the analytical one, $-\sigma_A$ on the open part of the crack and $\sigma_c-\sigma_A$ in the cohesive zone: the error is about 0.3 % of $\sigma_c$ away from the ends of the open part. It is larger, about 7 % of $\sigma_c$, on the elements next to $|x|=a$, where the cohesive traction jumps and the slope of the opening is logarithmically singular.
 
 # Prescribing tractions and solving for the displacement discontinuities
 
@@ -172,8 +173,8 @@ from scipy.sparse.linalg import gmres
 u, info = gmres(hmat, hmat.convert_to_local(trac.flatten()))
 dd_calc = hmat.convert_to_global(u)
 
-info
-dd_calc_norm = dd_calc/(a*pre_fac)
+print("GMRES info:", info)
+dd_calc_norm = dd_calc/(-a*pre_fac)  # opening scaled by 2 (1-nu) sigma_c a / (pi G)
 
 pzl2 = np.sqrt(c**2 - a**2)
 x_pzl2 = col_pts[:, 0]*pzl2
@@ -185,13 +186,19 @@ dd[:, 1] = -(col_pts[:, 0]*np.log(abs((x_pzl2 + a_ctzl2)/(x_pzl2 - a_ctzl2))) - 
 plt.figure()
 plt.title("Displacement discontinuity solution")
 plt.xlabel("Position along crack")
-plt.ylabel("$d_n$")
+plt.ylabel("$\\Delta u_n$ (scaled)")
 #plt.plot(np.linalg.norm(col_pts, axis=1), dd_calc.reshape(-1, 2), ".k")
 plt.plot(col_pts[:, 0], dd_calc_norm.reshape(-1, 2)[:, 1], ".")
 plt.plot(col_pts[:, 0], dd.reshape(-1, 2)[:, 1])
 plt.legend(["BigWham", "Analytical"])
 #plt.ylim([-0.01, 0.01])
+
+err_dd = np.abs(dd_calc_norm.reshape(-1, 2)[:, 1] - dd[:, 1])
+print(f"max error on the opening / max opening: {err_dd.max() / dd[:, 1].max():.2e}")
+print(f"L2 relative error on the opening: {np.linalg.norm(dd_calc_norm.reshape(-1, 2)[:, 1] - dd[:, 1]) / np.linalg.norm(dd[:, 1]):.2e}")
 ```
+
+The opening obtained with 60 elements matches the analytical solution: the error is 0.6 % of the maximum opening, and 0.25 % in the $L_2$ norm.
 
 # Convergence study with number of elements
 
@@ -237,13 +244,13 @@ for nelts in nelts_array:
         if abs(col_pts[i][0])>=a:
             t_anal[i][1] = pz_pressure
 
-    rel_err = np.linalg.norm(t - t_anal.flatten()) / t.shape[0]
+    rel_err = np.linalg.norm(t - t_anal.flatten()) / np.linalg.norm(t_anal)
     print("L2 Rel error {}".format(rel_err))
     rel_err_array.append(rel_err)
 
     '''
     info
-    dd_calc_norm = dd_calc/(a*pre_fac)
+    dd_calc_norm = dd_calc/(-a*pre_fac)
     plt.figure()
     #plt.plot(np.linalg.norm(col_pts, axis=1), dd_calc.reshape(-1, 2), ".k")
     plt.plot(col_pts[:, 0], dd_calc_norm.reshape(-1, 2)[:, 1], ".")
@@ -291,6 +298,8 @@ m, c = np.polyfit(log_h, log_rel_array, 1)
 print(m)
 print(c)
 ```
+
+The relative error on the traction, $\|\mathbf{t}-\mathbf{t}^{\text{analytical}}\|_2 / \|\mathbf{t}^{\text{analytical}}\|_2$, decreases from 0.47 with one element to $1.8 \times 10^{-3}$ with $10^5$ elements, as $h^{1/2}$ (fitted slope 0.51). The convergence is slow because the error on the elements next to $|x|=a$ does not decrease when the mesh is refined (it stays between 0.07 and 0.25 $\sigma_c$ from 10 to $10^5$ elements): only the length of the region where the error is large decreases.
 
 ```{code-cell} ipython3
 plt.figure()

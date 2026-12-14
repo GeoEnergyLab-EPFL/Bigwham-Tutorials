@@ -12,24 +12,24 @@ kernelspec:
   name: python3
 ---
 
-# 2D BCSD Crack inverse problem example (2DP1)
+# 2D BCSD Crack inverse problem example (2DS1)
 
 +++
 
-Instead of just one collocation point per element like in the case of the 2DP0 kernel, the 2DP1 kernel has 2 collocation points.
+Instead of just one collocation point per element like in the case of the 2DS0-H kernel, the 2DS1-H kernel (linear displacement discontinuity over each segment) has 2 collocation points.
 
-As before, the traction boundary conditions are specified as follows,
+As before, we use the sign convention of BigWham (version 2.0 on): the displacement discontinuity $\Delta u_i = u_i^+ - u_i^-$ is positive in opening (the crack has the normal $\mathbf{n}=\mathbf{e}_2$), and tractions are positive in tension. The faces are free of traction for $|x| < a$ and carry the cohesive (tensile) traction $\tau_F$ for $a < |x| \leq c$, so that the traction induced by the displacement discontinuity, $\mathbb{E}_H \cdot \Delta\mathbf{u}$, which balances the remote tension $\sigma_A$, is prescribed as follows,
 $$
 t(x) =
     \begin{cases}
-        -\sigma_A & \text{if } x \leq |a|\\
-        \tau_F-\sigma_A & \text{if } |c| \geq x > |a|
+        -\sigma_A & \text{if } |x| \leq a\\
+        \tau_F-\sigma_A & \text{if } a < |x| \leq c
     \end{cases}
 $$
 
-Then, the analytical displacement solution for the BCSD crack is given as seen in Weertman (1996), 
+Then, the analytical displacement solution (opening) for the BCSD crack is given as seen in Weertman (1996), 
 $$
-D(x) = {2 (1-\nu) \tau_F \over \pi G} \{ x \ln \big| {x\sqrt{c^2 - a^2} + a\sqrt{c^2 - x^2} \over x\sqrt{c^2 - a^2} - a\sqrt{c^2 - x^2}} \big| - a \ln \big| {\sqrt{c^2 - a^2} + \sqrt{c^2 - x^2} \over \sqrt{c^2 - a^2} - \sqrt{c^2 - x^2}} \big| \}
+\Delta u_n(x) = {2 (1-\nu) \tau_F \over \pi G} \{ a \ln \big| {\sqrt{c^2 - a^2} + \sqrt{c^2 - x^2} \over \sqrt{c^2 - a^2} - \sqrt{c^2 - x^2}} \big| - x \ln \big| {x\sqrt{c^2 - a^2} + a\sqrt{c^2 - x^2} \over x\sqrt{c^2 - a^2} - a\sqrt{c^2 - x^2}} \big| \}
 $$
 
 ```{code-cell} ipython3
@@ -122,8 +122,8 @@ print("Pressure between |x| = ", a , " and ", c , " is = ", pz_pressure)
 ```
 
 ```{code-cell} ipython3
-info
-dd_calc_norm = dd_calc/(a*pre_fac)
+print("GMRES info:", info)
+dd_calc_norm = dd_calc/(-a*pre_fac)  # opening scaled by 2 (1-nu) tau_F a / (pi G)
 plt.figure()
 plt.plot(col_pts[:, 0], dd_calc_norm.reshape(-1, 2)[:, 1], ".")
 
@@ -164,7 +164,7 @@ for nelts in nelts_array:
     u, info = gmres(hmat, hmat.convert_to_local(trac.flatten()))
     dd_calc = hmat.convert_to_global(u)
 
-    dd_calc_norm = dd_calc/(a*pre_fac)
+    dd_calc_norm = dd_calc/(-a*pre_fac)
 
     dd = np.zeros(col_pts.shape)
     pzl2 = np.sqrt(c**2 - a**2)
@@ -174,13 +174,13 @@ for nelts in nelts_array:
 
     dd[:, 1] = pre_fac * (col_pts[:, 0]*np.log(abs((x_pzl2 + a_ctzl2)/(x_pzl2 - a_ctzl2))) - a*np.log(abs((pzl2 + ctzl2)/(pzl2 - ctzl2))))
 
-    rel_err = np.linalg.norm(dd.flatten() - dd_calc_norm) / dd.shape[0]
+    rel_err = np.linalg.norm(dd_calc - dd.flatten()) / np.linalg.norm(dd)  # dd: analytical opening
     print("L2 Rel error {}".format(rel_err))
     rel_err_array.append(rel_err)
 
     '''
     info
-    dd_calc_norm = dd_calc/(a*pre_fac)
+    dd_calc_norm = dd_calc/(-a*pre_fac)
     plt.figure()
     #plt.plot(np.linalg.norm(col_pts, axis=1), dd_calc.reshape(-1, 2), ".k")
     plt.plot(col_pts[:, 0], dd_calc_norm.reshape(-1, 2)[:, 1], ".")
@@ -227,6 +227,8 @@ m, c = np.polyfit(log_h, log_rel_array, 1)
 print(m)
 print(c)
 ```
+
+The relative error on the opening, $\|\Delta\mathbf{u}-\Delta\mathbf{u}^{\text{analytical}}\|_2 / \|\Delta\mathbf{u}^{\text{analytical}}\|_2$, is larger than 1 with a single element, then decreases as $h$ (fitted slope 0.97): $6.1 \times 10^{-2}$ with 10 elements, $5.9 \times 10^{-3}$ with 100 elements, $6.6 \times 10^{-5}$ with $10^4$ elements. Here $c=2a$, so that $|x|=a$ falls on a node for 100 elements and more: no element straddles the jump of the prescribed traction.
 
 ```{code-cell} ipython3
 plt.figure()
