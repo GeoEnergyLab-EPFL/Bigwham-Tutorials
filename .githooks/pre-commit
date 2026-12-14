@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Pre-commit hook: keep the jupytext-paired notebooks in sync.
+#
+# The MyST Markdown file (.md) of each notebook is tracked by git; its paired
+# .ipynb (with outputs) stays local. Editors without jupytext (e.g. the VS Code
+# notebook editor) save only the .ipynb, so before each commit this hook runs
+# `jupytext --sync` on every paired notebook: the most recently modified file
+# of each pair is the source and the other one is updated.
+#
+# If the sync changes a .md file, the commit is stopped so that the change can
+# be reviewed and staged (git add), then committed again.
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+# Skip once (not advised): git commit --no-verify
+
+set -eo pipefail
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+excluded_dirs=(--exclude-dir=.git --exclude-dir=_build --exclude-dir=drafts
+               --exclude-dir=.venv --exclude-dir=.ipynb_checkpoints)
+
+# Paired MyST notebooks: .md files whose jupytext header lists ipynb in its formats.
+paired=()
+while IFS= read -r f; do
+  [ -n "$f" ] && paired+=("$f")
+done < <(grep -rlE --include='*.md' "${excluded_dirs[@]}" \
+           '^[[:space:]]*formats:.*ipynb' . 2>/dev/null | sed 's|^\./||' | sort)
+
+# Local notebooks not paired with a .md (and not tracked by git): warn only.
+while IFS= read -r nb; do
+  [ -z "$nb" ] && continue
+  if [ ! -f "${nb%.ipynb}.md" ] && ! git ls-files --error-unmatch "$nb" >/dev/null 2>&1; then
+    echo "pre-commit: warning: $nb has no paired .md and will not be committed." >&2
+    echo "            Pair it with: jupytext --set-formats ipynb,md:myst $nb" >&2
+  fi
+done < <(find . \( -name .git -o -name _build -o -name drafts -o -name .venv \
+                   -o -name .ipynb_checkpoints \) -prune -o -name '*.ipynb' -print \
+           | sed 's|^\./||' | sort)
+
+if [ ${#paired[@]} -eq 0 ]; then
+  exit 0
+fi
+
+# jupytext from the project environment first, then from the PATH.
+if [ -x "$root/.venv/bin/jupytext" ]; then
+  jupytext="$root/.venv/bin/jupytext"
+elif command -v jupytext >/dev/null 2>&1; then
+  jupytext=$(command -v jupytext)
+else
+  echo "pre-commit: jupytext not found (looked in .venv/bin and on the PATH)." >&2
+  echo "            Set up the environment (uv sync) or install jupytext." >&2
+  exit 1
+fi
+
+before=$(git hash-object -- "${paired[@]}")
+"$jupytext" --sync --quiet -- "${paired[@]}"
+after=$(git hash-object -- "${paired[@]}")
+
+if [ "$before" != "$after" ]; then
+  echo "pre-commit: jupytext updated these notebooks from their .ipynb:" >&2
+  i=0
+  while IFS= read -r h; do
+    old=$(printf '%s\n' "$before" | sed -n "$((i + 1))p")
+    [ "$h" != "$old" ] && echo "    ${paired[$i]}" >&2
+    i=$((i + 1))
+  done <<< "$after"
+  echo "Review them (git diff), stage them (git add) and commit again." >&2
+  exit 1
+fi
+
+exit 0

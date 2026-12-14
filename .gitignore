@@ -46,3 +46,7 @@ dist
 
 # Sphinx
 _build
+.ipynb_checkpoints/
+
+# Local drafts, never committed (see CLAUDE.md)
+drafts/

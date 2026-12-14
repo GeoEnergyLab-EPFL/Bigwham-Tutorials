@@ -1,0 +1,199 @@
+# Bigwham-Tutorials: plan
+
+Last update: 2026-12-14.
+
+This repository is a Jupyter Book of worked examples of `bigwham4py`, the
+Python package of [BigWham](https://github.com/GeoEnergyLab-EPFL/BigWham).
+BigWham 2.0 (branch `dev`, release in preparation) changes the sign of the
+displacement discontinuity, the kernel table and the Python API, and adds
+layers to solve problems (`bw.solve`, `ElasticSystem`, `bw.fracture`,
+`bw.mesh`). The tutorials are moved to 2.0 first (step A), then reorganised
+around the new layers (step B), then extended (step C).
+
+This file replaces the roadmap of `examples/Examples.md`.
+
+## Decisions
+
+| Topic | Decision |
+|---|---|
+| Order of work | Step A (port the existing examples to 2.0) before any restructuring or new example |
+| Notebook format | MyST Markdown notebooks (`.md`, `{code-cell}` blocks), paired with a local `.ipynb` by jupytext. Only the `.md` is committed; outputs are never committed |
+| Sync of the pairs | Git pre-commit hook `.githooks/pre-commit` (`jupytext --sync` on every paired notebook; stops the commit if a `.md` changed). Enabled per clone with `git config core.hooksPath .githooks` |
+| Book build | Locally, on a Mac, with execution of the notebooks (cached); published to the `gh-pages` branch |
+| Drafts | Local folder `drafts/`, ignored by git: examples under development or kept unpublished. Nothing unpublished is ever pushed (the repository is public) |
+| Folder layout | By problem type first, then dimension (below) |
+
+## Repository layout (target)
+
+```
+Bigwham-Tutorials/
+├── PLAN.md, CLAUDE.md, README.md, CITATION.cff, CONTRIBUTORS.md
+├── pyproject.toml            # uv environment: bigwham4py, jupyter-book, jupytext, matplotlib, meshio, pytest
+├── _config.yml, _toc.yml     # Jupyter Book configuration and table of contents
+├── intro.md                  # (from frontmatter.md)
+├── install.md                # installing bigwham4py and this environment
+├── conventions.md            # sign of the DD, local frames, kernel names and types
+├── getting-started/          # first steps (BEMatrix + bw.solve), fields at points, preconditioners, save / load
+├── infinite-medium/
+│   ├── 2d/                   # Griffith, arc, Dugdale, finite dislocation, S0 vs S1, simplified 3D
+│   ├── 3d/                   # penny-shaped (T0, R0), blade, elliptical, dislocation checks
+│   └── axisymmetric/
+├── half-space/               # cracks and dislocations near a free surface, Okada
+├── bounded-bodies/
+│   ├── 2d/                   # ElasticSystem: Kirsch, Lamé, uniaxial pull, mixed conditions
+│   └── 3d/
+├── bounded-bodies-cracks/
+│   ├── 2d/                   # centre-crack specimen, crack from a hole, DENT, three-point bending
+│   └── 3d/                   # penny-shaped crack in a cube, crack and borehole
+├── performance/              # H-matrix scaling, threads
+├── src/bwtutorials/          # analytical solutions (from solutions/), mesh and plotting helpers
+├── tests/                    # pytest: the analytical solutions, and every notebook runs
+├── references.bib
+└── drafts/                   # local only, ignored by git
+```
+
+The folders are also the parts of the book (`_toc.yml`).
+
+## Step A: port the existing examples to bigwham4py 2.0
+
+### A0. Environment
+- [ ] `pyproject.toml` and `uv.lock`: `bigwham4py` built from the local
+      `~/Codes/BigWham_dev` (uv path source) until 2.0 is tagged, then from the
+      tag; `jupyter-book<2` (Jupyter Book 2 is a different tool, see the open
+      questions); `jupytext`, `ipykernel`, `ghp-import`, `matplotlib`, `scipy`, `meshio`,
+      `pytest`.
+- [ ] `.gitignore`: remove the rules that would hide needed files: `**/src`
+      (the helper package), `**/include`, `*.json`, `*.msh` (gmsh meshes);
+      add `*.ipynb` once every notebook is converted (A2).
+
+### A1. Tooling
+- [x] Pre-commit hook `.githooks/pre-commit` (tested: unpaired notebook,
+      edit of the `.ipynb`, edit of the `.md` keeping the outputs, fresh clone,
+      `drafts/` skipped).
+- [x] `drafts/` ignored by git.
+- [x] `CLAUDE.md`: choices and workflows.
+
+### A2. Conversion (no change of content)
+- [ ] Move each file to its folder (table below) with `git mv`.
+- [ ] `jupytext --set-formats ipynb,md:myst` on every notebook; commit the
+      `.md`; `git rm --cached` the `.ipynb`; add `*.ipynb` to `.gitignore`.
+- [ ] Python scripts (`*.py` examples): convert to MyST notebooks, or fold into
+      the notebook they duplicate (decided file by file).
+- [ ] `solutions/` → `src/bwtutorials/solutions/`; notebooks import from
+      `bwtutorials` instead of changing `sys.path` or using `os.getcwd()`.
+
+### A3. Port, notebook by notebook
+For each notebook: run it with bigwham4py 2.0, then
+- the sign: DD = u⁺ − u⁻ (opening positive), `H·DD = −(τ, p)` for a crack
+  with face pressure p and shear τ; every DD, displacement and stress of the
+  former results changes sign: remove the sign fixes against the analytical
+  solutions;
+- `H_ILU_prec` / `H_jacobi_prec` (deprecated) → `bw.solve(H, t, M="ilu")`
+  or `H.ilu_preconditioner()`;
+- kernel names that no longer exist (`2DP0-H`, `Axi3DP0-H`: probably the
+  former names of `2DS0-H` and `Axi3DS0-H`, to be checked);
+- the comparison with the analytical solution still holds, with its error
+  stated in the text.
+
+| Current file | Target folder | Specific changes |
+|---|---|---|
+| `2d/bigwham_first_steps_griffith` | `getting-started/` | `H_ILU_prec` |
+| `2d/displacements_stresses_griffith_crack_2DS0` | `getting-started/` | sign of fields |
+| `2d/bigwham_hmat_computational_scaling_griffith` | `performance/` | |
+| `3d/penny_shaped_crack_threading_timing` | `performance/` | `H_ILU_prec` |
+| `2d/Arc_crack_isotropic_tension` | `infinite-medium/2d/` | `H_ILU_prec`; file name case (the TOC said `arc_...`) |
+| `2d/Dugdale_crack_2DS0`, `_2DS1` | `infinite-medium/2d/` | sign of the cohesive law in the iterations (`matvec`) |
+| `2d/Dugdale_crack_force_bc_2DS0`, `_2DS1` | `infinite-medium/2d/` | `2DP0-H` |
+| `2d/displacements_stresses_griffith_crack_2DS1` | `infinite-medium/2d/` | 2DS1 stresses at points were wrong for inclined segments before 2.0 |
+| `2d/finite_dislocation_2d` | `infinite-medium/2d/` | |
+| `2d/griffith_crack_non_uniform_mesh_S0_vs_S1` | `infinite-medium/2d/` | `H_ILU_prec` |
+| `2d/griffith_crack_problem_convergence_S0_vs_S1` | `infinite-medium/2d/` | `H_ILU_prec` |
+| `2d/griffith_crack_problem_convergence_2DS0.py` | `infinite-medium/2d/` | script; overlaps the S0 vs S1 notebook |
+| `2d/griffith_crack_problem_S3DP0.py` | `infinite-medium/2d/` | script; `S3DS0-H` |
+| `3d/penny_shaped_crack_tensile_T0`, `_R0` | `infinite-medium/3d/` | `H_ILU_prec` |
+| `3d/displacements_stresses_penny_shaped_crack_tensile` | `infinite-medium/3d/` | sign of fields |
+| `3d/blade_crack_tensile_T0` | `infinite-medium/3d/` | `H_ILU_prec` |
+| `3d/triangular_dislocation_T0_fs_checks` | `infinite-medium/3d/` | sign of fields |
+| `Axisymmetry/*` (4 notebooks, 1 script) | `infinite-medium/axisymmetric/` | `Axi3DP0-H`, `H_ILU_prec` |
+| `3d/half_space_deep_penny_shaped_crack_tensile_T0` | `half-space/` | frame of `HS-3DT0` elements is now that of `3DT0` (not strike / dip / normal) |
+| `2d/uniaxial_pull_2d` | `bounded-bodies/2d/` | `2DP0-H`; compare with `ElasticSystem` in step B |
+
+### A4. Book
+- [ ] `_toc.yml` with the new paths; every notebook listed or deliberately left out.
+- [ ] `_config.yml`: `execute_notebooks: cache`, timeout for the 3D examples.
+- [ ] Check that Jupyter Book 1 builds only the `.md` of each pair (the paired
+      `.ipynb` has the same document name; `only_build_toc_files: true` should
+      exclude it).
+- [ ] Full build without warnings, then publish.
+
+## Step B: reorganise around the bigwham4py 2.0 layers
+
+- [ ] `conventions.md`: DD sign, local frames, components, kernel names and
+      types (from `docs/kernel_conventions.md` of BigWham).
+- [ ] `getting-started/`: `BEMatrix` + `bw.solve` + preconditioners;
+      tip correction and `stress_intensity_factors`; fields at points
+      (`compute_displacements`, `compute_stresses`, displacement gradients);
+      `BEMatrix.save` / `load`; `list_kernels()`.
+- [ ] `bw.mesh`: reading gmsh meshes, orientation checks (one notebook,
+      reused by the bounded-body examples).
+- [ ] `tests/`: pytest checks of `bwtutorials.solutions`, and a test that
+      executes every notebook (catches API changes of bigwham4py).
+
+## Step C: new examples
+
+Status: TBD to do, TBF exists elsewhere and to be finished, (B…) a BigWham
+benchmark (`BigWham_dev/benchmarks/`) to start from.
+
+### infinite-medium/2d
+- Star cracks under remote isotropic tension, SIF [TBD, translate Mathematica scripts]
+- Crack under a linear tensile stress gradient (Weertman pulse) [TBD]
+- Dugdale crack, unstructured mesh, S0 vs S1 [TBD]
+
+### infinite-medium/3d
+- Penny-shaped crack, mode II/III, with convergence [TBD] (C2)
+- Elliptical crack under remote tension [TBD] (C3)
+- Penny-shaped crack T6 vs T0 [TBD]; under torsion, T6 vs T0 [TBD]
+- Dugdale-Barenblatt penny-shaped crack [TBD]
+- Bowl-shaped crack under remote tension [TBF]
+- 3D star cracks, long in one direction, against 2D [TBD]
+
+### half-space
+- Okada: displacements and strains at the surface due to a rectangular
+  dislocation [TBD] (moved from the BigWham benchmarks, H1)
+- Penny-shaped crack parallel to the free surface, depth study [TBD]
+- Spherical cavity in a half space against Mogi [TBD] (F5)
+
+### bounded-bodies/2d
+- Circular cavity in an unbounded medium, anisotropic far field and internal
+  pressure (Kirsch) [TBF, abhijeet] (B3)
+- Rectangle under tension [TBF]
+- Hollow cylinder with internal pressure (Lamé) [TBD]
+- Kelvin solution on a disk, every type of boundary data [TBD] (B1)
+- A geometry with mixed conditions against FEM [TBD]
+
+### bounded-bodies/3d
+- Spherical cavity in an unbounded medium [TBD] (F2)
+- Block under uniaxial tension with rollers (quarter model) [TBF] (F6)
+- Kelvin solution on a sphere [TBD] (F1)
+
+### bounded-bodies-cracks/2d
+- Crack in a square with Westergaard data [TBD] (B5)
+- Crack from a pressurised hole in an unbounded medium [TBF, abhijeet]
+- Centre-crack specimen under uniaxial tension (Tada, part II 2.1) [TBD]
+- Double edge notch specimen (Tada, part II 2.6) [TBD]
+- Three-point bending [TBD]
+
+### bounded-bodies-cracks/3d
+- Penny-shaped crack under internal pressure in a finite cube [TBD] (X1)
+- Penny-shaped crack intersecting a borehole [TBD]
+- Saw-cut cylindrical sample [TBD]
+
+## Open questions
+
+- Jupyter Book 1 or 2. The repository uses Jupyter Book 1 (`_toc.yml`,
+  Sphinx). Jupyter Book 2 is a different tool (built on MyST-MD, configured by
+  `myst.yml`); both read MyST Markdown notebooks, so the move can be made
+  later. Until then `jupyter-book` is pinned below 2.
+- How the book's environment gets `bigwham4py` once 2.0 is released: a git
+  tag of BigWham, or a wheel.
+- `examples/Examples.md`: delete once this plan is agreed.
