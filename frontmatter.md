@@ -8,17 +8,20 @@ This jupyter book provides tutorials & a number of examples for the solution of 
 
 
 ```{important}
-These tutorials comply with `bigwham` v.0.2.0
+These tutorials use `bigwham4py` 2.0 (BigWham, branch `dev` until its release). Version 2.0 changed the sign of the displacement discontinuity: $\Delta u = u^+ - u^-$, positive in opening, for every kernel. See [Conventions](conventions.md) before porting a script written for BigWham 1.x.
 ```
 
 ## Introduction 
 
-This book is organized in the following different parts.
+This book is organized in the following parts.
 
-1. First steps with BigWham 
-2. Two-dimensional examples 
-3. Three dimensional examples 
+1. Starting with BigWham: first steps, solvers and preconditioners, crack tips and stress intensity factors, the `BEMatrix` object, meshes
+2. Cracks and dislocations in an infinite medium, in 2D, in 3D and with axisymmetry
+3. Cracks in a half space
+4. Bodies with a boundary (`ElasticSystem`)
+5. Performance of the hierarchical matrices
 
+Every example compares the numerical solution with a reference (closed-form solution, published result or converged solution) and states the error. [Installing](install.md) explains how to install `bigwham4py` and run the notebooks.
 
 ## Citing
 
