@@ -28,6 +28,7 @@ import sys
 import os
 import numpy as np
 
+import bigwham4py as bw
 from bigwham4py import BEMatrix
 ```
 
@@ -44,7 +45,7 @@ n1 = 10*1
 n2= 10*1
 nelts = n1*2 +n2*2
 
-# counter clock-wise for inner problem 
+# clockwise: the body is on the right of each segment, the element normals point outward
 coor1Dx = np.linspace(0, L1, n1+ 1)
 coor1Dy = np.linspace(0, L2, n2+ 1)
 
@@ -60,7 +61,7 @@ conn = np.append(conn,np.array([[nelts-1,0]]),axis=0)
 ```
 
 ```{code-cell} ipython3
-kernel = "2DP0-H"
+kernel = "2DS0-H"
 elas_prop = np.array([E, nu])
 eta=3.0
 max_leaf_size = 64
@@ -105,11 +106,9 @@ tractions_g[right_pts*2]=1.0  # pull along x1 (-> corresponds to local normal do
 tractions_g[left_pts*2]=-1.0  # pull along x1 (-> corresponds to localnormal dof for left side)
 
 tractions=h.convert_to_local(tractions_g)
-from scipy.sparse.linalg import gmres
-jac_prec = h.H_jacobi_prec()
-jac_ilu = h.H_ILU_prec()
-d = gmres(h, tractions,M=jac_ilu,maxiter=500,tol=1e-6,restart=500)[0] #
-dd_global = -h.convert_to_global(d).reshape((-1, 2))
+d, info = bw.solve(h, tractions, method="gmres", M="ilu", rtol=1e-6, maxiter=500, restart=500)
+print(f"converged: {info.converged}, GMRES iterations: {info.iterations}")
+dd_global = h.convert_to_global(d).reshape((-1, 2))
 
 # plot displacement w.r. to the mean (to get rif of rigit body motion)
 m1=np.mean(dd_global[:,0])
@@ -131,6 +130,10 @@ print("Analytical u_x (left)",(L1/E))
 print("num u_x (left)",np.median(dd_global[left_pts,0]-m1))
 
 print('relative error ',rel_error)
+```
+
+```{warning}
+The comparison above does not hold: the relative error is 54 % on $u_1$ (and 136 % on $u_2$ below), with BigWham 2.0 as with the versions 1.x. The vector `dd_global` is the displacement discontinuity of the boundary elements, $\Delta\mathbf{u}=\mathbf{u}^+-\mathbf{u}^-$, the $+$ side being outside the body (the element normals point outward) and the $-$ side inside: it is not the displacement $\mathbf{u}^-$ of the body, nor twice it, because the displacement field of the layer of displacement discontinuities outside the body, $\mathbf{u}^+$, does not vanish. The solution of the problem is the field of this layer inside the body, which can be computed at points inside the body with `h.compute_displacements` and `h.compute_stresses`.
 ```
 
 ```{code-cell} ipython3

@@ -33,6 +33,10 @@ with:
 
 The results from bigwham are with _bm , the others are copy/paste from the other codes with _1_fs, _2_reg, _3_nw, _4_pan
 
+The displacement discontinuity is $\Delta \mathbf{u} = \mathbf{u}^+ - \mathbf{u}^-$, the normal $\mathbf{n}$ of the element pointing from its $-$ face to its $+$ face (the sign convention of BigWham from version 2.0 on; versions 1.x used $\mathbf{u}^- - \mathbf{u}^+$). For this triangle, the local axes $(\mathbf{s}_1, \mathbf{s}_2, \mathbf{n})$ of the element (the rows of `h.get_rotation_matrix()`) are $(\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)$: $\mathbf{s}_1$ along the first edge, $\mathbf{n} \propto (\mathbf{v}_2-\mathbf{v}_1)\times(\mathbf{v}_3-\mathbf{v}_1)$. We compute the displacements and stresses due to a unit displacement discontinuity along each of these axes.
+
+The first observation point lies inside the element. BigWham (from version 2.0 on) returns NaN for a point lying on an element (a geometry error: the displacement is discontinuous there): we place this point at $x_3=10^{-9}$, just above the element, on its $+$ side, which gives the limit $x_3 \to 0^+$. (Versions 1.x shifted the observation points internally by a small distance.)
+
 ```{code-cell} ipython3
 import numpy as np
 from bigwham4py import BEMatrix
@@ -45,28 +49,29 @@ nu=0.35
 kernel = "3DT0-H"
 elas_prop = np.array([2*G*(1+nu), nu])
 
-# 4 distincts observations point (inside elemt, above, below and away on plane)
-obs_points = np.asarray([[0.3,0.3,0.],[0.3,0.3,1.],[0.3,0.3,-1.],[1.3,2.3,0.]])
+# 4 distincts observations point (inside elemt -just above it, on its + side-, above, below and away on plane)
+obs_points = np.asarray([[0.3,0.3,1e-9],[0.3,0.3,1.],[0.3,0.3,-1.],[1.3,2.3,0.]])
 
 h = BEMatrix(kernel, coor, conn, elas_prop, 32, 0., 1e-6,n_openMP_threads=8)
+print(h.get_rotation_matrix().reshape((3, 3)))   # rows: s1, s2, n
 ```
 
 ```{code-cell} ipython3
 # e_1 d
 d=np.array([1.,0.,0.])
 
-stress_bm_e1=h.compute_stresses(obs_points,-d)   # minus sign due to convention of positive dd in overlap in the inner of Bigwham....
-displ_bm_e1=h.compute_displacements(obs_points,-d)
+stress_bm_e1=h.compute_stresses(obs_points,d)
+displ_bm_e1=h.compute_displacements(obs_points,d)
 # e_2 d
 d=np.array([0.,1.,0.])
 
-stress_bm_e2=h.compute_stresses(obs_points,-d)   # minus sign due to convention of positive dd in overlap in the inner of Bigwham....
-displ_bm_e2=h.compute_displacements(obs_points,-d)
+stress_bm_e2=h.compute_stresses(obs_points,d)
+displ_bm_e2=h.compute_displacements(obs_points,d)
 # e_3 d
 d=np.array([0.,0.,1.])
 
-stress_bm_e3=h.compute_stresses(obs_points,-d)   # minus sign due to convention of positive dd in overlap in the inner of Bigwham....
-displ_bm_e3=h.compute_displacements(obs_points,-d)
+stress_bm_e3=h.compute_stresses(obs_points,d)
+displ_bm_e3=h.compute_displacements(obs_points,d)
 ```
 
 ### Compare with results from diret integration of FS mma kernels
@@ -174,6 +179,8 @@ stress_bm_point_1_e3 = from_vect_to_stress(stress_bm_e3[0])
 stress_bm_point_1_e3-stress_1_fs_e3
 ```
 
+At the points away from the element (points 2 to 4), BigWham and the direct integration agree to the digits given: the differences are at most about $2\times10^{-7}$, for the displacements and the stresses. At the first point, the direct integration was done at a small distance above the element ($x_3=10^{-5}$ for the displacements, $10^{-4}$ for the stresses), with a lower accuracy: the differences are of order $10^{-2}$.
+
 # comparison with Nikko & Walter 
 - we offset the half-space kernel to -1000 to mimick full-space conditions
 
@@ -275,6 +282,8 @@ print(from_vect_to_stress(stress_bm_e1[1]))
 print("Nikkow&Walter - stress shear e_1")
 print(from_vect_to_stress(stress_pt2_e1_nw_))
 ```
+
+The displacements of Nikkhoo & Walter at point 2 agree with BigWham to the 4 digits given, and the stresses of Pan et al. at point 2 also agree with BigWham to the 4 digits given (as do the stresses from the direct integration above). The stresses of Nikkhoo & Walter copied here do not agree with the three others, at point 1 (e.g. $\sigma_{13}=-1.249$ against $-1.434$ for a unit displacement discontinuity along $\mathbf{e}_1$) and at point 2: the origin of this difference has not been identified.
 
 ```{code-cell} ipython3
 0.0532/0.02074029

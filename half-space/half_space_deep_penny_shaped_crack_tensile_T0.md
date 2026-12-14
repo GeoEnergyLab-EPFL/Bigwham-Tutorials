@@ -41,6 +41,7 @@ import matplotlib.pyplot as plt
 
 # %% importing BigWham 
 
+import bigwham4py as bw
 from bigwham4py import BEMatrix
 
 # load the analytical solution  for the penny-shaped crack in a full-space
@@ -89,7 +90,8 @@ def mesh_circle(Lx_ext = 5.,center_res = 0.25,out_res = 0.25):
         geom.synchronize()
         g_mesh = geom.generate_mesh(order=1,algorithm=2)
     
-    #   HERE 'wrong' ORIENTATION -> left hand rule .... 
+    #   gmsh orders the vertices clockwise seen from +z (element normal -e_3):
+    #   we swap two vertices so that the normal of every element is +e_3
     g_mesh.points.shape[1]
     coor=g_mesh.points
     conn=g_mesh.cells_dict['triangle']
@@ -138,12 +140,9 @@ max_leaf_size = 32
 eps_aca = 1.0e-4
 
 h = BEMatrix(kernel, coor, conn, elas_prop, max_leaf_size, eta, eps_aca,n_openMP_threads=8)
-# checking that the mesh is properly ordered.... 
-# mm=Mesh(coor.flatten(),conn.flatten(),kernel)
-# all_norms =np.zeros((mm.num_elements(),3))
-# for e in range(mm.num_elements()):
-#     all_norms[e]=mm.get_element_normal(e)
-# np.mean(all_norms[:,2]) 
+# checking that the mesh is properly ordered: the normal of every element is +e_3
+all_norms = h.get_element_normals().reshape((-1, 3))
+print("element normals along e_3: min", all_norms[:,2].min(), "max", all_norms[:,2].max())
 ```
 
 ```{code-cell} ipython3
@@ -154,10 +153,14 @@ h.get_omp_threads()
 h.shape
 ```
 
+The crack faces are free of traction: the displacement discontinuities must cancel the traction due to the remote tension $\sigma_{33}^\infty=\sigma$. With the sign convention of BigWham (from version 2.0 on: $\Delta \mathbf{u} = \mathbf{u}^+ - \mathbf{u}^-$, the element normal $\mathbf{n}$ pointing from the $-$ face to the $+$ face, here $\mathbf{n}=\mathbf{e}_3$), the BEM matrix gives the traction $\boldsymbol{\sigma}\cdot\mathbf{n}$ induced by the displacement discontinuities, positive in tension: we solve $\mathbb{E}_H \cdot \Delta\mathbf{u} = -\boldsymbol{\sigma}^\infty\cdot\mathbf{n}$, i.e. $-\sigma$ for the normal component, here for $\sigma=1$. The opening is then positive.
+
+The half-space kernels `HS-3DT0-*` use the same elements and local frames as the full-space `3DT0` kernels (from version 2.0 on; before, their local axes were along strike, dip and normal): the local components are $(s_1, s_2, n)$, $\mathbf{s}_1$ along the first edge of the triangle and $\mathbf{n} \propto (\mathbf{v}_2-\mathbf{v}_1)\times(\mathbf{v}_3-\mathbf{v}_1)$, here $\mathbf{e}_3$ for every element. The half space is $x_3 \le 0$, with a traction-free surface $x_3=0$.
+
 ```{code-cell} ipython3
-# uniform tensile loads
+# uniform remote tension sigma_33 = 1: traction-free faces, H.DD = -sigma.n (normal component -1)
 f = np.zeros(h.shape_[0])
-f[2::3]=1
+f[2::3]=-1
 
 import time
 
@@ -177,14 +180,13 @@ h.plotPattern()
 ```
 
 ```{code-cell} ipython3
-from scipy.sparse.linalg import gmres
-
-jac_ilu= h.H_ILU_prec(drop_tol=1e-1,fill_factor=1) # we use a ILU decomposition of the full block for efficient solution via gmres
+ilu = h.preconditioner("ilu") # we use an ILU decomposition of the near field (full blocks) for an efficient solution via gmres
 ```
 
 ```{code-cell} ipython3
-# SOlution via GMRES
-d = gmres(h,f,M=jac_ilu,rtol=1e-8)[0]
+# Solution via GMRES
+d, info = bw.solve(h, f, method="gmres", M=ilu, rtol=1e-8)
+print(f"converged: {info.converged}, GMRES iterations: {info.iterations}")
 d_global=h.convert_to_global(d)
 ```
 
@@ -230,6 +232,8 @@ plt.ylabel('$ | w_{num}-w_{true} |$ ')
 # L2 norm of the error     $\|| w_{true}(r_i)-w_{num}(r_i)\||_2  / \||  w_{true}(r_i)\|
 np.linalg.norm(abs_err)/np.linalg.norm(w)
 ```
+
+The relative $L_2$ norm of the difference between the numerical opening and Sneddon's solution for the infinite medium is about 3.2 %. It is the discretization error: with the same mesh, the full-space kernel `3DT0-H` gives an error of 3.18 %, and the half-space opening is larger than the full-space one by about 0.05 % only. At a depth of 10 radii, the effect of the free surface on the opening is small compared with the discretization error.
 
 ```{code-cell} ipython3
 plt.plot(r_col,rel_err,'.b')

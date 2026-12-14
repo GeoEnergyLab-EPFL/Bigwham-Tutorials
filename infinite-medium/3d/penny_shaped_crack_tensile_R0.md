@@ -106,6 +106,9 @@ eta=3.0
 max_leaf_size = 64
 eps_aca = 1.0e-5
 h = BEMatrix(kernel, vertex_coor, conn, elas_prop, max_leaf_size, eta, eps_aca,n_openMP_threads=8)
+# the vertices of each square are counterclockwise seen from +z: the normal of every element is +e_3
+all_norms = h.get_element_normals().reshape((-1, 3))
+print("element normals along e_3: min", all_norms[:,2].min(), "max", all_norms[:,2].max())
 ```
 
 # Computing tractions from imposed fracture width 
@@ -121,7 +124,7 @@ true_dd =np.zeros(rr_col_pts.size*3)
 true_dd[2::3]=width_c
 ```
 
-We compute the corresponding traction via the dot product of the BEM matrix with the vector of imposed displacemennt discontinuity as H.dd
+We compute the corresponding traction via the dot product of the BEM matrix with the vector of imposed displacement discontinuity as H.dd. With the sign convention of BigWham (from version 2.0 on: $\Delta \mathbf{u} = \mathbf{u}^+ - \mathbf{u}^-$, the element normal $\mathbf{n}$ pointing from the $-$ face to the $+$ face, here $\mathbf{n}=\mathbf{e}_3$, so that an opening is positive), H.dd is the traction $\boldsymbol{\sigma}\cdot\mathbf{n}$ induced by the displacement discontinuities, positive in tension. For a crack with traction-free faces under a remote tension $\sigma$, it must cancel the traction of the remote stress: H.dd $= -\boldsymbol{\sigma}^\infty\cdot\mathbf{n}$, whose normal component is $-\sigma$.
 
 ```{code-cell} ipython3
 T = h.matvec(true_dd)
@@ -132,7 +135,7 @@ plt.plot(rr_col_pts, T[2::3], ".")
 plt.title('T_3(r)')
 ```
 
-Let's get the traction for elements inside the crack - note that the shear stractions should be near zero, while the normal component should be close to 1.
+Let's get the traction for elements inside the crack - note that the shear tractions should be near zero, while the normal component should be close to -1 (here $\sigma=1$).
 
 ```{code-cell} ipython3
 # 
@@ -143,13 +146,13 @@ T2=T[1::3]
 T3=T[2::3]
 ```
 
-We verify that the normal induced traction inside the crack is close to 1 (median, mean and variance of T3 for all square elements inside the crack)
+We verify that the normal induced traction inside the crack is close to -1 (median, mean and variance of T3 for all square elements inside the crack)
 
 ```{code-cell} ipython3
 (np.median(T3[elt_in_crack]),np.mean(T3[elt_in_crack]),np.var(T3[elt_in_crack]) )
 ```
 
-The shear component of the tractions must be zero everywhere for a planar crack. To check, we sum up the absolute value of all shear traction along $e_1$ and $e_2$. We do indeed get exactly zero:
+The shear component of the tractions must be zero everywhere for a planar crack. To check, we sum up the absolute value of all shear traction along $e_1$ and $e_2$. We do indeed get zero, to round-off:
 
 ```{code-cell} ipython3
 (np.sum(np.abs(T1)),np.sum(np.abs(T2)))
@@ -166,18 +169,18 @@ plt.title('$T_3$(r)')
 
 +++
 
-Here  we do not make any correction to the element that are 'cut' by the fracture front... We just impose that the width of the element outside the crack remain zero, while the normal traction inside the crack is set to unity (uniform loading). To solve such a problem, we restrict the unknowns to be the displacement discontinuities of the element inside the fracture.
+Here  we do not make any correction to the elements that are 'cut' by the fracture front... We just impose that the width of the elements outside the crack remains zero, while the normal traction induced inside the crack is set to $-\sigma=-1$ (uniform remote tension of unit intensity). To solve such a problem, we restrict the unknowns to be the displacement discontinuities of the element inside the fracture.
 
 ```{code-cell} ipython3
 T_imposed=np.zeros([3*n_x*n_y])
-T_imposed[2::3][elt_in_crack]=1.   # we impose a unit normal loading
+T_imposed[2::3][elt_in_crack]=-1.   # we impose a unit remote tension: H.dd = -sigma.n
 
 from scipy.sparse.linalg import gmres
 from scipy.sparse.linalg import LinearOperator
 
 # here we solve for the displacement discontinuity for element within the fracture - imposing that the displacement are zeros for element outside the crack.
 # so we  solve for the reduced system - for the mode 1 component only here. 
-T_imp=elt_in_crack*0.+1.0
+T_imp=elt_in_crack*0.-1.0   # -sigma for the normal component
 dd_all = np.zeros([3*n_x*n_y])
 
 def reduce_to_crack_mv(x):
@@ -205,4 +208,11 @@ plt.plot(rr_col_pts[elt_in_crack], d3, ".")
 plt.plot(rr_col_pts[elt_in_crack], width(rr_col_pts[elt_in_crack],G=G,nu=nu), ".r")
 plt.legend(['BigWham','Analytical'])
 plt.title('Fracture width w(r)')
+
+w_true = width(rr_col_pts[elt_in_crack],G=G,nu=nu)
+rel_err = np.abs(d3-w_true)/w_true
+print(f"relative L2 error on the width: {np.linalg.norm(d3-w_true)/np.linalg.norm(w_true):.2e}")
+print(f"max relative error for r < 0.8 a: {rel_err[rr_col_pts[elt_in_crack]<0.8].max():.2e}")
 ```
+
+The relative $L_2$ norm of the error on the width is about 4.4 %. In the central part of the crack ($r<0.8a$), the width is within 2.6 % of the analytical solution; the error is the largest on the elements cut by the crack front.

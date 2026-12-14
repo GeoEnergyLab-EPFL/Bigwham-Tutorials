@@ -34,6 +34,7 @@ import os
 
 # %% importing BigWham 
 
+import bigwham4py as bw
 from bigwham4py import BEMatrix
 
 # load the analytical solution 
@@ -82,6 +83,7 @@ with pygmsh.geo.Geometry() as geom:
 g_mesh.points.shape[1]
 coor=g_mesh.points
 conn=g_mesh.cells_dict['triangle']
+# here gmsh orders the vertices counterclockwise seen from +z: the element normals are +e_3, no swap is needed
 # swap_c = conn.copy()
 # swap_c[:,0]=conn[:,2]
 # swap_c[:,2]=conn[:,0]
@@ -104,22 +106,25 @@ eta=3.0
 max_leaf_size = 64
 eps_aca = 1.0e-5
 Eh = BEMatrix(kernel, coor, conn, elas_prop, max_leaf_size, eta, eps_aca,n_openMP_threads=16)
+# checking the orientation of the mesh: the normal of every element is +e_3
+all_norms = Eh.get_element_normals().reshape((-1, 3))
+print("element normals along e_3: min", all_norms[:,2].min(), "max", all_norms[:,2].max())
 ```
 
 ```{code-cell} ipython3
 Eh.plotPattern()
 ```
 
+The crack faces are free of traction: the displacement discontinuities must cancel the traction due to the remote tension $\sigma_{33}^\infty=\sigma$. With the sign convention of BigWham (from version 2.0 on: $\Delta \mathbf{u} = \mathbf{u}^+ - \mathbf{u}^-$, the element normal $\mathbf{n}$ pointing from the $-$ face to the $+$ face, here $\mathbf{n}=\mathbf{e}_3$), the BEM matrix gives the traction $\boldsymbol{\sigma}\cdot\mathbf{n}$ induced by the displacement discontinuities, positive in tension: we solve $\mathbb{E}_H \cdot \Delta\mathbf{u} = -\boldsymbol{\sigma}^\infty\cdot\mathbf{n}$, i.e. $-\sigma$ for the normal component, here for $\sigma=1$. The opening is then positive.
+
 ```{code-cell} ipython3
-# uniform tensile loading o f unit intensity
+# uniform remote tension of unit intensity, traction-free crack faces: H.DD = -sigma.n (normal component -1)
 f = np.zeros(Eh.shape_[0])
-f[2::3]=1
+f[2::3]=-1
 
-# iterative solver solution 
-from scipy.sparse.linalg import gmres
-
-jac_ilu= Eh.H_ILU_prec(drop_tol=1.e-1,fill_factor=1) # we use a ILU decomposition of the full block for efficient solution via gmres
-d = gmres(Eh,f,M=jac_ilu,rtol=1e-6)[0]
+# iterative solver solution: gmres with an ILU decomposition of the near field (full blocks) as preconditioner
+d, info = bw.solve(Eh, f, method="gmres", M="ilu", rtol=1e-6)
+print(f"converged: {info.converged}, GMRES iterations: {info.iterations}")
 d_global=Eh.convert_to_global(d)
 ```
 
@@ -133,7 +138,7 @@ plt.title('width (m)')
 plt.show()
 ```
 
-We compare the width profile along $x_2$ in the center part of the blade $|x_1|<2$, where it should be following the 2D griffith uniform tension solution.
+We compare the width profile along $x_2$ in the center part of the blade $|x_1|<2.5$, where it should be following the 2D griffith uniform tension solution.
 
 ```{code-cell} ipython3
 # collocation points - to compute analytical solutionm for width and then estimate stress & displacement at observations points
@@ -159,7 +164,7 @@ rel_err =np.abs(w_ns-d_global[2::3])/w
 ```{code-cell} ipython3
 plt.plot(colpts[:,1][middle],abs_err[middle],'.b')
 plt.xlabel('y (m)')
-plt.ylabel('$\| w_{num}-w_{true} \|$ ')
+plt.ylabel(r'$\| w_{num}-w_{true} \|$ ')
 plt.title(' Absolute difference for $|x_1|<2.5$')
 
 plt.yscale("log")
@@ -169,3 +174,5 @@ plt.yscale("log")
 # L2 norm of the error     $\|| w_{true}(r_i)-w_{num}(r_i)\||_2  / \||  w_{true}(r_i)\|
 np.linalg.norm(abs_err[middle])/np.linalg.norm(w_ns[middle])
 ```
+
+In the central part of the blade ($|x_1|<2.5$), the relative $L_2$ norm of the difference between the numerical opening and the plane-strain (2D Griffith) opening is about 2.6 %. This difference contains both the discretization error and the departure from plane strain of a crack of finite aspect ratio (here 5).
