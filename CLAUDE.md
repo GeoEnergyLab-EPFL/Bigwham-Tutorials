@@ -73,8 +73,12 @@ still `.ipynb` files with outputs under `examples/`.
 
 ## Building and publishing the book
 
-Environment (from step A0 of PLAN.md): `uv sync` at the root (builds
-`bigwham4py` from `~/Codes/BigWham_dev`; re-run after changing BigWham).
+Environment: `uv sync` at the root creates `.venv/` (Python 3.12) with
+`bigwham4py` built from `~/Codes/BigWham_dev` (path source in
+`pyproject.toml`) and the book tools. After a change in BigWham:
+`uv sync --reinstall-package bigwham4py`. Run everything through `uv run`
+(or `.venv/bin/...`); the system Python has none of these packages.
+Interactive editing: `uv run jupyter lab` (saves both files of a pair).
 
 ```bash
 uv run jupyter-book build .              # executes changed notebooks (cache), writes _build/html

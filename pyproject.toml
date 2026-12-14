@@ -1,0 +1,31 @@
+# Environment of the BigWham tutorials (uv): `uv sync` creates .venv/ with
+# bigwham4py built from the local BigWham checkout and the tools to edit and
+# build the book. See CLAUDE.md.
+[project]
+name = "bigwham-tutorials"
+version = "0.1.0"
+description = "Worked examples of bigwham4py, as a Jupyter Book"
+requires-python = ">=3.11"
+dependencies = [
+  "bigwham4py[plot,mesh]",
+  "numpy",
+  "scipy",
+  "matplotlib",
+  "meshio",
+  "jupyter-book>=1.0,<2",   # Jupyter Book 2 is a different tool (PLAN.md, open questions)
+  "jupytext",
+  "ipykernel",
+  "ghp-import",
+]
+
+[dependency-groups]
+dev = ["pytest", "jupyterlab"]
+
+[tool.uv]
+# No package of our own yet (src/bwtutorials comes with step A2 of PLAN.md).
+package = false
+
+[tool.uv.sources]
+# BigWham 2.0 from the local checkout (branch dev) until it is tagged.
+# After a change in BigWham: uv sync --reinstall-package bigwham4py
+bigwham4py = { path = "../BigWham_dev" }

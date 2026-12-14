@@ -14,14 +14,13 @@
 
 # Virtual environment
 venv*
+.venv/
 # Build #
 #########
 build
 dist
 *.egg-info
 **/__pycache__
-**/src
-**/include
 
 # LaTeX #
 #########
@@ -36,8 +35,6 @@ dist
 *.bak
 
 
-*.msh
-*.json
 
 
 # Vscode

@@ -57,14 +57,17 @@ The folders are also the parts of the book (`_toc.yml`).
 ## Step A: port the existing examples to bigwham4py 2.0
 
 ### A0. Environment
-- [ ] `pyproject.toml` and `uv.lock`: `bigwham4py` built from the local
-      `~/Codes/BigWham_dev` (uv path source) until 2.0 is tagged, then from the
-      tag; `jupyter-book<2` (Jupyter Book 2 is a different tool, see the open
-      questions); `jupytext`, `ipykernel`, `ghp-import`, `matplotlib`, `scipy`, `meshio`,
-      `pytest`.
-- [ ] `.gitignore`: remove the rules that would hide needed files: `**/src`
-      (the helper package), `**/include`, `*.json`, `*.msh` (gmsh meshes);
-      add `*.ipynb` once every notebook is converted (A2).
+- [x] `pyproject.toml`, `uv.lock`, `.python-version` (3.12): `bigwham4py`
+      built from the local `~/Codes/BigWham_dev` (uv path source) until 2.0
+      is tagged, then from the tag; `jupyter-book<2` (Jupyter Book 2 is a
+      different tool, see the open questions); `jupytext`, `ipykernel`,
+      `ghp-import`, `matplotlib`, `scipy`, `meshio`; dev group `pytest`,
+      `jupyterlab`. Checked: bigwham4py 2.0.0, the README's Griffith example
+      (opening 1.3 %, K_I 0.992), Jupyter Book 1.0.4, jupytext 1.19.8.
+- [x] `.gitignore`: `.venv/` added; removed the rules that would hide needed
+      files: `**/src` (the helper package), `**/include`, `*.json`, `*.msh`
+      (gmsh meshes).
+- [ ] `.gitignore`: add `*.ipynb` once every notebook is converted (A2).
 
 ### A1. Tooling
 - [x] Pre-commit hook `.githooks/pre-commit` (tested: unpaired notebook,
@@ -90,8 +93,7 @@ For each notebook: run it with bigwham4py 2.0, then
   solutions;
 - `H_ILU_prec` / `H_jacobi_prec` (deprecated) → `bw.solve(H, t, M="ilu")`
   or `H.ilu_preconditioner()`;
-- kernel names that no longer exist (`2DP0-H`, `Axi3DP0-H`: probably the
-  former names of `2DS0-H` and `Axi3DS0-H`, to be checked);
+- former kernel names: `2DP0-H` → `2DS0-H`, `Axi3DP0-H` → `Axi3DS0-H`;
 - the comparison with the analytical solution still holds, with its error
   stated in the text.
 
