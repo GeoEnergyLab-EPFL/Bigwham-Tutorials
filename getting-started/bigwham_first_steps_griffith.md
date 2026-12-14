@@ -284,8 +284,3 @@ print(f"max scaled error: {err.max():.2e} (all elements), {err[inner].max():.2e}
 ```
 
 The largest error, about 1 % of the opening at the crack center, is on the elements at the crack tips; away from the tips ($|x_1|<0.9a$) it is about 0.1 %. The numerical accuracy is poorer close to the crack tips because of the $\sqrt{s}$ asymptote of linear elastic fracture mechanics near the tip. Specially designed square-root elements would be necessary to further drive the error down. A simple correction of the tip elements proposed by {cite}`RyNa85` is also very efficient: BigWham provides it as `h.with_tip_correction()`, which here reduces the error to 0.3 % on the tip elements and to 1e-6 away from them.
-
-## References
-```{bibliography}
-:filter: docname in docnames
-```

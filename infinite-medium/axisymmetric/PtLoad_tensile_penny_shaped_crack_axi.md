@@ -234,8 +234,3 @@ for a_w_k in [0.05, 0.02, 0.01, 0.005]:
 ```
 
 With 5000 rings, the error with respect to the point-load solution for $0.1<r<0.9$ is 3.8 % for $a_w=0.05$ (dominated by the finite size of the loaded disk), 0.76 % for $a_w=0.02$, 0.57 % for $a_w=0.01$ and 0.91 % for $a_w=0.005$ (dominated by the discretisation of the loaded disk). The BEM converges to the point-load solution away from the center when both $a_w\rightarrow0$ and $h/a_w\rightarrow0$; minimising the sum of the two estimates above gives $a_w\approx(0.008\,h)^{1/3}$, about 0.012 for $N=5000$, close to the best value of the table.
-
-## References
-```{bibliography}
-:filter: docname in docnames
-```

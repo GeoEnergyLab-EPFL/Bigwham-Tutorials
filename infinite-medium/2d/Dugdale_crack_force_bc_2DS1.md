@@ -257,8 +257,3 @@ plt.xscale('log',base=10)
 ```{code-cell} ipython3
 
 ```
-
-## References
-```{bibliography}
-:filter: docname in docnames
-```

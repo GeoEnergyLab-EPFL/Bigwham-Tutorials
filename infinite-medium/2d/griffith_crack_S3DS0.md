@@ -209,8 +209,3 @@ The value $2\sigma H/E'$ is the opening at mid-height of the plane-strain cross-
 - For $H = 1000\,a$ it gives the plane-strain Griffith opening, with a first-order convergence (relative $L^2$ error $2.1\times10^{-4}$ with 6400 elements).
 - The opening at the centre decreases with the height: $w(0)/w_{\text{Griffith}}(0) = 0.999$ at $H/a = 100$, $0.96$ at $H/a = 10$, $0.42$ at $H/a = 1$, $0.024$ at $H/a = 0.05$. For $H \ll a$ it is within about 5 % of the PKN opening $2\sigma H/E'$, and the profile is nearly uniform along the blade.
 - At finite height the element size must be small compared with $H$, and the convergence is slow ($\propto N^{-1/2}$): with $h = H/5$ the opening of a long blade is overestimated by about 18 %, with $h = H/160$ by about 2 %.
-
-## References
-```{bibliography}
-:filter: docname in docnames
-```

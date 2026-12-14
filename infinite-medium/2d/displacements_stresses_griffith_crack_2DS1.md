@@ -99,7 +99,7 @@ sigma=h.compute_stresses(obs_pts,d)   # DD = u^+ - u^-, positive in opening (Big
 width_griffith(x_coor_node,a=a,sig=1.,nu=nu,G=G)-w
 ```
 
-### Evolution of Stresses around a Griffith crack
+## Evolution of Stresses around a Griffith crack
 
 ```{code-cell} ipython3
 # analytical results

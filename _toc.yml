@@ -1,5 +1,7 @@
 # Table of contents (Jupyter Book 1). Notebooks are the MyST Markdown files.
-# Examples not listed here are not built (only_build_toc_files in _config.yml).
+# Parts follow the folders. Examples not listed here are not built
+# (only_build_toc_files in _config.yml): bounded-bodies/2d/uniaxial_pull_2d
+# is left out until it is redone with ElasticSystem (PLAN.md, step B).
 format: jb-book
 root: frontmatter
 title: BigWham tutorials
@@ -7,20 +9,40 @@ parts:
   - caption: Starting with BigWham
     chapters:
     - file: getting-started/bigwham_first_steps_griffith.md
-    - file: performance/bigwham_hmat_computational_scaling_griffith.md
     - file: getting-started/displacements_stresses_griffith_crack_2DS0.md
-  - caption: 2D Examples
+  - caption: Infinite medium - 2D
     chapters:
     - file: infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1.md
     - file: infinite-medium/2d/griffith_crack_problem_convergence_2DS0.md
+    - file: infinite-medium/2d/griffith_crack_non_uniform_mesh_S0_vs_S1.md
+    - file: infinite-medium/2d/displacements_stresses_griffith_crack_2DS1.md
     - file: infinite-medium/2d/griffith_crack_S3DS0.md
     - file: infinite-medium/2d/finite_dislocation_2d.md
     - file: infinite-medium/2d/Arc_crack_isotropic_tension.md
     - file: infinite-medium/2d/Dugdale_crack_2DS0.md
-    - file: infinite-medium/2d/griffith_crack_non_uniform_mesh_S0_vs_S1.md
-  - caption: 3D Examples
+    - file: infinite-medium/2d/Dugdale_crack_2DS1.md
+    - file: infinite-medium/2d/Dugdale_crack_force_bc_2DS0.md
+    - file: infinite-medium/2d/Dugdale_crack_force_bc_2DS1.md
+  - caption: Infinite medium - 3D
     chapters:
     - file: infinite-medium/3d/penny_shaped_crack_tensile_T0.md
     - file: infinite-medium/3d/displacements_stresses_penny_shaped_crack_tensile.md
     - file: infinite-medium/3d/penny_shaped_crack_tensile_R0.md
     - file: infinite-medium/3d/blade_crack_tensile_T0.md
+    - file: infinite-medium/3d/triangular_dislocation_T0_fs_checks.md
+  - caption: Infinite medium - axisymmetric
+    chapters:
+    - file: infinite-medium/axisymmetric/uniform_tensile_penny_shaped_crack_axi.md
+    - file: infinite-medium/axisymmetric/PtLoad_tensile_penny_shaped_crack_axi.md
+    - file: infinite-medium/axisymmetric/CentralRegionLoaded_tensile_penny_shaped_crack_axi.md
+    - file: infinite-medium/axisymmetric/CentralRegionLoaded_unidirectional_shear_penny_shaped_crack_axi.md
+  - caption: Half space
+    chapters:
+    - file: half-space/half_space_deep_penny_shaped_crack_tensile_T0.md
+  - caption: Performance
+    chapters:
+    - file: performance/bigwham_hmat_computational_scaling_griffith.md
+    - file: performance/penny_shaped_crack_threading_timing.md
+  - caption: References
+    chapters:
+    - file: references.md

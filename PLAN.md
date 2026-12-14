@@ -167,7 +167,10 @@ For each notebook: run it with bigwham4py 2.0, then
    λ/(2(λ+μ)) (right only for λ = μ; fixed in their update of 2016-10-18):
    strains with ν = 0.15 instead of 0.35. This reproduces every copied value
    to 4 digits (one set, point 2 along e₁, is for a dip slip −e₁). The
-   corrected code (cutde) equals BigWham to 1e-14. Notebook change to decide.
+   corrected code (cutde) equals BigWham to 1e-14. Done (option B): the
+   notebook uses the corrected values (agreement with BigWham 4.7e-5, the
+   rounding of the 4 digits) and a note gives the moduli (μ = 1, λ = 7/3)
+   and the history of the error.
 7. `old_penny_shaped_crack.py` moved to `drafts/` (done).
 
 #### Small defects of the 1.x notebooks: fixed
@@ -197,17 +200,15 @@ For each notebook: run it with bigwham4py 2.0, then
       (`only_build_toc_files` does not prevent it); empty `logo` key removed.
 - [x] The paired `.ipynb` are not read (`only_build_toc_files`): no
       duplicate documents.
-- [x] Warnings fixed: each `{bibliography}` filtered to the citations of its
-      page (`:filter: docname in docnames`; they were all repeated in every
-      bibliography), References sections added where a page cites; heading
-      levels; `\bm{}` → `\boldsymbol{}` (MathJax 3 has no `\bm`).
+- [x] Warnings fixed: one bibliography for the book, `references.md` (the
+      per-page bibliographies repeated every reference, and a key cited in
+      several pages cannot be listed in several filtered bibliographies);
+      heading levels; `\bm{}` → `\boldsymbol{}` (MathJax 3 has no `\bm`).
 - [x] Full build without warnings (Jupyter Book 1.0.4, 54 s from an empty
       cache, 2026-12-14).
-- [ ] `_toc.yml`: the TOC still lists only the 15 notebooks of the former
-      book; the other ported notebooks (Dugdale 2DS1 and inverse problems,
-      Griffith 2DS1 fields, triangular dislocation checks, half space,
-      uniaxial pull, axisymmetric, threading, S3DS0) to be listed or left out
-      deliberately, with parts following the folders.
+- [x] `_toc.yml`: every ported notebook, parts following the folders
+      (getting started; infinite medium 2D, 3D, axisymmetric; half space;
+      performance; references); `uniaxial_pull_2d` left out until step B.
 - [ ] Publish (`ghp-import`), when the user decides.
 
 ## Step B: reorganise around the bigwham4py 2.0 layers

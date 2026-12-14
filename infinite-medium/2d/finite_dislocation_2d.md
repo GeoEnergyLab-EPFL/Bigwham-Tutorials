@@ -182,8 +182,3 @@ print("max |sigma_num - sigma_analytical| off the segment:",
 ```
 
 As for the displacements, BigWham returns NaN for the stresses at the points on the segment, and agrees with the analytical solution to round-off ($10^{-15}$) elsewhere.
-
-## References
-```{bibliography}
-:filter: docname in docnames
-```

@@ -161,8 +161,3 @@ print(['Relative error K_I:',np.abs(1-(K1_num/K1_ref)),'Relative error K_II:',np
 ```
 
 The relative error of this simple estimate is about 22 % on $K_I$ and 13 % on $K_{II}$.
-
-## References
-```{bibliography}
-:filter: docname in docnames
-```

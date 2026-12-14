@@ -27,7 +27,7 @@ with:
 
 2 - integration of the full-space regularized kernels of Li&Mear (results from mathematica)
 
-3 - Matlab code of Nikkho and Walter 
+3 - Matlab code of Nikkhoo and Walter {cite}`NiWa15` (corrected version, see the note below)
 
 4 - Matlab code for a TI material of Pan et al  
 
@@ -181,8 +181,16 @@ stress_bm_point_1_e3-stress_1_fs_e3
 
 At the points away from the element (points 2 to 4), BigWham and the direct integration agree to the digits given: the differences are at most about $2\times10^{-7}$, for the displacements and the stresses. At the first point, the direct integration was done at a small distance above the element ($x_3=10^{-5}$ for the displacements, $10^{-4}$ for the stresses), with a lower accuracy: the differences are of order $10^{-2}$.
 
-# comparison with Nikko & Walter 
+# Comparison with Nikkhoo & Walter
 - we offset the half-space kernel to -1000 to mimick full-space conditions
+
+```{note}
+The code of Nikkhoo & Walter takes the Lamé constants as inputs: here $\mu=1$ and $\lambda=7/3$, i.e. $\nu=\lambda/(2(\lambda+\mu))=0.35$ and $E=2\mu(1+\nu)=2.7$, the same medium as above. The stresses below are computed with the corrected version of their code (update of 2016-10-18; here with its Python port `cutde`, which gives the same values).
+
+The first release of their code (`TDstressHS.m` / `TDstressFS.m` of 2014-07-30, supplementary data of {cite}`NiWa15`) computed the Poisson's ratio from the Lamé constants as $\nu=\mu/(2(\lambda+\mu))$ instead of $\lambda/(2(\lambda+\mu))$, a formula valid only for $\lambda=\mu$: its strains were thus computed with $\nu=0.15$, while the stresses were formed with $\lambda=7/3$. The stresses obtained with that release, used in earlier versions of this notebook, differed from those of BigWham, of Pan et al. and of the direct integration (e.g. $\sigma_{13}=-1.249$ instead of $-1.434$ at point 1 for a unit displacement discontinuity along $\mathbf{e}_1$). The displacements, computed directly with $\nu$, were not affected.
+
+For this horizontal triangle, the axes of Nikkhoo & Walter are strike $\mathbf{e}_2$, dip $-\mathbf{e}_1$ and normal $\mathbf{e}_3$: a unit displacement discontinuity along $\mathbf{e}_1$ is a dip slip of $-1$. Their Burgers vector is $\mathbf{u}^+ - \mathbf{u}^-$, as in BigWham.
+```
 
 ```{code-cell} ipython3
 # point 1  All Displacement
@@ -195,7 +203,7 @@ displ_bm_point_1-disp_all_pt1_nw_
 
 ```{code-cell} ipython3
 # point 1   stress along e_1 in vector format
-stress_pt1_e1_nw_ = np.array([ 0.0000 ,   0.0000   , 0.0000 ,   0.0000 ,  -1.2488 ,  -0.0029])
+stress_pt1_e1_nw_ = np.array([0.0000, 0.0000, 0.0000, 0.0000, -1.4336, -0.0090])
 
 stress_bm_e1[0]
 
@@ -207,7 +215,7 @@ print(from_vect_to_stress(stress_bm_e1[0]))
 
 ```{code-cell} ipython3
 # point 1   stress along e_2 in vector format
-stress_pt1_e2_nw_ = np.array([     0.0000  ,  0.0000  , 0.0000  ,  0.0000 ,  -0.0029 ,  -1.2731])
+stress_pt1_e2_nw_ = np.array([0.0000, 0.0000, 0.0000, 0.0000, -0.0090, -1.5078])
 stress_bm_e2[0]
 
 print("N&W")
@@ -218,7 +226,7 @@ print(from_vect_to_stress(stress_bm_e2[0]))
 
 ```{code-cell} ipython3
 # point 1   stress along e_3 in vector format
-stress_pt1_e3_nw_ = np.array([ -2.6469, -2.7604 ,  -3.1808 ,  -0.0137 ,  -0.0000  , -0.0000])
+stress_pt1_e3_nw_ = np.array([-1.4834, -1.5470, -1.7826, -0.0077, 0.0000, 0.0000])
 stress_bm_e3[0]
 
 print("N&W")
@@ -241,7 +249,7 @@ print("Biwgham disp")
 print(displ_bm_point_2)
 
 # point 2   stress along e_3 in vector format
-stress_pt2_e3_nw_ = np.array([   -0.1025,   -0.0729 ,  -0.4448  ,  0.0040  ,  0.0666  ,  0.0325])
+stress_pt2_e3_nw_ = np.array([0.0082, 0.0543, -0.4100, 0.0062, 0.0871, 0.0424])
 stress_bm_e3[1]
 
 print("N&W - stress for tensile")
@@ -250,8 +258,7 @@ print("Bigwham - stress for tensile")
 print(from_vect_to_stress(stress_bm_e3[1]))
 
 # point 2   stress along e_1 in vector format
-stress_pt2_e1_nw_ =np.array([   -0.0532,   -0.0192 ,  -0.1040   , 0.0035 ,   0.0022 ,  -0.0050
-])
+stress_pt2_e1_nw_ = np.array([0.0207, -0.0090, 0.0871, -0.0071, 0.0119, 0.0061])
 stress_bm_e1[1]
 
 print("N&W - stress shear e_1")
@@ -261,7 +268,10 @@ print(from_vect_to_stress(stress_bm_e1[1]))
 ```
 
 ```{code-cell} ipython3
-obs_points[1]
+# largest difference between the stresses of Nikkhoo & Walter (4 digits) and of BigWham
+pairs = [(stress_pt1_e1_nw_, stress_bm_e1[0]), (stress_pt1_e2_nw_, stress_bm_e2[0]), (stress_pt1_e3_nw_, stress_bm_e3[0]),
+         (stress_pt2_e3_nw_, stress_bm_e3[1]), (stress_pt2_e1_nw_, stress_bm_e1[1])]
+print(f"max |sigma_NW - sigma_BigWham|: {max(np.abs(a - b).max() for a, b in pairs):.1e}")
 ```
 
 ## Comparison with Pan et al (2014)
@@ -279,16 +289,8 @@ print("Pan - stress shear e_1")
 print(stress_pan_e1_)
 print("Bigwham - stress for shear e_1")
 print(from_vect_to_stress(stress_bm_e1[1]))
-print("Nikkow&Walter - stress shear e_1")
+print("Nikkhoo & Walter - stress shear e_1")
 print(from_vect_to_stress(stress_pt2_e1_nw_))
 ```
 
-The displacements of Nikkhoo & Walter at point 2 agree with BigWham to the 4 digits given, and the stresses of Pan et al. at point 2 also agree with BigWham to the 4 digits given (as do the stresses from the direct integration above). The stresses of Nikkhoo & Walter copied here do not agree with the three others, at point 1 (e.g. $\sigma_{13}=-1.249$ against $-1.434$ for a unit displacement discontinuity along $\mathbf{e}_1$) and at point 2: the origin of this difference has not been identified.
-
-```{code-cell} ipython3
-0.0532/0.02074029
-0.0192/0.00902023
-0.0022/0.01186128
-0.0035/0.00713607
-0.005/0.00606929
-```
+The displacements and the stresses of Nikkhoo & Walter (corrected code) agree with BigWham to the 4 digits given, at points 1 and 2, as do the stresses of Pan et al. at point 2 and those of the direct integration above.
