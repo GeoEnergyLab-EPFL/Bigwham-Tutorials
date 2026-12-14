@@ -134,6 +134,72 @@ For each notebook: run it with bigwham4py 2.0, then
 | `3d/half_space_deep_penny_shaped_crack_tensile_T0` | `half-space/` | frame of `HS-3DT0` elements is now that of `3DT0` (not strike / dip / normal) |
 | `2d/uniaxial_pull_2d` | `bounded-bodies/2d/` | `2DP0-H`; compare with `ElasticSystem` in step B |
 
+- [x] All 24 notebooks and the 3 scripts ported (commits 3ca57c3 to
+      00a3360, 2026-12-14). Each runs in a fresh kernel without error or
+      bigwham4py warning; every result matches its reference without sign
+      fix and its 1.x magnitude; the error is printed and stated.
+- [x] Defects of the 1.x code found and fixed on the way: RMSE computed as
+      sqrt((Σe)²/N) (Griffith convergence notebooks and scripts,
+      axisymmetric notebooks; the "RMSE rate ½ of the L2 rate" sentences
+      came from it); Dugdale error measures (sign-dependent metric, physical
+      vs scaled opening compared, last node commented out); random meshes
+      with folded elements (±0.75 h, hidden by `np.abs`); the axisymmetric
+      shear notebook compared the normal DD (zero) with the slip;
+      `conn=swap_cs` (NameError in a fresh kernel); text and code
+      inconsistencies on the mesh size of the blade crack.
+
+#### Found in A3, to decide
+1. `finite_dislocation_2d`: 2.0 returns NaN at observation points on the
+   segment (100 of 300 points on x₂ = 0; 1.x returned the 0⁻ limit). Keep the
+   gap (stated in the text), or evaluate on x₂ = −ε.
+2. Scripts: `griffith_crack_problem_convergence_2DS0.py` duplicates the S0
+   part of the S0 vs S1 notebook (drop?); `griffith_crack_problem_S3DP0.py`
+   is the only use of `S3DS0-H` (convert to a notebook with a height sweep
+   against the plane-strain limit: w(0)/w_Griffith = 0.43, 0.96, 1.00 for
+   H = 1, 10, ≥ 100?); `Stress_strain_around_circular_cracks.py` never calls
+   BigWham (drop, move to `drafts/`, or use its analytical field as a
+   reference in the 3D penny-shaped field notebook?).
+3. `PtLoad_tensile_penny_shaped_crack_axi`: the convergence study does not
+   converge (as in 1.x): singular point-load reference, load spread over
+   r < 0.01, no collocation point there on coarse meshes. Redesign (e.g.
+   against `width_finite_region`, or the error for r ≫ a_w).
+4. `griffith_crack_non_uniform_mesh_S0_vs_S1`: the text describes a
+   refinement by factors 2 then 4 towards the tips, the code jumps from 0.4
+   to 0.05; "refinement works well with S1" holds only for the coarsest mesh.
+5. `uniaxial_pull_2d`: wrong in 1.x and 2.0 alike (the boundary DD compared
+   with the displacement of the body: 54 % / 136 % errors; stated in a
+   warning). Redo with `ElasticSystem` (step B).
+6. `triangular_dislocation_T0_fs_checks`: the Nikkhoo & Walter stresses
+   copied in the notebook disagree with BigWham, Pan et al. and Mathematica
+   (which agree); their displacements agree. Not identified (as in 1.x).
+7. `src/bwtutorials/solutions/old_penny_shaped_crack.py` is imported by
+   nothing.
+
+#### Small defects of the 1.x notebooks, left as they were (one fix commit)
+- `displacements_stresses_griffith_crack_2DS0`: the timing cell prints ~0 s
+  (`zt` reset before use); the u₂ plot is labelled `$u_1$`; a leftover
+  `2/Eprime; w.max()/2` cell.
+- `finite_dislocation_2d`: the text says G = 15.2, the code uses G = 1.
+- `Arc_crack_isotropic_tension`: legend of the slip plot inverted; typo
+  "rereferencef".
+- `CentralRegionLoaded_unidirectional_shear`: the text says R_w = 0.9, the
+  code 0.95; NaN for 10 and 50 elements (stated).
+- `width_finite_region`: NaN at r = R_w exactly (0 · K(π/2, 1)); the limit
+  is finite.
+- `Dugdale_crack_2DS1`: tractions at the collocation points compared with
+  the reference at the nodes; opening at x = a hard-coded (0.6618431437,
+  exact 0.6619068); `c` overwritten by `np.polyfit`. `Dugdale_crack_force_bc_2DS1`:
+  reference evaluated at the collocation points while the 2DS1 unknowns are
+  nodal (error overstated 2–3.5 times, rate unchanged). "Weertman (1996)"
+  missing from `references.bib`.
+- Analytical formulas evaluated outside the crack give numpy RuntimeWarnings
+  (`penny_shaped_crack_tensile_R0`, `Dugdale_crack_2DS1`).
+- `bigwham_hmat_computational_scaling_griffith`: construction time measured
+  with `time.process_time()` (CPU time summed over the threads).
+  `penny_shaped_crack_threading_timing`: does not vary the thread count.
+- `\bm{}` in `Arc_crack_isotropic_tension` (from 1.x): check that MathJax
+  renders it (A4).
+
 ### A4. Book
 - [ ] `_toc.yml` with the new paths; every notebook listed or deliberately left out.
 - [ ] `_config.yml`: `execute_notebooks: cache`, timeout for the 3D examples.
