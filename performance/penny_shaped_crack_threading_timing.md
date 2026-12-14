@@ -58,57 +58,17 @@ rr =np.linspace(0.00001,10.,1000)
 ```
 
 ```{code-cell} ipython3
-#%% mesh a circle with gmsh with a refinement in the center.
-import pygmsh
+#%% mesh a circle with gmsh: element size center_res at the centre, out_res on the crack front
+from bwtutorials.meshes import penny_mesh
 
 center_res = 0.4
 out_res = 0.01
 Lx_ext = 1.
 
-#   Careful  with ORIENTATION -> left hand rule .... 
-with pygmsh.geo.Geometry() as geom:
-    center_point = geom.add_point([0, 0,0], center_res)
-    top_point = geom.add_point([0, Lx_ext,0], out_res )
-    right_point = geom.add_point([Lx_ext, 0,0], out_res )
-    bottom_point = geom.add_point([0.,-Lx_ext,0.],out_res)
-    left_point =  geom.add_point([-Lx_ext,0.,0.],out_res)
-
-    l1 = geom.add_line(center_point, top_point)
-    arc1 = geom.add_circle_arc(top_point, center_point, right_point)
-    l2 = geom.add_line(right_point, center_point)
-    loop1 = geom.add_curve_loop([l1,arc1,l2])
-    
-    l3 = geom.add_line(center_point,right_point)
-    arc2 = geom.add_circle_arc(right_point, center_point,bottom_point)
-    l4 = geom.add_line(bottom_point,center_point)
-    loop2 = geom.add_curve_loop([l3,arc2,l4])
-    
-    l5 = geom.add_line(center_point,bottom_point)
-    arc3 = geom.add_circle_arc(bottom_point,center_point,left_point) 
-    l6 = geom.add_line(left_point,center_point)   
-    loop3 = geom.add_curve_loop([l5,arc3,l6])
-    
-    l7=geom.add_line(center_point,left_point)
-    arc4 = geom.add_circle_arc(left_point,center_point,top_point)
-    l8 = geom.add_line(top_point,center_point)
-    loop4 = geom.add_curve_loop([l7,arc4,l8])
-    
-    geom.add_plane_surface(loop1)
-    geom.add_plane_surface(loop2)
-    geom.add_plane_surface(loop3)
-    geom.add_plane_surface(loop4)
-    
-    geom.synchronize()
-    g_mesh = geom.generate_mesh(order=1,algorithm=2)
-    
-
-g_mesh.points.shape[1]
-coor=g_mesh.points
-conn=g_mesh.cells_dict['triangle']
-swap_c = conn.copy()
-swap_c[:,0]=conn[:,2]
-swap_c[:,2]=conn[:,0]
-conn=swap_c
+# penny_mesh (bwtutorials.meshes, gmsh Python API): four quarter disks, gmsh algorithm 2;
+# the vertices are ordered counterclockwise seen from +z: the normal of every element is +e_3
+# (no vertex swap needed; checked below with get_element_normals)
+coor,conn=penny_mesh(Lx_ext,center_res,out_res)
 
 ## plotting the unstructured mesh
 import matplotlib

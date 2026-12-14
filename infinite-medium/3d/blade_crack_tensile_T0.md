@@ -49,45 +49,37 @@ nu=0.15
 
 ```{code-cell} ipython3
 #  Unstructed mesh of a rectangle - with aspect ratio 1 / 5
-import pygmsh
+import gmsh
 L=5
 h=1
 res_1 = 0.2
 res_c = 0.1
 
-with pygmsh.geo.Geometry() as geom:
-    pt1 = geom.add_point([-L, -h,0.0], res_1)
-    pt2 = geom.add_point([0.,-h,0.0], res_c)
-    pt3 = geom.add_point([L,-h,0.0], res_1)
-    pt4 = geom.add_point([L,h,0.0], res_1)
-    pt5 = geom.add_point([0.,h,0.0], res_c)
-    pt6 = geom.add_point([-L,h,0.0], res_1)
+# gmsh Python API (built-in "geo" kernel): the rectangle (-L,L) x (-h,h) in the plane z=0,
+# element size res_1 at the corners and res_c at the middle of the long sides (x_1=0)
+gmsh.initialize()
+gmsh.option.setNumber("General.Terminal", 0)   # quiet
+gmsh.model.add("blade")
+geo = gmsh.model.geo
+pts = [geo.addPoint(x, y, 0.0, size) for x, y, size in
+       [(-L, -h, res_1), (0., -h, res_c), (L, -h, res_1), (L, h, res_1), (0., h, res_c), (-L, h, res_1)]]
+lines = [geo.addLine(pts[k], pts[(k + 1) % 6]) for k in range(6)]
+geo.addPlaneSurface([geo.addCurveLoop(lines)])
+geo.synchronize()
+gmsh.option.setNumber("Mesh.Algorithm", 2)
+gmsh.model.mesh.generate(2)
+node_tags, xyz, _ = gmsh.model.mesh.getNodes()
+_, tri_nodes = gmsh.model.mesh.getElementsByType(2)   # 3-node triangles
+gmsh.finalize()
 
-    l12 = geom.add_line(pt1, pt2)
-    l23 = geom.add_line(pt2, pt3)
-    l34 = geom.add_line(pt3, pt4)
-    l45 = geom.add_line(pt4, pt5)
-    l56 = geom.add_line(pt5, pt6)
-    l61 = geom.add_line(pt6, pt1)
-    
-    l25 = geom.add_line(pt2, pt5)
-
-    loop1 = geom.add_curve_loop([l12,l23,l34,l45,l56,l61])
-    
-    geom.add_plane_surface(loop1)
-
-    geom.synchronize()
-    g_mesh = geom.generate_mesh(order=1,algorithm=2)
-
-   
-g_mesh.points.shape[1]
-coor=g_mesh.points
-conn=g_mesh.cells_dict['triangle']
-# here gmsh orders the vertices counterclockwise seen from +z: the element normals are +e_3, no swap is needed
-# swap_c = conn.copy()
-# swap_c[:,0]=conn[:,2]
-# swap_c[:,2]=conn[:,0]
-# conn=swap_c
+# BigWham arrays: coordinates (n_nodes, 3) and connectivity by node index (from the gmsh node tags)
+index = np.zeros(node_tags.max() + 1, dtype=np.int64)
+index[node_tags] = np.arange(len(node_tags))
+coor = xyz.reshape(-1, 3)
+conn = index[tri_nodes].reshape(-1, 3)
+# the boundary loop is counterclockwise seen from +z: gmsh orders the vertices counterclockwise,
+# the element normals are +e_3, no vertex swap is needed (checked below with get_element_normals)
+print("number of elements:", conn.shape[0])
 
 ## plotting the unstructured mesh
 import matplotlib
