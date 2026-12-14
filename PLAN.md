@@ -213,16 +213,49 @@ For each notebook: run it with bigwham4py 2.0, then
 
 ## Step B: reorganise around the bigwham4py 2.0 layers
 
-- [ ] `conventions.md`: DD sign, local frames, components, kernel names and
-      types (from `docs/kernel_conventions.md` of BigWham).
-- [ ] `getting-started/`: `BEMatrix` + `bw.solve` + preconditioners;
-      tip correction and `stress_intensity_factors`; fields at points
-      (`compute_displacements`, `compute_stresses`, displacement gradients);
-      `BEMatrix.save` / `load`; `list_kernels()`.
-- [ ] `bw.mesh`: reading gmsh meshes, orientation checks (one notebook,
-      reused by the bounded-body examples).
-- [ ] `tests/`: pytest checks of `bwtutorials.solutions`, and a test that
-      executes every notebook (catches API changes of bigwham4py).
+- [x] `conventions.md` (signs, right-hand sides, local frames per family,
+      layout, `convert_to_local`, body boundaries, kernel names and types,
+      `list_kernels()` keys, properties and units, geometry errors) and
+      `install.md`; front page updated (version 2.0, parts).
+- [x] `getting-started/`: `solvers_and_preconditioners` (bw.solve,
+      SolveInfo, Jacobi / block-Jacobi / ILU, GMRES vs BiCGStab, restart,
+      2D uniform and graded meshes, 3D penny); `crack_tips_and_sif` (tip
+      correction, K_I, K_II, K_III in 2D and 3D, refinement);
+      `bematrix_toolbox` (list_kernels, square / rectangular / point
+      receivers, frames, fields and displacement gradients at points,
+      save / load); `meshing_with_gmsh` (gmsh API, `bw.mesh` read,
+      orientation, orient, flip, mesh_report, distance_ratio).
+- [x] pygmsh replaced by the gmsh API (`bwtutorials.meshes.penny_mesh`,
+      conforming disks; errors unchanged to 3 digits); pygmsh removed from
+      the environment.
+- [x] `uniaxial_pull_2d` redone with `ElasticSystem` (rollers; first order
+      in u and interior stress; tractions only with the rigid modes); back
+      in the book.
+- [x] `tests/`: `test_solutions.py` (12 checks of the closed forms) and
+      `test_notebooks.py` (executes every notebook of the TOC); all 42 pass
+      (2.5 min).
+- [ ] `penny_shaped_crack_threading_timing`: vary the thread count (run on
+      an idle machine).
+- [ ] `bematrix_toolbox`: the save / load section writes two ~200 MB files
+      (3750 triangles) in a temporary folder; a smaller mesh would do.
+- [ ] Mesh helpers defined inline in the solvers and crack-tip notebooks
+      could use `bwtutorials.meshes`.
+
+#### Found in step B, for BigWham
+- `install.md`: 2.0 is only on `dev` of `GeoEnergyLab-EPFL/BigWham_dev`
+  (private); the public `GeoEnergyLab-EPFL/BigWham` is 1.0. The page says
+  "access on request": to confirm, and to update at the release.
+- Input checks missing: a zero-length `2DS0` segment is accepted (NaN rows);
+  `3DR0` accepts a non-rectangular quadrilateral (the release notes say
+  elements of non-positive area are rejected; `bw.mesh.read` checks
+  rectangles).
+- `bw.mesh.orientation` returns `consistent=False` for every open component
+  (a crack), contrary to its docstring.
+- `ElasticSystem`: the number of free rigid modes is only readable through
+  the private `system._cons.m` (also used by benchmark F6).
+- A point on an element gives NaN only when it lies exactly in the element's
+  plane (z' == 0): on a tilted element round-off gives a finite one-sided
+  value (documented rule, `kernel_conventions.md` §9.4).
 
 ## Step C: new examples
 

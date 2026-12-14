@@ -91,6 +91,10 @@ open _build/html/index.html              # check locally
 uv run jupyter-book build . --all        # full rebuild (after a bigwham4py change)
 ```
 
+- Tests: `uv run pytest -m "not notebooks"` (closed-form solutions, under a
+  second), `uv run pytest` (also executes every notebook of the TOC, about
+  2.5 min): run them before committing a change to a notebook or to
+  `src/bwtutorials`.
 - A build must finish without warnings or failed cells; a failing notebook is
   fixed, not left out silently.
 - Publishing to GitHub Pages (`gh-pages` branch, public):

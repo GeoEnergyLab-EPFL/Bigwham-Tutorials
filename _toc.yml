@@ -1,15 +1,22 @@
 # Table of contents (Jupyter Book 1). Notebooks are the MyST Markdown files.
 # Parts follow the folders. Examples not listed here are not built
-# (only_build_toc_files in _config.yml): bounded-bodies/2d/uniaxial_pull_2d
-# is left out until it is redone with ElasticSystem (PLAN.md, step B).
+# (only_build_toc_files in _config.yml).
 format: jb-book
 root: frontmatter
 title: BigWham tutorials
 parts:
+  - caption: Before starting
+    chapters:
+    - file: install.md
+    - file: conventions.md
   - caption: Starting with BigWham
     chapters:
     - file: getting-started/bigwham_first_steps_griffith.md
+    - file: getting-started/solvers_and_preconditioners.md
+    - file: getting-started/crack_tips_and_sif.md
+    - file: getting-started/bematrix_toolbox.md
     - file: getting-started/displacements_stresses_griffith_crack_2DS0.md
+    - file: getting-started/meshing_with_gmsh.md
   - caption: Infinite medium - 2D
     chapters:
     - file: infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1.md
@@ -39,6 +46,9 @@ parts:
   - caption: Half space
     chapters:
     - file: half-space/half_space_deep_penny_shaped_crack_tensile_T0.md
+  - caption: Bodies with a boundary - 2D
+    chapters:
+    - file: bounded-bodies/2d/uniaxial_pull_2d.md
   - caption: Performance
     chapters:
     - file: performance/bigwham_hmat_computational_scaling_griffith.md
