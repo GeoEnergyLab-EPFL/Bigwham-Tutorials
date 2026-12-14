@@ -27,9 +27,14 @@ def width_finite_region(r_corr,R=1,R_w=0.5,sig=1.,G=1.,nu=0.25):
     mu_1 =  np.sqrt((1-m*m)/(1-rho_smaller_rw**2))
     w_smaller_rw = np.sqrt(1-rho_smaller_rw*rho_smaller_rw)-mu_1+m*ellipeinc(np.arcsin(mu_1),(rho_smaller_rw/m)**2)
     mu_2 =  np.sqrt((1-rho_larger_rw**2)/(1-m*m))
-    w_larger_rw = np.sqrt(1-rho_larger_rw**2) - mu_2+rho_larger_rw*ellipeinc(np.arcsin(mu_2),(m/rho_larger_rw)**2) + \
-                ((m*m-rho_larger_rw**2)/rho_larger_rw)*ellipkinc(np.arcsin(mu_2),(m/rho_larger_rw)**2)
-    w_all = r_corr*0
-    w_all[np.argwhere(r_corr<R_w).flatten()]=fact*w_smaller_rw
-    w_all[np.argwhere(r_corr>=R_w).flatten()]=fact*w_larger_rw
+    # last term: (m^2 - rho^2)/rho * F(arcsin(mu_2), m^2/rho^2); at rho = m it is 0 * F(pi/2, 1) = 0 * inf,
+    # whose limit is 0: evaluated only for rho > m
+    k_term = np.zeros_like(rho_larger_rw)
+    away = rho_larger_rw > m
+    k_term[away] = ((m*m-rho_larger_rw[away]**2)/rho_larger_rw[away])*ellipkinc(np.arcsin(mu_2[away]),(m/rho_larger_rw[away])**2)
+    w_larger_rw = np.sqrt(1-rho_larger_rw**2) - mu_2+rho_larger_rw*ellipeinc(np.arcsin(mu_2),(m/rho_larger_rw)**2) + k_term
+    w_all = r_corr*0.
+    # the dimensionless openings above are scaled by the crack radius R
+    w_all[np.argwhere(r_corr<R_w).flatten()]=fact*R*w_smaller_rw
+    w_all[np.argwhere(r_corr>=R_w).flatten()]=fact*R*w_larger_rw
     return w_all
