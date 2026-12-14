@@ -121,8 +121,11 @@ The results are acceptable: the relative L2 error increases from 3.4 % (uniform 
 
 # Uniform vs tip refined !
 
+We now refine the mesh toward the crack tips. The element size is $h_{coarse}$ for $|x_1|<0.6$, then $h_{coarse}/2$ up to $|x_1|=0.7$, $h_{coarse}/4$ up to $|x_1|=0.8$ and $h_{coarse}/8$ beyond. With $h_{coarse}=0.4$, the nodes fall at $0$, $0.4$ and $0.8$, such that the intermediate sizes are skipped: each half of the crack has two elements of size 0.4, then four elements of size 0.05 near the tip (a jump of the element size by a factor 8), 12 elements in total.
+
 ```{code-cell} ipython3
-# a factor 2 then 2 etc. refinement as we approach the tip
+# refinement toward the tip: element size h_coarse for x < 0.6, h_coarse/2 up to 0.7, h_coarse/4 up to 0.8, h_coarse/8 beyond
+# (with h_coarse = 0.4 the nodes fall at 0, 0.4, 0.8: the size jumps from 0.4 to 0.05 at x = 0.8)
 h_coarse=0.4
 coor_xp = np.array([0.])
 k=0
@@ -167,7 +170,7 @@ if (kernel =="2DS1-H"):
 w_true=width_griffith(x_coor_,a=1,sig=1,G=1,nu=0.25)
 ```
 
-We compare the solution of such refinement with the solution using an uniform mesh ... of course with the same unumber of element.
+We compare the solution on this refined mesh with the solution on a uniform mesh with the same number of elements.
 
 ```{code-cell} ipython3
 x_coor_U,dd_U,w_true_U,rmse_U,l2rel_U =solveGriffith(int(h.shape_[0]/2),a=1,kernel = "2DS0-H",uniform=True)
@@ -185,12 +188,13 @@ l2rel_R = np.linalg.norm(dd[:,1]-w_true)/np.linalg.norm(w_true)
 print(f"S0, {nelts} elements: relative L2 error {l2rel_R:.2e} (refined mesh), {l2rel_U:.2e} (uniform mesh)")
 ```
 
-... we see that the solution with an uniform mesh is better: the relative L2 error is 22 % on the refined mesh, against 7.8 % on the uniform mesh with the same number of elements (12). Of course if the initial element size is reduced, it is better, but consistently the uniform mesh is better than the refined one.
+... we see that the solution with an uniform mesh is better: the relative L2 error is 22 % on the refined mesh, against 7.8 % on the uniform mesh with the same number of elements (12). Reducing $h_{coarse}$ improves the solution on the refined mesh (the element size then decreases by factors of 2 toward the tip), but the uniform mesh with the same number of elements remains better: relative L2 errors of 8.4 % vs 3.6 % for $h_{coarse}=0.2$ (28 elements), 9.5 % vs 1.9 % for $h_{coarse}=0.1$ (58 elements), and 4.9 % vs 1.0 % for $h_{coarse}=0.05$ (112 elements).
 
-If we use 2DS1 element, we can alleviate that.
+We now use 2DS1 (piece-wise linear) elements on the same refined mesh.
 
 ```{code-cell} ipython3
-# a factor 2 then 2 etc. refinement as we approach the tip
+# refinement toward the tip: element size h_coarse for x < 0.6, h_coarse/2 up to 0.7, h_coarse/4 up to 0.8, h_coarse/8 beyond
+# (with h_coarse = 0.4 the nodes fall at 0, 0.4, 0.8: the size jumps from 0.4 to 0.05 at x = 0.8)
 h_coarse=0.4
 coor_xp = np.array([0.])
 k=0
@@ -200,7 +204,7 @@ while coor_xp[k] < 1. :
     elif coor_xp[k] < 0.7 :
          d_x = h_coarse/2.
     elif coor_xp[k] < 0.8 :
-         d_x = h_coarse/8.
+         d_x = h_coarse/4.
     else:
         d_x = h_coarse/8.
     coor_xp=np.append(coor_xp,np.array([coor_xp[k]+d_x])).flatten()
@@ -249,9 +253,9 @@ l2rel_R = np.linalg.norm(dd[:,1]-w_true)/np.linalg.norm(w_true)
 print(f"S1, {nelts} elements: relative L2 error {l2rel_R:.2e} (refined mesh), {l2rel_U:.2e} (uniform mesh)")
 ```
 
-With S1 elements, the relative L2 error on the refined mesh (5.1 %) is smaller than on the uniform mesh with the same number of elements (6.8 %).
+With S1 elements, the relative L2 error on the refined mesh (5.1 %) is smaller than on the uniform mesh with the same number of elements (6.8 %). This only holds for this very coarse mesh: for $h_{coarse}=0.2$ the two errors are close (2.3 % refined vs 2.9 % uniform), and for $h_{coarse}=0.1$ and $0.05$ the uniform mesh is better (1.4 % vs 6.4 %, and 0.7 % vs 3.3 %).
 
 ## Take home messages
 
  - Small variation of element sizes (within an average uniform mesh size) are acceptable for S0 elements (S1 are better though) - here the mesh size is 'still' roughly uniform over the domain,
- - Refinement toward the tip by decreasing mesh size by 2 results in globally poorer results for S0 elements compared to uniform mesh. However, with S1 elements, refinement yields  very good results.
+ - A mesh refined toward the tips gives poorer results than a uniform mesh with the same number of elements: always for S0 elements in these tests, and for S1 elements except on the coarsest mesh ($h_{coarse}=0.4$, 12 elements). Abrupt changes of the element size are detrimental; a uniform mesh is the safe choice for these elements.
