@@ -79,6 +79,9 @@ Environment: `uv sync` at the root creates `.venv/` (Python 3.12) with
 `uv sync --reinstall-package bigwham4py`. Run everything through `uv run`
 (or `.venv/bin/...`); the system Python has none of these packages.
 Interactive editing: `uv run jupyter lab` (saves both files of a pair).
+Before running notebooks, check whether `~/Codes/BigWham_dev` changed since the
+last build (`git -C ~/Codes/BigWham_dev log -1`, `git status`); if so, rebuild
+first and tell the user. The same steps are in README.md, "Working locally".
 
 ```bash
 uv run jupyter-book build .              # executes changed notebooks (cache), writes _build/html
