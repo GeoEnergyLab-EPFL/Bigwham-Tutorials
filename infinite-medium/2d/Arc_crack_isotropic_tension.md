@@ -108,8 +108,8 @@ plt.legend(['BigWham','Analytical '])
 ```
 
 ```{code-cell} ipython3
-plt.plot(phi,ds,'.-')
 plt.plot(phi,dd[:,0],'.-')
+plt.plot(phi,ds,'-')
 plt.xlabel(r'$\phi \in [-145^\circ, 145^\circ]$  ')
 plt.ylabel('Fracture shear displacement discontinuity (slip) ')
 plt.legend(['BigWham','Analytical '])
@@ -155,7 +155,7 @@ K2_num = np.abs(0.5*(dd[0,0]+dd[1,0]))* Ep / (np.sqrt(32./np.pi)*np.sqrt(1*h_x))
 (K1_ref,K2_ref)=ArcCrackIsotropicTension_SIF(theta)
 
 print('K_I reference:',K1_ref, 'Num est.:' , K1_num)
-print('K_II rereferencef:',K2_ref, 'Num est.:' , K2_num)
+print('K_II reference:',K2_ref, 'Num est.:' , K2_num)
 
 print(['Relative error K_I:',np.abs(1-(K1_num/K1_ref)),'Relative error K_II:',np.abs(1-(K2_num/K2_ref))])
 ```

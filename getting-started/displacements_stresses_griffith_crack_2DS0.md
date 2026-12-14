@@ -90,12 +90,10 @@ u,v = displacement_griffith(x_obs+yoffset*(1j),a=a,sig=1,nu=nu,G=G)
 w = (4*1/Eprime)*np.sqrt(a**2-colpts[:,0]**2)   # Crack opening displacement discontinuity from analytical solution 
 # compute displacement via BEM representation
 d = np.transpose([w*0.,w])
-zt = time.process_time()
+zt = time.perf_counter()
 disp=h.compute_displacements(obs_pts,d)   # DD = u^+ - u^-, positive in opening (BigWham >= 2.0)
-zt = time.process_time()
-elapsed = (time.process_time() - zt) 
-#print("number of active threads for MatVec", h.get_omp_threads())
-print("elapsed time", elapsed)
+elapsed = time.perf_counter() - zt
+print(f"elapsed time: {elapsed:.3f} s")
 ```
 
 ```{code-cell} ipython3
@@ -120,11 +118,8 @@ plt.ylabel('Relative difference on $u_1$')
 plt.plot(x_obs,disp[:,1],'.')
 plt.plot(x_obs,v)
 plt.xlabel('$x_1$')
-plt.ylabel('$u_1$')
-plt.legend(['BigWham','Analytical'])
-
-2/Eprime
-w.max()/2
+plt.ylabel('$u_2$')
+plt.legend(['BigWham','Analytical']);
 ```
 
 ```{code-cell} ipython3

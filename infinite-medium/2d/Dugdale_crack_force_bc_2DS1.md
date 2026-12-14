@@ -27,7 +27,7 @@ t(x) =
     \end{cases}
 $$
 
-Then, the analytical displacement solution (opening) for the BCSD crack is given as seen in Weertman (1996), 
+Then, the analytical displacement solution (opening) for the BCSD crack is given as seen in {cite}`Weer96`, 
 $$
 \Delta u_n(x) = {2 (1-\nu) \tau_F \over \pi G} \{ a \ln \big| {\sqrt{c^2 - a^2} + \sqrt{c^2 - x^2} \over \sqrt{c^2 - a^2} - \sqrt{c^2 - x^2}} \big| - x \ln \big| {x\sqrt{c^2 - a^2} + a\sqrt{c^2 - x^2} \over x\sqrt{c^2 - a^2} - a\sqrt{c^2 - x^2}} \big| \}
 $$
@@ -75,6 +75,18 @@ pre_fac = - 2 * ((alpha*tau_F) / (np.pi*G))
 a = 1.0
 pz_fac = 1 / (np.cos((np.pi*sigma_A)/(2*tau_F)))
 c = 2*a
+
+def dugdale_opening(x):
+    """Analytical opening of the Dugdale crack (Weertman 1996), positive in opening.
+    At |x| = a the formula is of the form 0/0: we use its limit, 4 (1-nu) tau_F a ln(c/a) / (pi G)."""
+    x = np.asarray(x, dtype=float)
+    pzl2 = np.sqrt(c**2 - a**2)
+    w = np.full(x.shape, -2 * pre_fac * a * np.log(c / a))   # value at |x| = a
+    away = ~np.isclose(np.abs(x), a)
+    xa = x[away]
+    ctzl2 = np.sqrt(np.maximum(c**2 - xa**2, 0.))
+    w[away] = pre_fac * (xa*np.log(np.abs((xa*pzl2 + a*ctzl2)/(xa*pzl2 - a*ctzl2))) - a*np.log(np.abs((pzl2 + ctzl2)/(pzl2 - ctzl2))))
+    return w
 
 #plastic zone formula
 #pz_fac_2 = 1 + 2*pz_fac*np.sin((np.pi*sigma_A)/(4*tau_F))**2
@@ -124,8 +136,9 @@ print("Pressure between |x| = ", a , " and ", c , " is = ", pz_pressure)
 ```{code-cell} ipython3
 print("GMRES info:", info)
 dd_calc_norm = dd_calc/(-a*pre_fac)  # opening scaled by 2 (1-nu) tau_F a / (pi G)
+nodes = coor[conn].reshape(-1, 2)    # the 2DS1-H unknowns are the DD at the two nodes of each element
 plt.figure()
-plt.plot(col_pts[:, 0], dd_calc_norm.reshape(-1, 2)[:, 1], ".")
+plt.plot(nodes[:, 0], dd_calc_norm.reshape(-1, 2)[:, 1], ".")
 
 plt.title("Displacement solution")
 plt.xlabel("Position along crack")
@@ -133,7 +146,7 @@ plt.ylabel("Displacement")
 ```
 
 ```{code-cell} ipython3
-nelts_array = [10**i for i in range(5)]
+nelts_array = [10**i for i in range(1, 5)]   # from 10 elements: with one element, both nodes are at the crack ends (zero opening)
 rel_err_array = []
 
 for nelts in nelts_array:
@@ -166,13 +179,10 @@ for nelts in nelts_array:
 
     dd_calc_norm = dd_calc/(-a*pre_fac)
 
-    dd = np.zeros(col_pts.shape)
-    pzl2 = np.sqrt(c**2 - a**2)
-    x_pzl2 = col_pts[:, 0]*pzl2
-    ctzl2 = np.sqrt(c**2 - col_pts[:, 0]**2)
-    a_ctzl2 = a*ctzl2
-
-    dd[:, 1] = pre_fac * (col_pts[:, 0]*np.log(abs((x_pzl2 + a_ctzl2)/(x_pzl2 - a_ctzl2))) - a*np.log(abs((pzl2 + ctzl2)/(pzl2 - ctzl2))))
+    # analytical opening at the nodes (the 2DS1-H unknowns are nodal)
+    nodes = coor[conn].reshape(-1, 2)
+    dd = np.zeros(nodes.shape)
+    dd[:, 1] = dugdale_opening(nodes[:, 0])
 
     rel_err = np.linalg.norm(dd_calc - dd.flatten()) / np.linalg.norm(dd)  # dd: analytical opening
     print("L2 Rel error {}".format(rel_err))
@@ -219,16 +229,16 @@ plt.show()
 print(h_array)
 print(rel_err_array)
 
-log_h = np.log(np.asarray(h_array)[2:])
-log_rel_array = np.log(np.asarray(rel_err_array)[2:])
+log_h = np.log(np.asarray(h_array)[1:])           # fit from 100 elements on
+log_rel_array = np.log(np.asarray(rel_err_array)[1:])
 
-m, c = np.polyfit(log_h, log_rel_array, 1)
+m, b_fit = np.polyfit(log_h, log_rel_array, 1)   # (not c: the cohesive zone length)
 
 print(m)
-print(c)
+print(b_fit)
 ```
 
-The relative error on the opening, $\|\Delta\mathbf{u}-\Delta\mathbf{u}^{\text{analytical}}\|_2 / \|\Delta\mathbf{u}^{\text{analytical}}\|_2$, is larger than 1 with a single element, then decreases as $h$ (fitted slope 0.97): $6.1 \times 10^{-2}$ with 10 elements, $5.9 \times 10^{-3}$ with 100 elements, $6.6 \times 10^{-5}$ with $10^4$ elements. Here $c=2a$, so that $|x|=a$ falls on a node for 100 elements and more: no element straddles the jump of the prescribed traction.
+The relative error on the opening, $\|\Delta\mathbf{u}-\Delta\mathbf{u}^{\text{analytical}}\|_2 / \|\Delta\mathbf{u}^{\text{analytical}}\|_2$, the analytical opening being evaluated at the nodes of the elements (the 2DS1-H unknowns are nodal), decreases roughly as $h$ (fitted slope 0.88 from 100 elements on): $2.5 \times 10^{-2}$ with 10 elements, $1.8 \times 10^{-3}$ with 100 elements, $1.7 \times 10^{-4}$ with 1000 elements and $3.0 \times 10^{-5}$ with $10^4$ elements. Here $c=2a$, so that $|x|=a$ falls on a node for 100 elements and more: no element straddles the jump of the prescribed traction.
 
 ```{code-cell} ipython3
 plt.figure()

@@ -88,7 +88,8 @@ import matplotlib.pyplot as plt
 from matplotlib import cm
 
 r_v = np.sqrt(xv**2 + yv**2) 
-Z = width(r_v,R=1,G=G,nu=nu) 
+with np.errstate(invalid='ignore'):   # NaN outside the crack (r > 1): not plotted
+    Z = width(r_v,R=1,G=G,nu=nu) 
 
 # Plot the surface
 fig, ax = plt.subplots()
@@ -119,7 +120,8 @@ First we impose the solution of the fracture width (as function of radial distan
 # compute real width
 col_pts = h.getCollocationPoints()
 rr_col_pts = np.sqrt(col_pts[:,0]**2+col_pts[:,1]**2)
-width_c = np.nan_to_num(width(rr_col_pts,R=1,G=G,nu=nu))
+with np.errstate(invalid='ignore'):   # NaN outside the crack, set to 0
+    width_c = np.nan_to_num(width(rr_col_pts,R=1,G=G,nu=nu))
 true_dd =np.zeros(rr_col_pts.size*3)
 true_dd[2::3]=width_c
 ```

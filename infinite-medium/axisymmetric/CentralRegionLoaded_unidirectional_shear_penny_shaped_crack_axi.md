@@ -102,7 +102,7 @@ With 1000 elements, the relative $L_2$ error on the slip is about 0.14 %, the sa
 
 # Convergence study 
 
-We vary the mesh for the case of  Rw=0.9 - akin to a cohesive
+We vary the mesh for the case of $R_w=0.95$ - akin to a cohesive
 
 ```{code-cell} ipython3
 R_w=0.95
@@ -133,7 +133,7 @@ print("relative L2 error:", dict(zip(rn.tolist(), np.round(l2, 6).tolist())))
 print(f"rate of convergence (fit for n >= 100): {-np.polyfit(np.log(rn[fit]), np.log(l2[fit]), 1)[0]:.2f}")
 ```
 
-The relative $L_2$ error on the slip converges at a rate of about 0.96, close to linear: it decreases from $4.9\times10^{-3}$ with 100 elements to $3\times10^{-5}$ with 20'000 elements. For 10 and 50 elements, a collocation point lies exactly at $r=R_w$, where `width_finite_region` evaluates $0\times\infty$ (NaN, with a `RuntimeWarning`): these two meshes are missing from the plot.
+The relative $L_2$ error on the slip converges at a rate of about 0.96, close to linear: it decreases from $4.9\times10^{-3}$ with 100 elements to $3\times10^{-5}$ with 20'000 elements. For 10 and 50 elements, a collocation point lies exactly at $r=R_w$, where the load jumps: their errors ($8.9\times10^{-3}$ and $4.4\times10^{-3}$) are lower than those of the neighbouring meshes.
 
 ```{code-cell} ipython3
 

@@ -23,7 +23,7 @@ We impose a unit opening displacement discontinuity on a segment centered around
 $\Delta u_2 (x_1,x_2=0)=u_2^+(x_1,x_2=0)-u_2^-(x_1,x_2=0)= 1 $, $\Delta u_1 (x_1,x_2=0)=0$ for $x_1 \in [-a,a]$, with $a=2.3$,
 
 in a linearly infinite isotropic elastic solid with properties:
-- Shear modulus $G= 15.2 $
+- Shear modulus $G= 1 $
 - Poisson's ratio $\nu=0.25$
 
 The superscripts $+$ and $-$ denote the upper ($x_2=0^+$) and lower ($x_2=0^-$) faces of the segment. This is the sign convention of BigWham (from version 2.0 on): the displacement discontinuity is $\Delta u_i = u_i^+ - u_i^-$, with the normal of the element $\mathbf{n}=\mathbf{e}_2$ pointing from the $-$ face to the $+$ face, such that a positive normal displacement discontinuity is an opening.

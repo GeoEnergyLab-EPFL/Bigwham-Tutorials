@@ -54,9 +54,9 @@ def create_h_mat_2DS0(nelts=20,eta=1,max_leaf_size=64,eps_aca=1.e-4,n_openMP_thr
     E = (2 * G) * (1 + nu) # Young's modulus [Pa]
     elas_prop = np.array([E, nu]) # an array for the BigWham interface
     kernel_elt = "2DS0-H"  # 2D elastic P0 element (piece-wise constant displacement discontinuity for fracture)
-    zt = time.process_time()
+    zt = time.perf_counter()   # wall-clock time (process_time would sum the CPU time of all the threads)
     h = BEMatrix(kernel_elt, coor, conn, elas_prop, max_leaf_size, eta, eps_aca)
-    mat_construct_time = (time.process_time() - zt)
+    mat_construct_time = time.perf_counter() - zt
     return h,mat_construct_time
 ```
 

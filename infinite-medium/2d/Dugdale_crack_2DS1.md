@@ -25,7 +25,7 @@ $$
 
 We construct an augmented collocation matrix to place two collocation points per element.
 
-The faces are free of traction for $|x| < a$ and carry the cohesive (tensile) traction $\tau_F$ for $a < |x| \leq c$. The traction induced by the displacement discontinuity, $\mathbb{E}_H \cdot \Delta\mathbf{u}$, balances the remote one, $\sigma_A$: the analytical traction solution for the BCSD crack is given as seen in Weertman (1996), 
+The faces are free of traction for $|x| < a$ and carry the cohesive (tensile) traction $\tau_F$ for $a < |x| \leq c$. The traction induced by the displacement discontinuity, $\mathbb{E}_H \cdot \Delta\mathbf{u}$, balances the remote one, $\sigma_A$: the analytical traction solution for the BCSD crack is given as seen in {cite}`Weer96`, 
 $$
 t(x) =
     \begin{cases}
@@ -74,6 +74,18 @@ pre_fac = - 2 * ((alpha*tau_F) / (np.pi*G))
 
 a = 1.0 
 c = 2.0
+
+def dugdale_opening(x):
+    """Analytical opening of the Dugdale crack (Weertman 1996), positive in opening.
+    At |x| = a the formula is of the form 0/0: we use its limit, 4 (1-nu) tau_F a ln(c/a) / (pi G)."""
+    x = np.asarray(x, dtype=float)
+    pzl2 = np.sqrt(c**2 - a**2)
+    w = np.full(x.shape, -2 * pre_fac * a * np.log(c / a))   # value at |x| = a
+    away = ~np.isclose(np.abs(x), a)
+    xa = x[away]
+    ctzl2 = np.sqrt(np.maximum(c**2 - xa**2, 0.))
+    w[away] = pre_fac * (xa*np.log(np.abs((xa*pzl2 + a*ctzl2)/(xa*pzl2 - a*ctzl2))) - a*np.log(np.abs((pzl2 + ctzl2)/(pzl2 - ctzl2))))
+    return w
 ```
 
 ```{code-cell} ipython3
@@ -111,34 +123,19 @@ col_pts_aug[count, :] = coor[i+1, :]
 ```
 
 ```{code-cell} ipython3
+# the 2DS1-H unknowns are the displacement discontinuities at the two nodes of each element
 dd = np.zeros(col_pts_aug.shape)
-
-pzl2 = np.sqrt(c**2 - a**2) 
-x_pzl2 = col_pts_aug[:, 0]*pzl2
-ctzl2 = np.sqrt(c**2 - col_pts_aug[:, 0]**2)
-a_ctzl2 = a*ctzl2
-
-dd[:, 1] = pre_fac * (col_pts_aug[:, 0]*np.log(abs((x_pzl2 + a_ctzl2)/(x_pzl2 - a_ctzl2))) - a*np.log(abs((pzl2 + ctzl2)/(pzl2 - ctzl2))))
-
-#due to nan value at derivative discontinuity at x=+/-a for dd, the following substitutions are made
-dd[:, 1][int(len(dd)/4)-1] = 0.6618431437
-dd[:, 1][int(len(dd)/4)] = 0.6618431437
-dd[:, 1][int(3*len(dd)/4)-1] = 0.6618431437
-dd[:, 1][int(3*len(dd)/4)] = 0.6618431437
-
-#runtime warnings below are to be ignored
+dd[:, 1] = dugdale_opening(col_pts_aug[:, 0])
 ```
 
 ```{code-cell} ipython3
-# calculate tractions
+# calculate tractions: E_H . DD at the collocation points (two per element, inside the element)
 t = hmat.matvec(dd.flatten())
+col_pts = hmat.getMeshCollocationPoints()
 
-t_anal = np.zeros(col_pts_aug.shape)
+t_anal = np.zeros(col_pts.shape)
 t_anal[:, 1] = ct_pressure
-
-for i in range(len(t_anal)):
-    if abs(col_pts_aug[i][0])>=a:
-        t_anal[i][1] = pz_pressure
+t_anal[np.abs(col_pts[:, 0]) >= a, 1] = pz_pressure
 ```
 
 ```{code-cell} ipython3
@@ -150,19 +147,19 @@ plt.ylabel("Displacement")
 ```
 
 ```{code-cell} ipython3
-plt.plot(col_pts_aug[:, 0], t.reshape(-1, 2)[:, 1])
-plt.plot(col_pts_aug[:, 0], t_anal[:, 1])
+plt.plot(col_pts[:, 0], t.reshape(-1, 2)[:, 1])
+plt.plot(col_pts[:, 0], t_anal[:, 1])
 plt.legend(["Numerical", "Analytical"])
 plt.title("Traction solution")
 plt.xlabel("Position along crack")
 plt.ylabel("Traction")
 
 err_t = np.abs(t.reshape(-1, 2)[:, 1] - t_anal[:, 1]) / tau_F
-near_a = np.abs(np.abs(col_pts_aug[:, 0]) - a) < 2 * (2 * c / nelts)  # the two elements on each side of |x| = a
+near_a = np.abs(np.abs(col_pts[:, 0]) - a) < 2 * (2 * c / nelts)  # the two elements on each side of |x| = a
 print(f"max error on the normal traction / tau_F: {err_t.max():.2e} (all elements), {err_t[~near_a].max():.2e} (away from |x| = a)")
 ```
 
-The traction computed from the exact opening matches the analytical one, $-\sigma_A$ on the open part of the crack and $\tau_F-\sigma_A$ in the cohesive zone, away from $|x|=a$: the error is about 1 % of $\tau_F$ there. It is much larger, about half of $\tau_F$, on the elements next to $|x|=a$, where the cohesive traction jumps and the slope of the opening is logarithmically singular.
+The traction computed from the exact opening matches the analytical one, $-\sigma_A$ on the open part of the crack and $\tau_F-\sigma_A$ in the cohesive zone, away from $|x|=a$: the error is about 1 % of $\tau_F$ there. It is much larger, about 0.44 $\tau_F$, on the elements next to $|x|=a$, where the cohesive traction jumps and the slope of the opening is logarithmically singular.
 
 ```{code-cell} ipython3
 nelts_array = [10**i for i in range(6)]
@@ -186,40 +183,18 @@ for nelts in nelts_array:
     elas_prop = np.array([E, nu])
     hmat = BEMatrix(kernel, coor, conn, elas_prop, max_leaf_size, eta, eps_aca,n_openMP_threads=8)
 
-    col_pts = np.zeros((conn.shape[0] * 2, conn.shape[1]))
-    count = 0
-    col_pts[count, :] = coor[0, :]
-    count += 1
-    for i in range(1, coor.shape[0] -  1):
-        col_pts[count, :] = coor[i, :]
-        count += 1
-        col_pts[count, :] = coor[i, :]
-        count += 1
-    col_pts[count, :] = coor[-1, :]  # last node of the mesh (DD of the last element at x = c)
+    # nodal DD: the two nodes of each element
+    nodes = coor[conn].reshape(-1, 2)
+    dd = np.zeros(nodes.shape)
+    dd[:, 1] = dugdale_opening(nodes[:, 0])
 
-    dd = np.zeros(col_pts.shape)
-
-    pzl2 = np.sqrt(c**2 - a**2)
-    x_pzl2 = col_pts[:, 0]*pzl2
-    ctzl2 = np.sqrt(c**2 - col_pts[:, 0]**2)
-    a_ctzl2 = a*ctzl2
-
-    dd[:, 1] = pre_fac * (col_pts[:, 0]*np.log(abs((x_pzl2 + a_ctzl2)/(x_pzl2 - a_ctzl2))) - a*np.log(abs((pzl2 + ctzl2)/(pzl2 - ctzl2))))
-
-    #if nelts > 20:
-    dd[:, 1][int(len(dd)/4)-1] = 0.6618431437
-    dd[:, 1][int(len(dd)/4)] = 0.6618431437
-    dd[:, 1][int(3*len(dd)/4)-1] = 0.6618431437
-    dd[:, 1][int(3*len(dd)/4)] = 0.6618431437
-
-    # calculate tractions
+    # calculate tractions at the collocation points
     t = hmat.matvec(dd.flatten())
+    col_pts = hmat.getMeshCollocationPoints()
 
     t_anal = np.zeros(col_pts.shape)
     t_anal[:, 1] = ct_pressure
-    for i in range(len(t_anal)):
-        if abs(col_pts[i][0])>=a:
-            t_anal[i][1] = pz_pressure
+    t_anal[np.abs(col_pts[:, 0]) >= a, 1] = pz_pressure
 
     rel_err = np.linalg.norm(t - t_anal.flatten()) / np.linalg.norm(t_anal)
     print("L2 Rel error {}".format(rel_err))
@@ -274,13 +249,13 @@ print(rel_err_array)
 log_h = np.log(np.asarray(h_array)[2:])
 log_rel_array = np.log(np.asarray(rel_err_array)[2:])
 
-m, c = np.polyfit(log_h, log_rel_array, 1)
+m, b_fit = np.polyfit(log_h, log_rel_array, 1)   # (not c: the cohesive zone length)
 
 print(m)
-print(c)
+print(b_fit)
 ```
 
-The relative error on the traction, $\|\mathbf{t}-\mathbf{t}^{\text{analytical}}\|_2 / \|\mathbf{t}^{\text{analytical}}\|_2$, is larger than 1 with 1 and 10 elements, then decreases from 0.14 with 100 elements to $8.5 \times 10^{-3}$ with $10^5$ elements (fitted slope 0.42). As with the 2DS0-H element, the convergence is slow because the error on the elements next to $|x|=a$ does not decrease when the mesh is refined.
+The relative error on the traction, $\|\mathbf{t}-\mathbf{t}^{\text{analytical}}\|_2 / \|\mathbf{t}^{\text{analytical}}\|_2$ (the tractions being compared at the collocation points of the elements, while the imposed opening is the nodal one), is 1 with a single element (its two nodes are at the crack ends, where the opening vanishes), 0.12 with 10 and 100 elements, then decreases to $3.7 \times 10^{-3}$ with $10^5$ elements: it converges as $h^{1/2}$ (fitted slope 0.50 from 100 elements on). As with the 2DS0-H element, the convergence is slow because the error on the elements next to $|x|=a$ does not decrease when the mesh is refined.
 
 ```{code-cell} ipython3
 plt.figure()

@@ -26,7 +26,7 @@ $$
 $$
 with $ \sigma_c$ the peak tensile strength, and $c-a$ the cohesive zone length.
 
-The corresponding normal displacement discontinuity (opening) solution is given as seen in Weertman (1996), 
+The corresponding normal displacement discontinuity (opening) solution is given as seen in {cite}`Weer96`, 
 $$
 \Delta u_n(x) = {2 (1-\nu) \sigma_c \over \pi G} \{ a \ln \big| {\sqrt{c^2 - a^2} + \sqrt{c^2 - x^2} \over \sqrt{c^2 - a^2} - \sqrt{c^2 - x^2}} \big| - x \ln \big| {x\sqrt{c^2 - a^2} + a\sqrt{c^2 - x^2} \over x\sqrt{c^2 - a^2} - a\sqrt{c^2 - x^2}} \big| \}
 $$
@@ -293,10 +293,10 @@ print(rel_err_array)
 log_h = np.log(np.asarray(h_array)[2:])
 log_rel_array = np.log(np.asarray(rel_err_array)[2:])
 
-m, c = np.polyfit(log_h, log_rel_array, 1)
+m, b_fit = np.polyfit(log_h, log_rel_array, 1)   # (not c: the cohesive zone length)
 
 print(m)
-print(c)
+print(b_fit)
 ```
 
 The relative error on the traction, $\|\mathbf{t}-\mathbf{t}^{\text{analytical}}\|_2 / \|\mathbf{t}^{\text{analytical}}\|_2$, decreases from 0.47 with one element to $1.8 \times 10^{-3}$ with $10^5$ elements, as $h^{1/2}$ (fitted slope 0.51). The convergence is slow because the error on the elements next to $|x|=a$ does not decrease when the mesh is refined (it stays between 0.07 and 0.25 $\sigma_c$ from 10 to $10^5$ elements): only the length of the region where the error is large decreases.

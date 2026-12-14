@@ -25,7 +25,7 @@ t(x) =
     \end{cases}
 $$
 
-Then, the analytical displacement solution (opening) for the BCSD crack is given as seen in Weertman (1996), 
+Then, the analytical displacement solution (opening) for the BCSD crack is given as seen in {cite}`Weer96`, 
 $$
 \Delta u_n(x) = {2 (1-\nu) \tau_F \over \pi G} \{ a \ln \big| {\sqrt{c^2 - a^2} + \sqrt{c^2 - x^2} \over \sqrt{c^2 - a^2} - \sqrt{c^2 - x^2}} \big| - x \ln \big| {x\sqrt{c^2 - a^2} + a\sqrt{c^2 - x^2} \over x\sqrt{c^2 - a^2} - a\sqrt{c^2 - x^2}} \big| \}
 $$
@@ -237,10 +237,10 @@ print(rel_err_array)
 log_h = np.log(np.asarray(h_array)[2:])
 log_rel_array = np.log(np.asarray(rel_err_array)[2:])
 
-m, c = np.polyfit(log_h, log_rel_array, 1)
+m, b_fit = np.polyfit(log_h, log_rel_array, 1)   # (not c: the cohesive zone length)
 
 print(m)
-print(c)
+print(b_fit)
 ```
 
 The relative error on the opening, $\|\Delta\mathbf{u}-\Delta\mathbf{u}^{\text{analytical}}\|_2 / \|\Delta\mathbf{u}^{\text{analytical}}\|_2$, decreases from 0.88 with one element to $1.5 \times 10^{-2}$ with 100 elements and $1.2 \times 10^{-4}$ with 1000 elements, then levels off ($1.3 \times 10^{-4}$ with $10^4$ elements): the slope fitted above is not a rate of convergence. The level is set by the load. The ends of the open part, $|x|=a$, where the prescribed traction jumps, fall inside an element (at $5.8 \times 10^{-5}$ from its edge for 1000 and $10^4$ elements), and that element carries the traction at its collocation point. Prescribing on that element the traction averaged over its length instead removes the plateau.
