@@ -30,6 +30,8 @@ $\Delta u_2 (x_1,x_2=0)= u_2 (x_1,x_2=0^+)-u_2 (x_1,x_2=0^-)= \frac{4 \sigma}{E^
 
 where $E^\prime = E / (1-\nu^2) $ is the plane strain Young's modulus, $G = E/ (2(1+\nu)) $ the shear modulus, $E$ the Young's modulus and $\nu$ the Poisson's ratio.
 
+This is also the sign convention of BigWham (from version 2.0 on): the displacement discontinuity is $\Delta u_i = u_i^+ - u_i^-$, with the normal of the elements $\mathbf{n}=\mathbf{e}_2$ pointing from the $-$ face to the $+$ face, such that an opening crack has a positive normal displacement discontinuity. The analytical opening can thus be passed directly to BigWham.
+
 ```{code-cell} ipython3
 import sys,os,time
 import matplotlib.pyplot as plt
@@ -90,7 +92,7 @@ d = np.transpose([w*0.,w])
 # note the displacement kernel is not coded up yet for 2DS1   !!
 # so we only check stresses....
 # results from collocation BEM observation (with known solution for the relative DD)
-sigma=h.compute_stresses(obs_pts,-d)   # minus sign due to convention of positive dd in overlap in the inner of Bigwham....
+sigma=h.compute_stresses(obs_pts,d)   # DD = u^+ - u^-, positive in opening (BigWham >= 2.0)
 ```
 
 ```{code-cell} ipython3
@@ -109,7 +111,7 @@ plt.plot(x_obs,sigma[:,0],'.')
 plt.plot(x_obs,s_11)
 plt.legend(['BigWham','Analytical'])
 plt.xlabel('$x_1$')
-plt.ylabel('$\sigma_{11}$')
+plt.ylabel(r'$\sigma_{11}$')
 ```
 
 ```{code-cell} ipython3
@@ -117,7 +119,7 @@ plt.plot(x_obs,sigma[:,1],'.')
 plt.plot(x_obs,s_22)
 plt.legend(['BigWham','Analytical'])
 plt.xlabel('$x_1$')
-plt.ylabel('$\sigma_{22}$')
+plt.ylabel(r'$\sigma_{22}$')
 ```
 
 ```{code-cell} ipython3
@@ -125,5 +127,13 @@ plt.plot(x_obs,sigma[:,2],'.')
 plt.plot(x_obs,s_12)
 plt.legend(['BigWham','Analytical'])
 plt.xlabel('$x_1$')
-plt.ylabel('$\sigma_{12}$')
+plt.ylabel(r'$\sigma_{12}$')
 ```
+
+```{code-cell} ipython3
+for k, (name, s_true) in enumerate(zip(["s11", "s22", "s12"], [s_11, s_22, s_12])):
+    err = np.abs(sigma[:,k] - s_true)
+    print(f"{name}: median |error| {np.median(err):.1e}, max |error| {err.max():.1e} (max |{name}| = {np.abs(s_true).max():.2f})")
+```
+
+The stresses agree with the analytical solution: the median of the absolute difference is between $10^{-4}$ and $6\times 10^{-4}$ (for a unit remote stress), and the largest difference, about 2 % of the largest stress, is found close to the crack tips, where the linear interpolation of the opening between the nodes is the least accurate. These differences decrease as the mesh is refined (by a factor of about 8 for a mesh 4 times finer).

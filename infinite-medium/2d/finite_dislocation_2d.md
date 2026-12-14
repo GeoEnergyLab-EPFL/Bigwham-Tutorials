@@ -18,13 +18,15 @@ Plane Elastic problem
 
 We test the computation of the displacements and stresses at observation points for a single segment displacement discontinuity element. 
 
-We impose a unit displacement discontinuity on a segment centered  around the origin:
+We impose a unit opening displacement discontinuity on a segment centered around the origin:
 
-$\Delta u_i (x_1,x_2=0)=u_i^-(x_1,x_2=0)-u_i^+(x_1,x_2=0)= 1 $  for $x_1 \in [-a,a]$, and $i=1,\,2$ with $a=2.3$
+$\Delta u_2 (x_1,x_2=0)=u_2^+(x_1,x_2=0)-u_2^-(x_1,x_2=0)= 1 $, $\Delta u_1 (x_1,x_2=0)=0$ for $x_1 \in [-a,a]$, with $a=2.3$,
 
 in a linearly infinite isotropic elastic solid with properties:
 - Shear modulus $G= 15.2 $
 - Poisson's ratio $\nu=0.25$
+
+The superscripts $+$ and $-$ denote the upper ($x_2=0^+$) and lower ($x_2=0^-$) faces of the segment. This is the sign convention of BigWham (from version 2.0 on): the displacement discontinuity is $\Delta u_i = u_i^+ - u_i^-$, with the normal of the element $\mathbf{n}=\mathbf{e}_2$ pointing from the $-$ face to the $+$ face, such that a positive normal displacement discontinuity is an opening.
 
 ```{code-cell} ipython3
 # %% importing BigWham 
@@ -59,7 +61,7 @@ h = BEMatrix(kernel, coor, conn, elas_prop, max_leaf_size, eta, eps_aca)
 
 ## Displacements and stresses induced by an unit displacement discontinuity segment 
 
-We will compare the results from BigWham with analytical expressions available (see e.g. {cite}`CrSt83` pages 83-84) for the displacements and stresses along the axis $x_2=0$ on which the dislocation segment lies. We defines these expressions in two functions.
+We will compare the results from BigWham with analytical expressions available (see e.g. {cite}`CrSt83` pages 83-84) for the displacements and stresses along the axis $x_2=0$ on which the dislocation segment lies. We define these expressions in two functions. Note that {cite}`CrSt83` define the displacement discontinuity as $D_i = u_i^- - u_i^+ = -\Delta u_i$ (positive in overlap): the unit opening imposed here corresponds to $D_1=0$, $D_2=-1$ in their convention.
 
 ```{code-cell} ipython3
 # solution of displacement due to a segment displacement discontinuity centered at origin and orienterd along x1-axis  (x2=0)
@@ -95,11 +97,14 @@ x2_obs = 0.
 obs_pts = np.transpose([x1_obs , x1_obs*0.+x2_obs])
 
 # we compute the solution for displacement for an unit opening dd calling Bigwham
-d = np.array([0.,1.])
+d = np.array([0.,1.])   # (shear, normal) DD = u^+ - u^-: unit opening (BigWham >= 2.0)
 disp=h.compute_displacements(obs_pts,d)   
 
+# DD in the convention of Crouch & Starfield: D = u^- - u^+ = -d
+D_cs = -d
+
 import matplotlib.pyplot as plt
-uxa,uya=DD_displacement_y_0(x1_obs,a=a,nu=nu,d_x=0.,d_y=1.0)
+uxa,uya=DD_displacement_y_0(x1_obs,a=a,nu=nu,d_x=D_cs[0],d_y=D_cs[1])
 
 plt.plot(x1_obs,disp[:,0],'.')
 plt.plot(x1_obs,uxa) #
@@ -114,7 +119,13 @@ plt.plot(x1_obs,uya) #
 plt.title('$u_2(x_1,0)$')
 plt.xlabel('$x_1$')
 plt.legend(['BigWham','Analytical '])
+
+on_segment = np.isnan(disp[:,0])
+print(f"points on the segment (NaN): {on_segment.sum()}, all with |x1| < a: {np.all(np.abs(x1_obs[on_segment]) < a)}")
+print(f"max |u_num - u_analytical| off the segment: {np.abs(disp[~on_segment,0]-uxa[~on_segment]).max():.1e} (u1), {np.abs(disp[~on_segment,1]-uya[~on_segment]).max():.1e} (u2)")
 ```
+
+The displacement is discontinuous across the segment: on the segment itself ($|x_1|<a$, $x_2=0$) it is not defined, and BigWham returns NaN there (an observation point must not lie on an element). Outside the segment, BigWham and the analytical solution agree to round-off ($10^{-17}$).
 
 ### ... on a line slightly below the dislocation segment (and parallel to it)
 We now slightly offset the observations points below the $x_2=0$, to here $x_2=-0.1$. We plot the displacement components - and observe how they differ to the case $x_2=0$.
@@ -142,11 +153,11 @@ plt.legend(['BigWham ($x_2=-0.1$)','Analytical ($x_2=0$)'])
 
 ```{code-cell} ipython3
 stress_=h.compute_stresses(obs_pts,d)
-sxx_a,syy_a,sxy_a=DD_stresses_y_0(x1_obs,a=a,nu=nu,G=G,d_x=0.,d_y=1.0)
+sxx_a,syy_a,sxy_a=DD_stresses_y_0(x1_obs,a=a,nu=nu,G=G,d_x=D_cs[0],d_y=D_cs[1])
 
 plt.plot(x1_obs,stress_[:,0],'.')
 plt.plot(x1_obs,sxx_a)
-plt.title('$\sigma_{11}(x_1,0)$')
+plt.title(r'$\sigma_{11}(x_1,0)$')
 plt.xlabel('$x_1$')
 plt.legend(['BigWham','Analytical'])
 ```
@@ -154,7 +165,7 @@ plt.legend(['BigWham','Analytical'])
 ```{code-cell} ipython3
 plt.plot(x1_obs,stress_[:,1],'.')
 plt.plot(x1_obs,syy_a)
-plt.title('$\sigma_{22}(x_1,0)$')
+plt.title(r'$\sigma_{22}(x_1,0)$')
 plt.xlabel('$x_1$')
 plt.legend(['BigWham','Analytical'])
 ```
@@ -162,10 +173,15 @@ plt.legend(['BigWham','Analytical'])
 ```{code-cell} ipython3
 plt.plot(x1_obs,stress_[:,2],'.')
 plt.plot(x1_obs,sxy_a)
-plt.title('$\sigma_{12}(x_1,0)$')
+plt.title(r'$\sigma_{12}(x_1,0)$')
 plt.xlabel('$x_1$')
 plt.legend(['BigWham','Analytical'])
+
+print("max |sigma_num - sigma_analytical| off the segment:",
+      [f"{np.abs(stress_[~on_segment,k]-s_a[~on_segment]).max():.1e}" for k, s_a in enumerate([sxx_a, syy_a, sxy_a])])
 ```
+
+As for the displacements, BigWham returns NaN for the stresses at the points on the segment, and agrees with the analytical solution to round-off ($10^{-15}$) elsewhere.
 
 ## References
 ```{bibliography}
