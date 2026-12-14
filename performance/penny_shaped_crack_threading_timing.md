@@ -31,6 +31,8 @@ $\Delta u_r (r,\theta,z=0)= \Delta u_\theta (r,\theta,z=0)= 0 $
 
 where $E^\prime = E / (1-\nu^2) $ is the plane strain Young's modulus, $G = E/ (2(1+\nu)) $ the shear modulus, $E$ the Young's modulus and $\nu$ the Poisson's ratio.
 
+This is the sign convention of BigWham (from version 2.0 on): the displacement discontinuity $\Delta u_i = u_i^+ - u_i^-$ is positive in opening, the normal $\mathbf{n}$ of each element pointing from its $-$ face to its $+$ face (here $\mathbf{n}=\mathbf{e}_z$ for every element, see below). The crack faces being free of traction, the displacement discontinuities cancel the traction $\sigma$ of the remote tension: $\mathbb{E}_H \cdot \Delta\mathbf{u} = -\sigma$ in the normal component.
+
 ```{code-cell} ipython3
 import sys
 import os
@@ -126,12 +128,9 @@ max_leaf_size = 64
 eps_aca = 1.0e-3
 
 h = BEMatrix(kernel, coor, conn, elas_prop, max_leaf_size, eta, eps_aca,n_openMP_threads=8)
-# checking that the mesh is properly ordered.... 
-# mm=Mesh(coor.flatten(),conn.flatten(),kernel)
-# all_norms =np.zeros((mm.num_elements(),3))
-# for e in range(mm.num_elements()):
-#     all_norms[e]=mm.get_element_normal(e)
-# np.mean(all_norms[:,2]) 
+# checking that the mesh is properly oriented: every normal along +e_z
+normals = h.get_element_normals().reshape((-1, 3))
+print("n . e_z: min", normals[:,2].min(), "max", normals[:,2].max())
 ```
 
 ```{code-cell} ipython3
@@ -144,8 +143,8 @@ h.shape
 
 ```{code-cell} ipython3
 # uniform tensile loads
-f = np.zeros(h.shape_[0])
-f[2::3]=1
+f = np.zeros(h.shape[0])
+f[2::3] = -1.   # right-hand side -sigma: E_H . DD = -sigma (BigWham >= 2.0)
 
 import time
 ```
@@ -166,13 +165,14 @@ h.plotPattern()
 ```
 
 ```{code-cell} ipython3
-from scipy.sparse.linalg import gmres
+import bigwham4py as bw
 
-jac_ilu= h.H_ILU_prec(drop_tol=1e-1,fill_factor=1) # we use a ILU decomposition of the full block for efficient solution via gmres
+jac_ilu = h.ilu_preconditioner(drop_tol=1e-1, fill_factor=1) # we use a ILU decomposition of the full blocks for efficient solution via gmres
 ```
 
 ```{code-cell} ipython3
-d = gmres(h,f,M=jac_ilu,rtol=1e-8)[0]
+d, info = bw.solve(h, f, method="gmres", M=jac_ilu, rtol=1e-8)
+print(f"converged: {info.converged}, GMRES iterations: {info.iterations}")
 d_global=h.convert_to_global(d)
 ```
 
@@ -215,8 +215,10 @@ plt.ylabel('$ | w_{num}-w_{true} |$ ')
 
 ```{code-cell} ipython3
 # L2 norm of the error     $\|| w_{true}(r_i)-w_{num}(r_i)\||_2  / \||  w_{true}(r_i)\|
-np.linalg.norm(abs_err)/np.linalg.norm(w)
+print(f"relative L2 error on the opening: {np.linalg.norm(abs_err)/np.linalg.norm(w):.4f}")
 ```
+
+The relative $L_2$ error on the opening is about 10 % (the same as with BigWham 1.x): the mesh is very coarse at the center of the crack (element size 0.4, against 0.01 at the front), where the numerical opening is about 10 % too large.
 
 ```{code-cell} ipython3
 plt.plot(r_col,rel_err,'.b')

@@ -74,7 +74,7 @@ def time_dot_product(h):
     return elapsed
 ```
 
-Let's now time the mat-vect product while increasing the number of elements up to 200000. Caution, the following cells will take time (about 52 seconds on my 8 cores laptop).
+Let's now time the mat-vect product while increasing the number of elements up to 200000. Caution, the following cells take some time (about 12 seconds with 8 threads on a 14-core laptop, BigWham 2.0).
 
 ```{code-cell} ipython3
 :tags: [hide-output]
@@ -102,7 +102,7 @@ plt.xlabel('N dofs')
 plt.ylabel(' H mat construction time')
 plt.yscale("log")
 plt.xscale("log")
-plt.legend(['data','$n^2$', '$n\, \log n$'])
+plt.legend(['data','$n^2$', r'$n\, \log n$'])
 plt.title('Hierarchical matrix construction scaling ')
 ```
 
@@ -115,7 +115,7 @@ plt.xlabel('N dofs')
 plt.ylabel('Mat-vec cost')
 plt.yscale("log")
 plt.xscale("log")
-plt.legend(['data','$n^2$', '$n\, \log n$'])
+plt.legend(['data','$n^2$', r'$n\, \log n$'])
 plt.title('H-Matrix-vector product scaling ')
 ```
 
