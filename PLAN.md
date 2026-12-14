@@ -245,7 +245,8 @@ For each notebook: run it with bigwham4py 2.0, then
 #### Found in step B, for BigWham
 - `install.md`: 2.0 is only on `dev` of `GeoEnergyLab-EPFL/BigWham_dev`
   (private); the public `GeoEnergyLab-EPFL/BigWham` is 1.0. The page says
-  "access on request": to confirm, and to update at the release.
+  "access on request" and that 2.0 will be released (date open): update the
+  page at the release.
 - Input checks missing: a zero-length `2DS0` segment is accepted (NaN rows);
   `3DR0` accepts a non-rectangular quadrilateral (the release notes say
   elements of non-positive area are rejected; `bw.mesh.read` checks

@@ -3,7 +3,7 @@
 `bigwham4py`, the Python package of BigWham, is compiled from source when it is installed (there is no wheel and no PyPI package). This page summarises the installation and explains how to run the tutorials locally. The reference for the installation is `docs/python_install.md` of the BigWham repository (Intel MKL, CMake options, faster rebuilds, the plain CMake build).
 
 ```{important}
-These tutorials need `bigwham4py` **2.0.0**. Until its release, version 2.0 is on the `dev` branch of BigWham's development repository (`GeoEnergyLab-EPFL/BigWham_dev`, access on request). The `main` branch of the public repository [GeoEnergyLab-EPFL/BigWham](https://github.com/GeoEnergyLab-EPFL/BigWham) is still version 1.0, with the opposite sign of the displacement discontinuity ([Conventions](conventions.md)): the notebooks do not run with it.
+These tutorials need `bigwham4py` **2.0.0**, which is not released yet. Until it is, version 2.0 is on the `dev` branch of BigWham's development repository (`GeoEnergyLab-EPFL/BigWham_dev`, access on request); these instructions will be updated at the release. The `main` branch of the public repository [GeoEnergyLab-EPFL/BigWham](https://github.com/GeoEnergyLab-EPFL/BigWham) is still version 1.0, with the opposite sign of the displacement discontinuity ([Conventions](conventions.md)): the notebooks do not run with it.
 ```
 
 ## Requirements

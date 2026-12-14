@@ -12,23 +12,14 @@ kernelspec:
   name: python3
 ---
 
-#  First Steps with BigWham 
-## Solving the 2D Griffith crack problem 
+# First steps with BigWham: the 2D Griffith crack
 
-Plane Elasticity problem 
-
-
-In this notebook, we focus on the elasto-static problem of a straight fracture in an infinite isotropic medium under uniform remote tension.
-
-We explore the different steps of the use of BigWham for the solution of crack problems in elasto-static in infinite media.
+This notebook solves the simplest crack problem with BigWham: a straight crack in an infinite isotropic elastic medium (plane strain) under uniform remote tension. It goes through the steps of every BigWham computation: mesh, elastic properties, BEM matrix, right-hand side, solution, and comparison with the closed-form solution.
 
 We first import the BigWham python interface `bigwham4py`, as well as a few other libraries.
 
 ```{code-cell} ipython3
-# imports etc.
-import sys
-import os
-import matplotlib.pyplot as plt # for plotting
+import matplotlib.pyplot as plt
 import numpy as np
 
 import bigwham4py as bw
@@ -38,7 +29,7 @@ from bigwham4py import BEMatrix
 from bwtutorials.solutions.griffith_crack import width_griffith
 ```
 
-We are interested in solving the elastic problem of a straigth crack $x_1 \in [-a,a]$ under remote uniform tension. The crack is aligned along the axis $\mathbf{e}_1$ with its normal being $\mathbf{e}_2$. 
+We are interested in solving the elastic problem of a straight crack $x_1 \in [-a,a]$ under remote uniform tension. The crack is aligned along the axis $\mathbf{e}_1$ with its normal being $\mathbf{e}_2$. 
 The medium is considered infinite, with at infinity the following applied stress
 
 $$
@@ -91,7 +82,7 @@ For simplicity, we take a crack of length 2, symmetrically with the origin.
 
 Bigwham requires a 2D line mesh defined via two arrays. The first array contains the coordinates ($x_1,\,x_2$) of the vertex of the elements - we thus denote it as "coor" (its entries are typically float). The second array defines the "connectivity" of the mesh - for a 2D line mesh, each row consists of the number of the left and right vertex (where the number corresponds to the row of the coordinates array).
 
-We use 20 elements for demonstration. There are thus 20+1=21 vertex.
+We use 20 elements for demonstration, hence 21 vertices.
 
 ```{code-cell} ipython3
 nelts=20
@@ -102,8 +93,8 @@ conn = np.fromfunction(lambda i, j: i + j, (nelts, 2), dtype=np.int_) # the conn
 
 plt.plot(coor[conn[:],0],coor[conn[:],1],'.-b')
 plt.xlabel('x')
-plt.xlabel('y')
-plt.title('1D mesh of a plane-strain Griffith crack in [-1,1]')
+plt.ylabel('y')
+plt.title('1D mesh of a plane-strain Griffith crack in [-1,1]');
 ```
 
 We set the elastic properties of the medium. Note that bigwham's input are the Young's modulus $E$ and Poisson's ratio $\nu$.
@@ -121,21 +112,21 @@ Bigwham requires several additional information, notably  a string defining the 
 This 2D S0 element has its collocation point located at the center of the segment.
 
 ```{code-cell} ipython3
-kernel_elt = "2DS0-H"  # 2D elastic P0 element (piece-wise constant displacement discontinuity for fracture)
+kernel_elt = "2DS0-H"  # 2D segment, piece-wise constant displacement discontinuity, hyper-singular kernel
 ```
 
-Bigwham uses a hierarchical matrix approach in order to compress the otherwise densily populated matrix. This is particularly efficient as the size of the mesh increases. For such a "tiny" mesh of 20 elements, there is no need to compress the resulting matrix. Neverheless we discuss here the 3 parameters controlling the compression of hiearchical matrix.
+Bigwham uses a hierarchical matrix approach in order to compress the otherwise densely populated matrix. This is particularly efficient as the size of the mesh increases. For such a "tiny" mesh of 20 elements, there is no need to compress the resulting matrix. Nevertheless we discuss here the 3 parameters controlling the compression of hierarchical matrix.
 
-$\eta$ (eta in the code) controls the geometrical clustering  of groups of points between near-field and far-field interaction. The far-field interaction will be approximated as low-rank matrices. Setting a value of 0 ensures that NO compression will be performed. Otherwise, a value of 2 or 3 is a good starting point for an optimal compression.
+$\eta$ (eta in the code) controls the geometrical clustering of groups of points between near-field and far-field interaction. The far-field interaction will be approximated as low-rank matrices. Setting a value of 0 ensures that NO compression will be performed. Otherwise, a value of 2 or 3 is a good starting point for an optimal compression.
 
-max_leaf_size controls of the minimum size of a near-field / dense block of points. A good practice is to not have this too low, as if eta is large, a large number of "small" dense blocks will be created. A minimum of 32 is good practice. If the size of the mesh increases, it is efficient to increase the max_leaf_size (up to 2**9 or 2**10).
+max_leaf_size controls the minimum size of a near-field / dense block of points. A good practice is to not have this too low, as if eta is large, a large number of "small" dense blocks will be created. A minimum of 32 is good practice. If the size of the mesh increases, it is efficient to increase the max_leaf_size (up to 2**9 or 2**10).
 
 Finally, $\epsilon_{ACA}$ (eps_aca in the code) controls the accuracy of the low-rank approximation (by the adaptive cross approximation algorithm). A value of 1e-4 is a good starting value.
 
 ```{code-cell} ipython3
 eta = 0 #  here we ensure we do not compress at all (note eta can not be less than 0)
 max_leaf_size=64 # the number of 'points' in the cluster tree at its finer/deeper level 
-eps_aca = 1.e-4 # this parameter controls the accuracy of the compression of the admissible low-rank blocks (if any, here there wull be none as eta=0)
+eps_aca = 1.e-4 # this parameter controls the accuracy of the compression of the admissible low-rank blocks (none here, as eta=0)
 ```
 
 We can now instantiate a BigWham object - which here directly construct the collocation BEM hierarchical matrix of the elasto-static problem.
@@ -150,14 +141,13 @@ We can get the coordinates of the collocation points. And replot the mesh and th
 
 ```{code-cell} ipython3
 col_pts=h.getCollocationPoints()
-col_pts[:,0]
 
 plt.plot(coor[conn[:],0],coor[conn[:],1],'.-b')
 plt.plot(col_pts[:,0],col_pts[:,1],'*r')
 plt.xlabel('x')
-plt.xlabel('y')
+plt.ylabel('y')
 plt.title('1D mesh of a plane-strain Griffith crack in [-1,1]')
-plt.legend(['nodes',' ','collocation points'])
+plt.legend(['elements', None, 'collocation points']);
 ```
 
 We can also check the spatial dimension of the problem via the method getSpatialDimension()
@@ -210,7 +200,9 @@ w_true=width_griffith(col_pts[:,0],a=1,sig=1,G=G,nu=nu)
 
 plt.plot(col_pts[:,0], dd[:,1], "-*")
 plt.plot(col_pts[:,0], w_true, "-+r") 
-plt.title('width(x)')
+plt.xlabel('x')
+plt.ylabel('opening')
+plt.legend(['BigWham, 20 elements', 'closed form']);
 ```
 
 ## Increasing the number of elements in the mesh
@@ -229,7 +221,7 @@ h = BEMatrix(kernel_elt, coor, conn, elas_prop, max_leaf_size, eta, eps_aca)
 ```
 
 The hierarchical matrix has now large low-rank blocks. Of course, the diagonal dominant blocks corresponds to near-field effects & are thus not compressed: these blocks are full. We can visualize the pattern of the hierarchical matrix using the plotPattern() method. 
-The compression ratio is now 0.23, which means that the hierachical representation store only 23% of the otherwise dense matrix.
+The compression ratio is now about 0.23: the hierarchical representation stores 23 % of the entries of the dense matrix.
 
 -- Note: internally, BigWham performs a re-ordering of the degree of freedoms when creating the hierarchical tree via geometrical clustering. This is "hidden" from the python users, all the input & outputs are set in the original ordering corresponding to the mesh used in Python.
 
@@ -238,7 +230,7 @@ h.plotPattern()
 h.getCompression()
 ```
 
-a compression of ~0.23 indicates that the hiearchical matrix occupy only 24% of the fully-populated matrix. We see that even for a relatively small problem like this one, the gain is very significant.
+Even for a problem of this size, the memory saving is significant.
 
 We can now similarly solve the problem. We use again an iterative solver - which is now mandatory as the hierarchical matrix object in BigWham has only a method to perform matrix-vector products. For optimal convergence, we use an incomplete LU decomposition of the full blocks (diagonal dominant - see above) of the matrix.
 
@@ -251,7 +243,7 @@ print(f"converged: {info.converged}, GMRES iterations: {info.iterations}")
 dd = d.reshape((-1, 2))
 ```
 
-Let's compute the true solution on this finer mesh, and plot the numerical results and the true solution ... the two are nearly undistinguihsable.
+The numerical and closed-form openings are nearly indistinguishable on this finer mesh.
 
 ```{code-cell} ipython3
 col_pts=h.getCollocationPoints()
@@ -262,10 +254,10 @@ plt.plot(col_pts[:,0], w_true, "-r")
 plt.xlabel('x')
 plt.ylabel('Width')
 plt.title(' Griffith crack Nelts=1000')
-plt.legend(['numeric','True'])
+plt.legend(['BigWham','closed form']);
 ```
 
-We can better  visualize the difference between the true and numerical solution by plotting the difference - scaled by the true width at the crack center.
+We can better visualize the difference between the true and numerical solution by plotting the difference - scaled by the true width at the crack center.
 
 ```{code-cell} ipython3
 w_0=width_griffith(np.array([0.]),a=1,sig=1,G=G,nu=nu)
