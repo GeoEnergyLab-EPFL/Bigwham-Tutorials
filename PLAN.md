@@ -152,8 +152,8 @@ For each notebook: run it with bigwham4py 2.0, then
 1. `finite_dislocation_2d`: keep the NaN gap on the segment (the rest of
    the plots agrees with the analytical solution). Done.
 2. Scripts: `griffith_crack_problem_convergence_2DS0` kept as its own
-   notebook (done, in the TOC); `griffith_crack_problem_S3DP0.py` becomes a
-   notebook with a height sweep (in progress); the strain script moved to
+   notebook (done, in the TOC); `griffith_crack_problem_S3DP0.py` became the
+   notebook `griffith_crack_S3DS0` with a height sweep (done, in the TOC); the strain script moved to
    `drafts/` (done).
 3. Point-load axisymmetric notebook redesigned against exact references
    (done, 83d50bb).
