@@ -234,8 +234,9 @@ For each notebook: run it with bigwham4py 2.0, then
 - [x] `tests/`: `test_solutions.py` (12 checks of the closed forms) and
       `test_notebooks.py` (executes every notebook of the TOC); all 42 pass
       (2.5 min).
-- [ ] `penny_shaped_crack_threading_timing`: vary the thread count (run on
-      an idle machine).
+- [x] `penny_shaped_crack_threading_timing`: construction and mat-vec timed
+      for 1 to 14 threads (construction speed-up about 4-5, mat-vec about 2,
+      memory-bandwidth bound).
 - [ ] `bematrix_toolbox`: the save / load section writes two ~200 MB files
       (3750 triangles) in a temporary folder; a smaller mesh would do.
 - [ ] Mesh helpers defined inline in the solvers and crack-tip notebooks

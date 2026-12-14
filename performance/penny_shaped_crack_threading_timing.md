@@ -12,7 +12,7 @@ kernelspec:
   name: python3
 ---
 
-# TESTING the effect of number of threads
+# Effect of the number of threads: penny-shaped crack
 
 Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution
 3D Elastic problem 
@@ -109,15 +109,39 @@ f[2::3] = -1.   # right-hand side -sigma: E_H . DD = -sigma (BigWham >= 2.0)
 import time
 ```
 
+## Effect of the number of threads
+
+We build the same hierarchical matrix with 1, 2, 4, 8 threads and all the cores of the machine, and time its construction and the matrix-vector product (wall-clock time, mean of 20 products after a first one). The times depend on the machine: the values quoted below were measured on a laptop with 14 cores (10 performance and 4 efficiency cores).
+
 ```{code-cell} ipython3
-zt= time.process_time()
-ze = time.time()
-for i in range(20) :
-    h.dot(f)
-elapsed=(time.process_time()-zt)/20
-print("elapsed time",elapsed/8)
-print("elapsed time",(time.time()-ze)/20)
+import os
+
+threads = sorted({1, 2, 4, 8, os.cpu_count()})
+t_build, t_matvec = [], []
+for n in threads:
+    zt = time.perf_counter()
+    h_n = BEMatrix(kernel, coor, conn, elas_prop, max_leaf_size, eta, eps_aca, n_openMP_threads=n, verbose=False)
+    t_build.append(time.perf_counter() - zt)
+    h_n.dot(f)   # first product (memory allocation)
+    zt = time.perf_counter()
+    for i in range(20):
+        h_n.dot(f)
+    t_matvec.append((time.perf_counter() - zt) / 20)
+    print(f"{n:2d} threads: construction {t_build[-1]:6.3f} s (speed-up {t_build[0]/t_build[-1]:4.1f}), "
+          f"mat-vec {1e3*t_matvec[-1]:6.2f} ms (speed-up {t_matvec[0]/t_matvec[-1]:4.1f})")
 ```
+
+```{code-cell} ipython3
+plt.figure()
+plt.plot(threads, t_build[0] / np.array(t_build), 'o-')
+plt.plot(threads, t_matvec[0] / np.array(t_matvec), 's-')
+plt.plot(threads, threads, 'k--')
+plt.xlabel('number of threads')
+plt.ylabel('speed-up')
+plt.legend(['H-matrix construction', 'matrix-vector product', 'ideal']);
+```
+
+For this problem (21'384 unknowns), the construction of the hierarchical matrix, dominated by the evaluation of the kernel in the full and low-rank blocks, scales well: about 2.9 times faster with 4 threads, about 4 times with 8 and 4.4 to 4.9 times with 14 (the efficiency cores are slower). The matrix-vector product gains only a factor of about 2, reached from 4 threads on: it reads every stored block once for a few operations per entry, so it is limited by the memory bandwidth rather than by the number of cores (as measured in the BigWham development notes). Two runs differ by about 10 %.
 
 ```{code-cell} ipython3
 #h._getPattern()
