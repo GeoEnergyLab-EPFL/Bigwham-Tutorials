@@ -12,6 +12,7 @@ parts:
   - caption: 2D Examples
     chapters:
     - file: infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1.md
+    - file: infinite-medium/2d/griffith_crack_problem_convergence_2DS0.md
     - file: infinite-medium/2d/finite_dislocation_2d.md
     - file: infinite-medium/2d/Arc_crack_isotropic_tension.md
     - file: infinite-medium/2d/Dugdale_crack_2DS0.md
