@@ -27,16 +27,13 @@ Each feature is checked against a reference: a closed-form solution, finite diff
 ```{code-cell} ipython3
 import os
 import tempfile
-import time
 
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.spatial import Delaunay
 
 import bigwham4py as bw
 from bigwham4py import BEMatrix
 from bwtutorials.solutions.griffith_crack import displacement_griffith, stress_griffith, width_griffith
-from bwtutorials.solutions.penny_shaped_crack_uniform import width as width_penny
 
 G = 1.0                  # shear modulus
 nu = 0.25                # Poisson's ratio
@@ -344,86 +341,28 @@ A point exactly on the element gives NaN; a point just off it gives the limit on
 
 ## Saving and loading an operator
 
-Building an H-matrix is the most expensive step of most computations. `BEMatrix.save(filename)` writes the operator (kernel, properties, meshes, build options, and the blocks of the H-matrix) to a `.bwh` file; `BEMatrix.load(filename)` reads it back without clustering or ACA, and every method works on the loaded operator as on the saved one. `bw.read_operator_metadata(filename)` reads only the header. The format is described in BigWham `docs/hmat_file_format.md` (a JSON header and raw little-endian arrays, readable with numpy alone).
+`BEMatrix.save(filename)` writes the operator (kernel, properties, meshes, build options and the blocks of the H-matrix) to a `.bwh` file; `BEMatrix.load(filename)` reads it back without clustering or ACA, and every method works on the loaded operator as on the saved one. `bw.read_operator_metadata(filename)` reads only the header. The format is described in BigWham `docs/hmat_file_format.md` (a JSON header and raw little-endian arrays, readable with numpy alone). This is useful for large or expensive operators (half-space kernels) reused across sessions, and for reproducibility; the file holds the stored entries in double precision, about $8 \times (\text{compression}) \times n^2$ bytes for an $n\times n$ matrix.
 
-We take a penny-shaped crack of radius $a = 1$ meshed with 3750 triangles (the centre and 25 rings of nodes, Delaunay triangles, the same mesh as the BigWham benchmarks), and build two operators: the full-space kernel `3DT0-H`, and the half-space kernel `HS-3DT0-H` with the crack at depth 1 below the free surface (the half-space kernels are about two orders of magnitude more expensive per entry). The files are written in a temporary directory, removed at the end.
-
-```{code-cell} ipython3
-def disk_triangles(n_rings, a=1.0, depth=0.0):
-    """Disk of radius a in the plane x3 = -depth: the centre and n_rings rings of 6k nodes,
-    Delaunay triangles, counterclockwise seen from +x3 (normal +e_3)."""
-    xy = [np.zeros(2)]
-    for k in range(1, n_rings + 1):
-        t = 2 * np.pi * np.arange(6 * k) / (6 * k)
-        xy.append(k * a / n_rings * np.c_[np.cos(t), np.sin(t)])
-    xy = np.vstack(xy)
-    conn = Delaunay(xy).simplices.copy()
-    d1, d2 = xy[conn[:, 1]] - xy[conn[:, 0]], xy[conn[:, 2]] - xy[conn[:, 0]]
-    cw = d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0] < 0
-    conn[cw] = conn[cw][:, [0, 2, 1]]
-    return np.c_[xy, np.full(len(xy), -depth)], conn
-
-coor3, conn3 = disk_triangles(25, depth=1.0)
-print(f"{len(conn3)} triangles, {3 * len(conn3)} unknowns")
-
-tmpdir = tempfile.mkdtemp()
-results = {}
-for kernel in ["3DT0-H", "HS-3DT0-H"]:
-    t0 = time.perf_counter()
-    Hk = BEMatrix(kernel, coor3, conn3, elas_prop, max_leaf_size=64, eta=3.0, eps_aca=1e-3, verbose=False)
-    t_build = time.perf_counter() - t0
-    fname = os.path.join(tmpdir, f"penny_{kernel}.bwh")
-    t0 = time.perf_counter()
-    Hk.save(fname)
-    t_save = time.perf_counter() - t0
-    t0 = time.perf_counter()
-    Hk_loaded = BEMatrix.load(fname, verbose=False)
-    t_load = time.perf_counter() - t0
-    results[kernel] = (Hk, Hk_loaded, fname)
-    print(f"{kernel:10s}: build {t_build:5.2f} s, save {t_save:4.2f} s, load {t_load:4.2f} s "
-          f"(build / load = {t_build / t_load:4.1f}), file {os.path.getsize(fname) / 1e6:4.0f} MB, "
-          f"compression {Hk.getCompression():.3f}")
-```
-
-For the full-space kernel, whose build takes a fraction of a second here, loading saves little (in repeated runs the build / load ratio was between about 1 and 3). For the half-space kernel, about five times more expensive to build, loading is 5 to 15 times faster than building. The times depend on the machine, the number of threads and the disk. The file holds the stored entries of the H-matrix in double precision, about $8 \times (\text{compression}) \times n^2$ bytes for an $n\times n$ matrix: 200 MB here. Saving thus pays off for expensive kernels (half space), large meshes, and operators reused across sessions or shared between scripts. The metadata:
+We save the operator of the Griffith crack above (200 elements) in a temporary directory, read its header, load it, and check that the loaded operator gives the same mat-vec and the same solution.
 
 ```{code-cell} ipython3
-meta = bw.read_operator_metadata(results["HS-3DT0-H"][2])
-for key in ["kernel", "properties", "square", "n_rows", "n_cols", "max_leaf_size", "eta", "eps_aca",
-            "n_FRB", "n_LRB", "compression_ratio", "hmat_time", "bigwham_version", "dd_convention"]:
-    print(f"{key:18s} {meta[key]}")
+with tempfile.TemporaryDirectory() as tmpdir:
+    fname = os.path.join(tmpdir, "griffith_2DS0.bwh")
+    H.save(fname)
+    print(f"file size: {os.path.getsize(fname) / 1e3:.0f} kB")
+    meta = bw.read_operator_metadata(fname)
+    for key in ["kernel", "properties", "n_rows", "n_cols", "eta", "eps_aca", "compression_ratio",
+                "bigwham_version", "dd_convention"]:
+        print(f"   {key:18s} {meta[key]}")
+    H_loaded = BEMatrix.load(fname, verbose=False)
+
+x = np.random.default_rng(3).normal(size=H.shape[1])
+print(f"max |H x - H_loaded x| / max |H x| = {np.abs(H @ x - H_loaded @ x).max() / np.abs(H @ x).max():.1e}")
+d_loaded, _ = bw.solve(H_loaded, rhs, M="ilu", rtol=1e-10)
+print(f"max |d - d_loaded| = {np.abs(d_plain - d_loaded).max():.1e}")
 ```
 
-The loaded operator gives the same mat-vec as the original one, and the same solution. We solve the full-space penny-shaped crack under a uniform pressure $p = 1$ with both and compare the opening with Sneddon's solution {cite}`Sned46`, $w = 8(1-\nu^2)p\sqrt{a^2-r^2}/(\pi E)$.
-
-```{code-cell} ipython3
-rng = np.random.default_rng(3)
-for kernel, (Hk, Hk_loaded, _) in results.items():
-    xk = rng.normal(size=Hk.shape[1])
-    yk = Hk @ xk
-    print(f"{kernel:10s}: max |H x - H_loaded x| / max |H x| = {np.abs(yk - Hk_loaded @ xk).max() / np.abs(yk).max():.1e}")
-
-H_full, H_full_loaded, _ = results["3DT0-H"]
-rhs3 = np.zeros(H_full.shape[0])
-rhs3[2::3] = -1.0                                 # -(tau_1, tau_2, p)
-d_orig, info_orig = bw.solve(H_full, rhs3, M="ilu", rtol=1e-8)
-d_load, info_load = bw.solve(H_full_loaded, rhs3, M="ilu", rtol=1e-8)
-r_col = np.linalg.norm(H_full_loaded.getCollocationPoints()[:, :2], axis=1)
-w_ref3 = width_penny(r_col, R=1.0, sig=1.0, G=G, nu=nu)
-inner3 = r_col < 0.9
-print(f"GMRES iterations: {info_orig.iterations} (original), {info_load.iterations} (loaded); "
-      f"max |d_orig - d_loaded| = {np.abs(d_orig - d_load).max():.1e}")
-print(f"opening error / w(0), r < 0.9a: {np.abs(d_load[2::3] - w_ref3)[inner3].max() / w_ref3.max():.1e}")
-```
-
-The mat-vecs and the solutions agree to round-off. The opening agrees with Sneddon's solution to about 2 % of the central opening away from the front, the discretisation error of piece-wise constant triangles of this size (the elements along the front are too open: `with_tip_correction()` reduces this error, see the penny-shaped crack notebooks). Finally we remove the files.
-
-```{code-cell} ipython3
-for _, _, fname in results.values():
-    os.remove(fname)
-os.rmdir(tmpdir)
-print("temporary directory removed:", not os.path.exists(tmpdir))
-```
+The mat-vecs and the solutions agree to round-off.
 
 ## Summary
 
@@ -435,4 +374,4 @@ print("temporary directory removed:", not os.path.exists(tmpdir))
 | Frames | `get_rotation_matrix()`, `get_element_normals()`, `convert_to_local` / `convert_to_global` | definitions of the frames, round trip | round-off |
 | Fields at points | `compute_displacements`, `compute_stresses` | Westergaard (Griffith crack) | $10^{-3}$–$10^{-2}$; $10^{-5}$–$10^{-4}$ with the tip correction |
 | Displacement gradient (3D) | `compute_displacement_gradients` | finite differences; Hooke's law vs `compute_stresses` | $10^{-8}$–$10^{-5}$, $O(h^2)$ (FD truncation); round-off |
-| Save / load | `save`, `BEMatrix.load`, `read_operator_metadata` | the original operator; Sneddon | round-off |
+| Save / load | `save`, `BEMatrix.load`, `read_operator_metadata` | the original operator | round-off |

@@ -237,10 +237,11 @@ For each notebook: run it with bigwham4py 2.0, then
 - [x] `penny_shaped_crack_threading_timing`: construction and mat-vec timed
       for 1 to 14 threads (construction speed-up about 4-5, mat-vec about 2,
       memory-bandwidth bound).
-- [ ] `bematrix_toolbox`: the save / load section writes two ~200 MB files
-      (3750 triangles) in a temporary folder; a smaller mesh would do.
-- [ ] Mesh helpers defined inline in the solvers and crack-tip notebooks
-      could use `bwtutorials.meshes`.
+- [x] `bematrix_toolbox`: save / load shown on the 200-element Griffith
+      operator (630 kB file) instead of two ~200 MB penny-crack operators;
+      a feature little used, for large operators and reproducibility.
+- [x] Mesh helpers defined inline in the solvers and crack-tip notebooks:
+      kept (decision), they show another way to build a mesh than gmsh.
 
 #### Found in step B, for BigWham
 - `install.md`: 2.0 is only on `dev` of `GeoEnergyLab-EPFL/BigWham_dev`
