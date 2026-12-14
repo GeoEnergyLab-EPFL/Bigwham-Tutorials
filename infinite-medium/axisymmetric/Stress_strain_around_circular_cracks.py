@@ -7,7 +7,6 @@ home = os.environ["HOME"]
 
 from bigwham4py import BEMatrix
 import numpy as np
-from scipy.sparse.linalg import gmres
 
 from bwtutorials.solutions.penny_shaped_crack_uniform import *
 import matplotlib.pyplot as plt
@@ -95,13 +94,13 @@ ax.clabel(CS, CS.levels, fmt=fmt, fontsize=10)
 plt.plot(xy[:,0],allStrain[0,:]*1e6,'b',label='exx')
 plt.title('Circular crack under constant shear loading')
 plt.xlabel('x (m)')
-plt.ylabel('$\epsilon_{xx}$ (micro-strain)')
+plt.ylabel(r'$\epsilon_{xx}$ (micro-strain)')
 plt.ylim(-1,1)
 
 #%% plot for different x
 
 plt.plot(xy[:,1],allStrain[1,:]*1e6,'b',label='eyy')
-plt.title('$\epsilon_{xx}$ (micro-strain) - circular crack under tensile ct loading')
+plt.title(r'$\epsilon_{xx}$ (micro-strain) - circular crack under tensile ct loading')
 
 
 # %% just along one radius
@@ -116,7 +115,7 @@ for i in range(len(rr)):
 
 
 plt.plot(rr,allStrain[0,:]*1e6,label='exx')
-plt.title('$\epsilon_{xx}$ (micro-strain) - circular crack under tensile ct loading')
+plt.title(r'$\epsilon_{xx}$ (micro-strain) - circular crack under tensile ct loading')
 
 
 #%%%% TENSILE loading 
