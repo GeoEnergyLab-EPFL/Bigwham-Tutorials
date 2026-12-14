@@ -22,8 +22,7 @@ In this notebook, we focus on the elasto-static problem of a straight fracture i
 
 We explore the different steps of the use of BigWham for the solution of crack problems in elasto-static in infinite media.
 
-We first import the Bigwham python interface, as well as a different libraries 
-(notably the scipy gmres for the solution of linear system via an iterative gmres algorithm).
+We first import the BigWham python interface `bigwham4py`, as well as a few other libraries.
 
 ```{code-cell} ipython3
 # imports etc.
@@ -31,8 +30,8 @@ import sys
 import os
 import matplotlib.pyplot as plt # for plotting
 import numpy as np
-from scipy.sparse.linalg import gmres
 
+import bigwham4py as bw
 from bigwham4py import BEMatrix
 
 # we import the reference solution for the Griffith crack problem.
@@ -55,37 +54,31 @@ $$
  \sigma_{12}(x_1,x_2=0) =t_1 = 0 
  $$ 
 
-By principle of superposition, the crack displacement discontinuity must balance the tractions due to the far-field stress $t_i^\infty$ such that ultimate traction on the crack face vanishes.
+By the principle of superposition, the displacement discontinuity of the crack must balance the tractions due to the far-field stress $t_i^\infty$, such that the total traction on the crack faces vanishes.
 
- The traction elasto-static boundary integral equations for such a problem in an infinite medium is given by:
-
- $$
-        t^-_i(x_1,x_2) = t_i^{-,\infty}(x_1,x_2) - \int_{-a}^{a} H_{ij}(x_1,y_1) d_j(y_1) \text{ d} y_1
- $$
-
- where $H_{ij}$ is the hyper-singular elastostatic kernel (dislocation dipole) and $d_i$ denotes the displacement discontinuity over the crack taken positive in overlap:
+The crack has a unit normal $\mathbf{n}$ pointing from its bottom ($-$) face to its top ($+$) face: here $\mathbf{n}=\mathbf{e}_2$. The displacement discontinuity is defined as
 
  $$
- d_i = u_i^- - u_i^+
- $$
- 
- where the superscript $-$ and $+$ denotes the bottom and top surface of the crack, and $t^-_i=\sigma_{ij}^{-} n_j$ denotes the traction vector with respect to the crack normal taken as the outward normal of the bottom surface of the crack $n_i=n_i^-$. The crack is assumed to be self-equilibrated such that $t_i^+ + t_i^- = 0 $. As a result, the problem can be similarly written using the traction vector acting on the upper surface and the jump displacement defined positive in opening:
-
-  $$
-        t^+_i(x_1,x_2) = t_i^{+,\infty}(x_1,x_2) - \int_{-a}^{a} H_{ij}(x_1,y_1) \Delta u_j(y_1) \text{ d} y_1
+ \Delta u_i = u_i^+ - u_i^-
  $$
 
-with  $ \Delta u_i  = u_i^+ - u_i^- = - d_i$.
+such that it is positive in opening. The traction elasto-static boundary integral equation for such a problem in an infinite medium is then
 
-It is up to the user to choose what it is most appropriate for his/her problem,... and to be consistent !
+ $$
+        t_i(x_1) = t_i^{\infty}(x_1) + \int_{-a}^{a} H_{ij}(x_1,y_1)\, \Delta u_j(y_1) \text{ d} y_1
+ $$
 
+ where $t_i=\sigma_{ij} n_j$ is the traction vector on the crack plane (positive in tension), and $H_{ij}$ is the hyper-singular elastostatic kernel (dislocation dipole): the traction induced at $x_1$ by a unit displacement discontinuity at $y_1$ (the integral being understood in the sense of Hadamard's finite part).
+
+```{note}
+This is the sign convention of BigWham from version 2.0 on, for every kernel: $\Delta u_i = u_i^+ - u_i^-$, positive in opening. Versions 1.x used $d_i = u_i^- - u_i^+$ (positive in overlap), so the results of scripts written for BigWham 1.x change sign. The conventions are detailed in the BigWham documentation (`docs/kernel_conventions.md`).
+```
 
 ```{warning}
-*BigWham returns the collocation BEM matrix $\mathbb{E}_H$ corresponding to the hyper-singular kernel including the minus sign !* 
-As a result, the discretized linear problem corresponding to the prevous continuous BIE is:
+BigWham returns the collocation BEM matrix $\mathbb{E}_H$ of this integral operator: $\mathbb{E}_H \cdot \Delta\mathbf{u}$ is the vector of tractions induced at the collocation points by the displacement discontinuities of the elements. The discretized BIE is thus
 
 $$
-        \mathbf{T} =  \mathbf{T}^\infty  + \mathbb{E}_H \cdot \mathbf{d} 
+        \mathbf{T} =  \mathbf{T}^\infty  + \mathbb{E}_H \cdot \Delta\mathbf{u}
 $$
 
 ```
@@ -131,7 +124,7 @@ This 2D S0 element has its collocation point located at the center of the segmen
 kernel_elt = "2DS0-H"  # 2D elastic P0 element (piece-wise constant displacement discontinuity for fracture)
 ```
 
-Bigwham uses a hierarchical matrix approach in order to compress the otherwise densily populated matrix. This is particularly efficient as the size of the mesh increases. For such a "tiny" mesh of 21 elements, there is no need to compress the resulting matrix. Neverheless we discuss here the 3 parameters controlling the compression of hiearchical matrix.
+Bigwham uses a hierarchical matrix approach in order to compress the otherwise densily populated matrix. This is particularly efficient as the size of the mesh increases. For such a "tiny" mesh of 20 elements, there is no need to compress the resulting matrix. Neverheless we discuss here the 3 parameters controlling the compression of hiearchical matrix.
 
 $\eta$ (eta in the code) controls the geometrical clustering  of groups of points between near-field and far-field interaction. The far-field interaction will be approximated as low-rank matrices. Setting a value of 0 ensures that NO compression will be performed. Otherwise, a value of 2 or 3 is a good starting point for an optimal compression.
 
@@ -179,24 +172,23 @@ and that here, because of the choice of $\eta=0$, no compression has been perfor
 h.getCompression()==1.0
 ```
 
-Let's now solve the Griffith problem. We need to set the loading vector. The crack is free of traction, but we must cancel the effect of the far-field stress which is tensile. The discretized BIE can therefore be schematically written as:
-    $$
-     -\mathbf{T}^{+,\infty} =  \mathbb{E}_H \cdot (\mathbf{u}^+ - \mathbf{u}^-) 
-    $$
-where $\mathbb{E}_h $ is the resulting discretized boundary element matrix associated with the hypersingular kernel (for straight segments). Recall that $ \mathbb{E}_h $ contains the minus sign appearing in front of the integral of the hypersingular BIE. 
+Let's now solve the Griffith problem. We need to set the loading vector. The crack faces are free of traction, so the displacement discontinuities must cancel the traction due to the tensile far-field stress. The discretized BIE therefore reads:
 
-$\mathbf{T}^{\infty} = [T^\infty_1(\mathbf{x}^1),T^\infty_2(\mathbf{x}^1),...,T^\infty_1(\mathbf{x}^i),T^\infty_2(\mathbf{x}^i) ,....T^\infty_1(\mathbf{x}^N),T^\infty_2(\mathbf{x}^N)] $ 
-is a vector containing the two tractions component at each collocation points. The unknown vector of displacement discontinuity is organized similarly. Here the outward normal to the positive surface ($+$) is $\mathbf{n}^+=-\mathbf{e}_2$ such that $T_2^{+,\infty}=-\sigma_{22}^\infty$.
+$$
+     \mathbb{E}_H \cdot \Delta\mathbf{u} = -\mathbf{T}^{\infty}
+$$
 
-We will solve for an unit value  $\sigma_{22}^\infty=1$. Such that,    
-    $$
-     -\mathbf{T}^{+,\infty} = [0,1,...,0,1,....0,1] 
-    $$
+$\mathbf{T}^{\infty} = [T^\infty_1(\mathbf{x}^1),T^\infty_2(\mathbf{x}^1),...,T^\infty_1(\mathbf{x}^i),T^\infty_2(\mathbf{x}^i) ,....T^\infty_1(\mathbf{x}^N),T^\infty_2(\mathbf{x}^N)] $
+is a vector containing the two traction components (shear, normal) at each collocation point. The unknown vector of displacement discontinuities is organized similarly. Here the normal of the elements is $\mathbf{n}=\mathbf{e}_2$, such that $T_2^{\infty}=\sigma_{22}^\infty$.
+
+We solve for a unit value $\sigma_{22}^\infty=1$, such that
+$$
+     -\mathbf{T}^{\infty} = [0,-1,...,0,-1,....0,-1]
+$$
 
 ```{code-cell} ipython3
-tinf = np.zeros(h.shape[0])
-#  
-tinf[1::2] = 1.
+tinf = np.zeros(h.shape[0])  # right-hand side: -T^inf
+tinf[1::2] = -1.             # normal component: -sigma_22^inf
 ```
 
 ```{warning}
@@ -205,12 +197,12 @@ By default, BigWham uses a collocation method and piece-wise discontinuous eleme
 
 +++
 
-We are now ready to solve the linear system. We do so using an iterative method, with a pre-conditioner. A very good preconditioner can be constructed by taking an incomplete LU decomposition of the full blocks of the hierarchical matrix.
+We are now ready to solve the linear system. We do so using an iterative method (GMRES), with a preconditioner. A very good preconditioner can be constructed by taking an incomplete LU decomposition of the full blocks of the hierarchical matrix. The function `bw.solve` combines the two, and returns the solution together with information on the convergence of the solver.
 
 ```{code-cell} ipython3
-jac_ilu= h.H_ILU_prec() # we use a ILU decomposition of the full block for efficient solution via gmres
-d = gmres(h,tinf,M=jac_ilu,rtol=1e-6)[0]
-dd = d.reshape((-1, 2)) 
+d, info = bw.solve(h, tinf, method="gmres", M="ilu", rtol=1e-6)
+print(f"converged: {info.converged}, GMRES iterations: {info.iterations}")
+dd = d.reshape((-1, 2))  # (shear, normal) displacement discontinuity of each element
 ```
 
 ```{code-cell} ipython3
@@ -246,17 +238,16 @@ h.plotPattern()
 h.getCompression()
 ```
 
-a compression of ~0.24 indicates that the hiearchical matrix occupy only 24% of the fully-populated matrix. We see that even for a relatively small problem like this one, the gain is very significant.
+a compression of ~0.23 indicates that the hiearchical matrix occupy only 24% of the fully-populated matrix. We see that even for a relatively small problem like this one, the gain is very significant.
 
-We can now similarly solve the problem. We use again an iterative solver - which is now mandatory as the hierarchical matrix object in BigWhan has only a method to perform matrix-vector product. For optimal convergence, we use an Incomplete LU decomposition of the full blocks (diagonal dominant - see above) of the matrix.
+We can now similarly solve the problem. We use again an iterative solver - which is now mandatory as the hierarchical matrix object in BigWham has only a method to perform matrix-vector products. For optimal convergence, we use an incomplete LU decomposition of the full blocks (diagonal dominant - see above) of the matrix.
 
 ```{code-cell} ipython3
 tinf = np.zeros(h.shape[0])
-#  
-tinf[1::2] = 1.
+tinf[1::2] = -1.   # -sigma_22^inf
 
-jac_ilu= h.H_ILU_prec() # we use a ILU decomposition of the full block for efficient solution via gmres
-d = gmres(h,tinf,M=jac_ilu,rtol=1e-6)[0] # solution of the system of eqns via a pre-conditionned GMRES 
+d, info = bw.solve(h, tinf, method="gmres", M="ilu", rtol=1e-6)
+print(f"converged: {info.converged}, GMRES iterations: {info.iterations}")
 dd = d.reshape((-1, 2))
 ```
 
@@ -286,9 +277,13 @@ plt.plot(col_pts[:,0], (dd[:,1]- w_true)/w_0[0], "+r")
 plt.xlabel('x')
 plt.ylabel('$[w_{num}(x_i)-w_{true}(x_i)]/w_{true}(0)$')
 plt.title('Scaled error on the crack width')
+
+err = np.abs(dd[:,1] - w_true) / w_0[0]
+inner = np.abs(col_pts[:,0]) < 0.9
+print(f"max scaled error: {err.max():.2e} (all elements), {err[inner].max():.2e} (|x| < 0.9 a)")
 ```
 
-Of course, the numerical accuracy is poorer closer to the crack tip due to the linear elastic fracture mechancis $\sqrt{s}$ asymptote near the tip. Specially designed square-root element would be necessary to further drive the error down. A simple correction proposed by {cite}`RyNa85` is also very efficient.
+The largest error, about 1 % of the opening at the crack center, is on the elements at the crack tips; away from the tips ($|x_1|<0.9a$) it is about 0.1 %. The numerical accuracy is poorer close to the crack tips because of the $\sqrt{s}$ asymptote of linear elastic fracture mechanics near the tip. Specially designed square-root elements would be necessary to further drive the error down. A simple correction of the tip elements proposed by {cite}`RyNa85` is also very efficient: BigWham provides it as `h.with_tip_correction()`, which here reduces the error to 0.3 % on the tip elements and to 1e-6 away from them.
 
 ## References
 ```{bibliography}
