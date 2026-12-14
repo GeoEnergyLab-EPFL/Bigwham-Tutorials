@@ -185,4 +185,5 @@ As for the displacements, BigWham returns NaN for the stresses at the points on 
 
 ## References
 ```{bibliography}
+:filter: docname in docnames
 ```

@@ -1,10 +1,12 @@
 # In _config.yml
 title: BigWham Tutorials
 author: Brice Lecampion
-logo:  
 execute:
-  execute_notebooks: auto
+  execute_notebooks: cache   # re-run only the notebooks whose code changed (cache in _build/.jupyter_cache)
+  timeout: 600              # seconds per cell
 only_build_toc_files: true
+# never read as book sources (only_build_toc_files does not stop Sphinx from reading them)
+exclude_patterns: [.venv, _build, drafts, '**/.ipynb_checkpoints']
 # Add a bibtex file so that we can create citations
 bibtex_bibfiles:
   - references.bib

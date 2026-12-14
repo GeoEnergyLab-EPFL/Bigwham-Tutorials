@@ -186,16 +186,29 @@ For each notebook: run it with bigwham4py 2.0, then
 - numpy RuntimeWarnings of the R0 notebook silenced where the NaN outside
   the crack is intended.
 - Left: `penny_shaped_crack_threading_timing` does not vary the thread count
-  (step B, performance chapter); `\bm{}` in the arc-crack notebook to check
-  in A4.
+  (step B, performance chapter); `\bm{}` in the arc-crack notebook: replaced
+  by `\boldsymbol{}` in A4.
 
 ### A4. Book
-- [ ] `_toc.yml` with the new paths; every notebook listed or deliberately left out.
-- [ ] `_config.yml`: `execute_notebooks: cache`, timeout for the 3D examples.
-- [ ] Check that Jupyter Book 1 builds only the `.md` of each pair (the paired
-      `.ipynb` has the same document name; `only_build_toc_files: true` should
-      exclude it).
-- [ ] Full build without warnings, then publish.
+- [x] `_config.yml`: `execute_notebooks: cache` (only notebooks whose code
+      changed are re-run), timeout 600 s per cell; `exclude_patterns`
+      (`.venv`, `_build`, `drafts`, checkpoints): without it Sphinx read the
+      Markdown, reST and even a notebook of the installed packages
+      (`only_build_toc_files` does not prevent it); empty `logo` key removed.
+- [x] The paired `.ipynb` are not read (`only_build_toc_files`): no
+      duplicate documents.
+- [x] Warnings fixed: each `{bibliography}` filtered to the citations of its
+      page (`:filter: docname in docnames`; they were all repeated in every
+      bibliography), References sections added where a page cites; heading
+      levels; `\bm{}` → `\boldsymbol{}` (MathJax 3 has no `\bm`).
+- [x] Full build without warnings (Jupyter Book 1.0.4, 54 s from an empty
+      cache, 2026-12-14).
+- [ ] `_toc.yml`: the TOC still lists only the 15 notebooks of the former
+      book; the other ported notebooks (Dugdale 2DS1 and inverse problems,
+      Griffith 2DS1 fields, triangular dislocation checks, half space,
+      uniaxial pull, axisymmetric, threading, S3DS0) to be listed or left out
+      deliberately, with parts following the folders.
+- [ ] Publish (`ghp-import`), when the user decides.
 
 ## Step B: reorganise around the bigwham4py 2.0 layers
 

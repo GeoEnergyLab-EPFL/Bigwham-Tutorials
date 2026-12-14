@@ -16,8 +16,8 @@ kernelspec:
 
 Plane Elastic problem
 
-We consider a circular arc crack in a 2D plane-strain infinite uniform isotropic solid, undergoing deformation due to an isotropic tensile loading applied at infinity. Such a loading does not result in any local shear traction. Indeed, as $\bm{\sigma}=\bm{I}$, the local traction vector 
-along the crack is along the local normal $\bm{T}=\bm{n}$. However, because the crack is non-planar, some induced shear traction by crack opening must be released, this results in some shear slip along the arc crack. Such a problem contains therefore both mode I (tensile) and mode II (shear) component, and is therefore a good verification test. 
+We consider a circular arc crack in a 2D plane-strain infinite uniform isotropic solid, undergoing deformation due to an isotropic tensile loading applied at infinity. Such a loading does not result in any local shear traction. Indeed, as $\boldsymbol{\sigma}=\boldsymbol{I}$, the local traction vector 
+along the crack is along the local normal $\boldsymbol{T}=\boldsymbol{n}$. However, because the crack is non-planar, some induced shear traction by crack opening must be released, this results in some shear slip along the arc crack. Such a problem contains therefore both mode I (tensile) and mode II (shear) component, and is therefore a good verification test. 
 
 The solution can be found in {cite}`Piva82`. We code here the solution for the simpler case of an uniform media: i) for the profile of shear and normal displacement discontinuity (as function of polar angle) and ii) the mode I & II stress intensity factor.
 
@@ -76,7 +76,7 @@ kernel="2DS0-H"
 h = BEMatrix(kernel,coor,conn,elas_prop,max_leaf_size=100,eta=3.,eps_aca=1.e-5)
 ```
 
-We now apply the remote tensile loading. With the sign convention of BigWham (from version 2.0 on), the displacement discontinuity is $\Delta \bm{u} = \bm{u}^+ - \bm{u}^-$, where the normal $\bm{n}$ of each element points from its $-$ face to its $+$ face, and $\mathbb{E}_H \cdot \Delta \bm{u}$ is the traction $\bm{\sigma}\cdot\bm{n}$ induced on the elements. The crack faces being free of traction, the displacement discontinuities must cancel the traction $\bm{T}^\infty=\bm{\sigma}^\infty\cdot\bm{n}$ due to the remote stress: $\mathbb{E}_H \cdot \Delta \bm{u} = -\bm{T}^\infty$. For the isotropic tension $\bm{\sigma}^\infty=\bm{I}$, $\bm{T}^\infty=\bm{n}$ whatever the orientation of the elements: its local components (shear, normal) are $(0,1)$ on every element. (Here the elements go counter-clockwise along the arc, and their normal points towards the center of the circle, as `h.get_element_normals()` shows.)
+We now apply the remote tensile loading. With the sign convention of BigWham (from version 2.0 on), the displacement discontinuity is $\Delta \boldsymbol{u} = \boldsymbol{u}^+ - \boldsymbol{u}^-$, where the normal $\boldsymbol{n}$ of each element points from its $-$ face to its $+$ face, and $\mathbb{E}_H \cdot \Delta \boldsymbol{u}$ is the traction $\boldsymbol{\sigma}\cdot\boldsymbol{n}$ induced on the elements. The crack faces being free of traction, the displacement discontinuities must cancel the traction $\boldsymbol{T}^\infty=\boldsymbol{\sigma}^\infty\cdot\boldsymbol{n}$ due to the remote stress: $\mathbb{E}_H \cdot \Delta \boldsymbol{u} = -\boldsymbol{T}^\infty$. For the isotropic tension $\boldsymbol{\sigma}^\infty=\boldsymbol{I}$, $\boldsymbol{T}^\infty=\boldsymbol{n}$ whatever the orientation of the elements: its local components (shear, normal) are $(0,1)$ on every element. (Here the elements go counter-clockwise along the arc, and their normal points towards the center of the circle, as `h.get_element_normals()` shows.)
 
 We solve the linear system with GMRES (`bw.solve`), using an ILU of the full-blocks of the hierarchical matrix as pre-conditioner.
 
@@ -123,7 +123,7 @@ We compute the L2 relative error, for both the opening and shear component of th
 
 The relative $L_2$ error is about 0.8 % on the opening and 1.4 % on the slip, for this mesh of 145 piece-wise constant elements.
 
-### Estimation of Stress Intensity Factors (SIF)
+## Estimation of Stress Intensity Factors (SIF)
 
 We can estimate the SIF at the tip assuming that the displacement of the tip element is following  LEFM asymptote: 
 $$ \Delta u_i (x) = \dfrac{K_i}{E^\prime} \sqrt{32/\pi} \sqrt{x} $$ 
@@ -164,4 +164,5 @@ The relative error of this simple estimate is about 22 % on $K_I$ and 13 % on $K
 
 ## References
 ```{bibliography}
+:filter: docname in docnames
 ```

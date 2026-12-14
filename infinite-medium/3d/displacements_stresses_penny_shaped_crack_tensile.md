@@ -261,7 +261,7 @@ plt.ylabel('$u_{3}$')
 np.median(np.abs((u_z-disp[:,2])/u_z))
 ```
 
-#### Displacement along another line @ z=0.1
+### Displacement along another line @ z=0.1
 
 ```{code-cell} ipython3
 # displacements along another line 

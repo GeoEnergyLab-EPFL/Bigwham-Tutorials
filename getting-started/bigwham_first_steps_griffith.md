@@ -13,7 +13,7 @@ kernelspec:
 ---
 
 #  First Steps with BigWham 
-### Solving the 2D Griffith crack problem 
+## Solving the 2D Griffith crack problem 
 
 Plane Elasticity problem 
 
@@ -85,7 +85,7 @@ $$
 
 +++
 
-### Discretization
+## Discretization
 In this first tutorial, we will solve the problem using piece-wise constant displacement discontinuity element. We first create a simple mesh for this problem - using a constant size for each element.
 For simplicity, we take a crack of length 2, symmetrically with the origin.
 
@@ -287,4 +287,5 @@ The largest error, about 1 % of the opening at the crack center, is on the eleme
 
 ## References
 ```{bibliography}
+:filter: docname in docnames
 ```

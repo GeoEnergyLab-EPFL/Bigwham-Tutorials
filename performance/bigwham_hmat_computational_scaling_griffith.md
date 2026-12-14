@@ -13,7 +13,7 @@ kernelspec:
 ---
 
 #  Hierarchical matrix scaling
-### Exploring the computational scaling of hierarchical matrices for a simple geometry (straight crack in 2D)
+## Exploring the computational scaling of hierarchical matrices for a simple geometry (straight crack in 2D)
 [level- beginner]
 
 Plane Elasticity problem 
@@ -35,7 +35,7 @@ import matplotlib.pyplot as plt
 from bigwham4py import BEMatrix
 ```
 
-### Discretization & hierarchical matrix creation
+## Discretization & hierarchical matrix creation
 In this tutorial, we want to explore the computational performance of the hierarchical matrix algorithm for a simple geometry - a straigth crack in 2D. We will use piece-wise constant displacement discontinuity element for discretization. s
 
 We write a small function to discretize a uniform mesh, and construct the corresponding hierarchical matrix for the hyper-singular 2D plane-strain elastic kernel (traction BIE).
