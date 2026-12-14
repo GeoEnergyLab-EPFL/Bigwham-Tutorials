@@ -14,9 +14,14 @@ The goal of this repository is to provide jupyter notebooks with examples of use
 The plan of the tutorials and the list of examples (done and to do) are in [PLAN.md](PLAN.md).
 
 
-- examples/2d/ contains 2D quasi-static examples
-- examples/3d/ contains 3D quasi-static examples
-- solutions/ contains analytical solution of crack problems in 2D and 3D.
+Folders (by type of problem, then dimension):
+
+- `getting-started/`: first steps with `bigwham4py`
+- `infinite-medium/2d/`, `infinite-medium/3d/`, `infinite-medium/axisymmetric/`: cracks and dislocations in an infinite medium
+- `half-space/`: cracks near a free surface
+- `bounded-bodies/2d/`: bodies with a boundary
+- `performance/`: H-matrix compression and timings
+- `src/bwtutorials/solutions/`: analytical solutions of crack problems in 2D and 3D, used as references
 
 ## Working locally
 
@@ -53,6 +58,6 @@ uv run ghp-import -n -p -f _build/html    # publish to GitHub Pages
 ```
 
 Notebooks are MyST Markdown files (`.md`) paired with a local `.ipynb` by
-jupytext; only the `.md` is committed (from step A2 of PLAN.md on). Details of the workflow: [CLAUDE.md](CLAUDE.md).
+jupytext; only the `.md` is committed. Details of the workflow: [CLAUDE.md](CLAUDE.md).
 
 

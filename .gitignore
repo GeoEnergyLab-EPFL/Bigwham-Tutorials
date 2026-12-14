@@ -47,3 +47,6 @@ _build
 
 # Local drafts, never committed (see CLAUDE.md)
 drafts/
+
+# Notebooks: only the paired MyST Markdown (.md) is tracked
+*.ipynb

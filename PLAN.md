@@ -67,7 +67,7 @@ The folders are also the parts of the book (`_toc.yml`).
 - [x] `.gitignore`: `.venv/` added; removed the rules that would hide needed
       files: `**/src` (the helper package), `**/include`, `*.json`, `*.msh`
       (gmsh meshes).
-- [ ] `.gitignore`: add `*.ipynb` once every notebook is converted (A2).
+- [x] `.gitignore`: `*.ipynb` (A2).
 
 ### A1. Tooling
 - [x] Pre-commit hook `.githooks/pre-commit` (tested: unpaired notebook,
@@ -77,13 +77,27 @@ The folders are also the parts of the book (`_toc.yml`).
 - [x] `CLAUDE.md`: choices and workflows.
 
 ### A2. Conversion (no change of content)
-- [ ] Move each file to its folder (table below) with `git mv`.
-- [ ] `jupytext --set-formats ipynb,md:myst` on every notebook; commit the
-      `.md`; `git rm --cached` the `.ipynb`; add `*.ipynb` to `.gitignore`.
-- [ ] Python scripts (`*.py` examples): convert to MyST notebooks, or fold into
-      the notebook they duplicate (decided file by file).
-- [ ] `solutions/` → `src/bwtutorials/solutions/`; notebooks import from
-      `bwtutorials` instead of changing `sys.path` or using `os.getcwd()`.
+- [x] Each file moved to its folder (table below) with `git mv`;
+      `examples/Examples.md` (now this plan) and `examples/.gitignore` removed.
+- [x] Every notebook paired (`ipynb,md:myst`); the `.md` committed, the
+      `.ipynb` untracked (local copies keep the 1.x outputs, for comparison in
+      A3) and ignored. Checked: every non-empty cell (type, source, tags)
+      identical after the conversion; jupytext drops empty cells and blank
+      lines at the start or end of a cell. Fixed on the way: 6 cells of 3
+      notebooks had a whole JSON snippet as a tag
+      (`'{ "tags": ["scroll-output", ] }'`), replaced by the tag itself;
+      kernel display names set to "Python 3" (kernel `python3` unchanged).
+- [x] `solutions/` → `src/bwtutorials/solutions/` (installed in editable mode
+      by `uv sync`); the notebooks and scripts import from
+      `bwtutorials.solutions` (the `sys.path.append(os.getcwd() ...)` lines
+      removed). `old_penny_shaped_crack.py` is imported by nothing: delete or
+      keep in A3.
+- [x] `gmsh` and `pygmsh` added to the environment (meshes of five 3D
+      notebooks). Step B: replace pygmsh (no release since 2022) by the gmsh
+      API or `bw.mesh`.
+- [x] `_toc.yml`: same chapters as before, new paths. Python scripts (`*.py`
+      examples) moved unchanged: convert to MyST notebooks or fold into the
+      notebook they duplicate in A3.
 
 ### A3. Port, notebook by notebook
 For each notebook: run it with bigwham4py 2.0, then

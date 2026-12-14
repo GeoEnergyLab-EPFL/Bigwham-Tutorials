@@ -35,8 +35,9 @@ are in `PLAN.md`: read it first and keep it up to date.
 - The book is built locally on the Mac, with Jupyter Book 1
   (`jupyter-book<2`).
 
-Transition: until step A2 of PLAN.md is done, the existing notebooks are
-still `.ipynb` files with outputs under `examples/`.
+Transition: the notebooks are converted (step A2) but not yet ported to 2.0
+(step A3). The local `.ipynb` files still hold the outputs of BigWham 1.x:
+useful to compare with before re-running; they are not in git.
 
 ## Writing an example
 
