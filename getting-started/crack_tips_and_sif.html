@@ -1,0 +1,1126 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Crack tips: tip correction and stress intensity factors &#8212; BigWham Tutorials</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'getting-started/crack_tips_and_sif';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="The BEMatrix object: kernels, frames, fields at points, saving and loading" href="bematrix_toolbox.html" />
+    <link rel="prev" title="Solving the boundary element system: bw.solve and preconditioners" href="solvers_and_preconditioners.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../frontmatter.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BigWham Tutorials</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../frontmatter.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before starting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installing bigwham4py and running the tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">Conventions of BigWham</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting with BigWham</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bigwham_first_steps_griffith.html">First steps with BigWham: the 2D Griffith crack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers_and_preconditioners.html">Solving the boundary element system: <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and preconditioners</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Crack tips: tip correction and stress intensity factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bematrix_toolbox.html">The BEMatrix object: kernels, frames, fields at points, saving and loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displacements_stresses_griffith_crack_2DS0.html">Elastic fields around a Griffith crack</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="meshing_with_gmsh.html">Meshes: gmsh and <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1.html">Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_problem_convergence_2DS0.html">Griffith crack: convergence of the piece-wise constant element (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_non_uniform_mesh_S0_vs_S1.html">Uniform vs non-uniform mesh size for a simple straigth crack : S0 vs S1 elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/displacements_stresses_griffith_crack_2DS1.html">Elastic field around a Griffith crack - 2D Piece-wise linear element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_S3DS0.html">Blade-like crack of finite height: the simplified 3D kernel S3DS0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/finite_dislocation_2d.html">Elastic fields around a finite dislocation segment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Arc_crack_isotropic_tension.html">Arc crack under remote uniform isotropic tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_2DS0.html">2d Bilby-Cottrell-Swinden-Dugdale Cohesive Crack example</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_2DS1.html">2D BCSD Crack example (2DS1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_force_bc_2DS0.html">2d BCSD Crack inverse problem (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_force_bc_2DS1.html">2D BCSD Crack inverse problem example (2DS1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 3D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/displacements_stresses_penny_shaped_crack_tensile.html">Elastic field around a penny-shaped (radial) crack under uniform tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/penny_shaped_crack_tensile_R0.html">Penny-shaped crack under uniform tension - solution on a cartesian mesh made of square elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/blade_crack_tensile_T0.html">Blade (rectangular) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/triangular_dislocation_T0_fs_checks.html">Checks of different solutions for a triangular dislocation</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - axisymmetric</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/uniform_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/PtLoad_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under point load tension (at origin) - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/CentralRegionLoaded_tensile_penny_shaped_crack_axi.html">Penny-shaped crack tension over a finite region at its center - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/CentralRegionLoaded_unidirectional_shear_penny_shaped_crack_axi.html">Penny-shaped crack under unidirectional shear over a finite region at its center - axisymmetric shear crack problem</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Half space</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../half-space/half_space_deep_penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../half-space/half_penny_surface_crack.html">Half-penny-shaped surface crack in a half space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Bodies with a boundary - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../bounded-bodies/2d/uniaxial_pull_2d.html">Uniaxial pull of a rectangle</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../performance/bigwham_hmat_computational_scaling_griffith.html">Hierarchical matrix scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/penny_shaped_crack_threading_timing.html">Effect of the number of threads: penny-shaped crack</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/getting-started/crack_tips_and_sif.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Crack tips: tip correction and stress intensity factors</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-near-tip-profile-and-the-displacement-correlation">The near-tip profile and the displacement correlation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tip-correction">The tip correction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-griffith-crack">2D: Griffith crack</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mode-i-pressure">Mode I: pressure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mode-ii-shear">Mode II: shear</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#convergence-with-refinement">Convergence with refinement</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-penny-shaped-crack">3D: penny-shaped crack</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Mode I: pressure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modes-ii-and-iii-shear">Modes II and III: shear</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="crack-tips-tip-correction-and-stress-intensity-factors">
+<h1>Crack tips: tip correction and stress intensity factors<a class="headerlink" href="#crack-tips-tip-correction-and-stress-intensity-factors" title="Link to this heading">#</a></h1>
+<p>Near the tip of a crack in a linear elastic solid, the displacement discontinuity grows like the square root of the distance <span class="math notranslate nohighlight">\(d\)</span> to the tip (2D) or to the front (3D). Piece-wise constant (P0) elements cannot represent this profile: the DD of the tip element is too large, by about a third. The module <code class="docutils literal notranslate"><span class="pre">bw.fracture</span></code> of bigwham4py provides:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bw.crack_front(H)</span></code>: the tip elements (2D) or front elements (3D) of the crack mesh of an operator, with a local <em>front frame</em> at each;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">H.with_tip_correction()</span></code>: the operator <span class="math notranslate nohighlight">\(\mathbb{E}_H\)</span> plus a correction of the stiffness of the tip elements, after Ryder and Napier <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../references.html#id2" title="J.A. Ryder and J. A. L. Napier. Error analysis and design of a large-scale tabular mining stress analyzer. In 5$^th$ International Conference on Numerical Methods in Geomechanics, 1549–1555. 1985.">Ryder and Napier, 1985</a>]</span>, calibrated for each element shape;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bw.stress_intensity_factors(H,</span> <span class="pre">dd)</span></code>: <span class="math notranslate nohighlight">\(K_I\)</span>, <span class="math notranslate nohighlight">\(K_{II}\)</span> (and <span class="math notranslate nohighlight">\(K_{III}\)</span> in 3D) at each front element, by displacement correlation.</p></li>
+</ul>
+<p>We test them on a 2D Griffith crack under a pressure (mode I) and under a shear (mode II), with a mesh-refinement study, and on a 3D penny-shaped crack under a pressure and under a shear (modes I, II and III), against the closed-form stress intensity factors.</p>
+<p>These functions work with the elastic hypersingular kernels of P0 elements: <code class="docutils literal notranslate"><span class="pre">2DS0-H</span></code>, <code class="docutils literal notranslate"><span class="pre">3DT0-H</span></code>, <code class="docutils literal notranslate"><span class="pre">3DR0-H</span></code> and the half-space kernels <code class="docutils literal notranslate"><span class="pre">HS-3DT0-H</span></code>, <code class="docutils literal notranslate"><span class="pre">HS-3DR0-H</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gmsh</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Delaunay</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">bigwham4py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">bw</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bwtutorials.solutions.griffith_crack</span><span class="w"> </span><span class="kn">import</span> <span class="n">width_griffith</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bwtutorials.solutions.penny_shaped_crack_uniform</span><span class="w"> </span><span class="kn">import</span> <span class="n">width</span> <span class="k">as</span> <span class="n">width_penny</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="the-near-tip-profile-and-the-displacement-correlation">
+<h2>The near-tip profile and the displacement correlation<a class="headerlink" href="#the-near-tip-profile-and-the-displacement-correlation" title="Link to this heading">#</a></h2>
+<p>In the front frame of a front element (<span class="math notranslate nohighlight">\(x_1\)</span> in the plane of the crack, perpendicular to the front and pointing ahead of it; <span class="math notranslate nohighlight">\(x_2\)</span> normal to the crack; <span class="math notranslate nohighlight">\(x_3 = x_1 \times x_2\)</span> along the front in 3D), the DD near the front is</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta u_2 = \frac{8}{E'} K_I \sqrt{\frac{d}{2\pi}}, \qquad
+\Delta u_1 = \frac{8}{E'} K_{II} \sqrt{\frac{d}{2\pi}}, \qquad
+\Delta u_3 = \frac{8}{E'(1-\nu)} K_{III} \sqrt{\frac{d}{2\pi}},
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(E' = E/(1-\nu^2)\)</span> (plane strain in 2D) and <span class="math notranslate nohighlight">\(\Delta \mathbf{u} = \mathbf{u}^+ - \mathbf{u}^-\)</span>, the <span class="math notranslate nohighlight">\(+\)</span> face being on the side <span class="math notranslate nohighlight">\(x_2 &gt; 0\)</span>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">stress_intensity_factors</span></code> inverts these relations with the DD of each front element, of size <span class="math notranslate nohighlight">\(h\)</span> perpendicular to the front. With the default rule <code class="docutils literal notranslate"><span class="pre">rule=&quot;average&quot;</span></code>, the DD of the element is taken as the mean of <span class="math notranslate nohighlight">\(\sqrt{d}\)</span> over the element: <span class="math notranslate nohighlight">\(\tfrac{2}{3}\sqrt{h}\)</span> for a segment or a rectangle with a side on the front, <span class="math notranslate nohighlight">\(\tfrac{8}{15}\sqrt{h}\)</span> for a triangle with an edge on the front. The other rule, <code class="docutils literal notranslate"><span class="pre">rule=&quot;midpoint&quot;</span></code>, takes it as the value at the collocation point (<span class="math notranslate nohighlight">\(d = h/2\)</span>, or <span class="math notranslate nohighlight">\(h/3\)</span> for a triangle).</p>
+<p>The front frame fixes the signs:</p>
+<ul class="simple">
+<li><p>in 3D, <span class="math notranslate nohighlight">\(x_2 = \mathbf{n}\)</span>, the element normal, and <span class="math notranslate nohighlight">\(x_3 = x_1 \times x_2\)</span>. For a penny-shaped crack with normal <span class="math notranslate nohighlight">\(+\mathbf{e}_3\)</span>, <span class="math notranslate nohighlight">\(x_1 = \mathbf{e}_r\)</span>, <span class="math notranslate nohighlight">\(x_2 = \mathbf{e}_3\)</span> and <span class="math notranslate nohighlight">\(x_3 = -\mathbf{e}_\theta\)</span>;</p></li>
+<li><p>in 2D, <span class="math notranslate nohighlight">\(x_3 = \mathbf{e}_3\)</span> and <span class="math notranslate nohighlight">\(x_2 = \mathbf{e}_3 \times x_1\)</span>. Thus <span class="math notranslate nohighlight">\(x_2 = \mathbf{n}\)</span> at the tip ahead of the element direction and <span class="math notranslate nohighlight">\(x_2 = -\mathbf{n}\)</span> at the other tip, so that <span class="math notranslate nohighlight">\(K_{II}\)</span> has the usual sign at both tips (a crack loaded by a uniform shear has the same <span class="math notranslate nohighlight">\(K_{II}\)</span> at both tips).</p></li>
+</ul>
+</section>
+<section id="the-tip-correction">
+<h2>The tip correction<a class="headerlink" href="#the-tip-correction" title="Link to this heading">#</a></h2>
+<p>The P0 tip element of a <span class="math notranslate nohighlight">\(\sqrt{d}\)</span> crack is too open: by about 33 % in 2D, and 42 % for a triangle with an edge on the front (<code class="docutils literal notranslate"><span class="pre">fracture.py</span></code>, measured in BigWham). Its DD then gives a value of <span class="math notranslate nohighlight">\(K\)</span> too large by the same factor, and the error spreads to the neighbouring elements. Ryder and Napier <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../references.html#id2" title="J.A. Ryder and J. A. L. Napier. Error analysis and design of a large-scale tabular mining stress analyzer. In 5$^th$ International Conference on Numerical Methods in Geomechanics, 1549–1555. 1985.">Ryder and Napier, 1985</a>]</span> stiffen the tip element: its stiffness <span class="math notranslate nohighlight">\(-\mathbb{E}_H\)</span> is increased by <span class="math notranslate nohighlight">\(\alpha E'/(4h)\)</span> in the front frame, with <span class="math notranslate nohighlight">\(\alpha = 1/3\)</span> (and a factor <span class="math notranslate nohighlight">\((1-\nu)\)</span> on the mode III component). bigwham4py uses:</p>
+<ul class="simple">
+<li><p><strong>segments (2D) and rectangles</strong>: the Ryder–Napier correction with <span class="math notranslate nohighlight">\(\alpha = 1/3\)</span>. A straight front of rectangles is exactly the 2D problem;</p></li>
+<li><p><strong>triangles</strong>: a correction calibrated in BigWham, <span class="math notranslate nohighlight">\(\gamma \mathbb{E}_{ee}\)</span> added to the self block <span class="math notranslate nohighlight">\(\mathbb{E}_{ee}\)</span> of each front triangle (<span class="math notranslate nohighlight">\(\gamma = 0.242\)</span>) and of each triangle touching the front by a vertex only (<span class="math notranslate nohighlight">\(\gamma = 0.0366\)</span>). It was fitted on the opening of penny-shaped and strip cracks (BigWham <a class="reference external" href="http://Status.md">Status.md</a>, #60).</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">H.with_tip_correction()</span></code> returns the sum of <span class="math notranslate nohighlight">\(\mathbb{E}_H\)</span> and the sparse correction (an <code class="docutils literal notranslate"><span class="pre">OperatorSum</span></code>), which is solved with <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and has the same preconditioners. It changes the equations, not the fields: the DD solved with it are used as usual, e.g. in <code class="docutils literal notranslate"><span class="pre">compute_stresses</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The correction is opt-in, never applied by default. It assumes a <span class="math notranslate nohighlight">\(\sqrt{d}\)</span> profile at the front: it is wrong for a cohesive crack (e.g. a Dugdale crack), whose tips close like <span class="math notranslate nohighlight">\(d^{3/2}\)</span>. With cohesive tractions, use <span class="math notranslate nohighlight">\(\mathbb{E}_H\)</span> alone.</p>
+</div>
+</section>
+<section id="d-griffith-crack">
+<h2>2D: Griffith crack<a class="headerlink" href="#d-griffith-crack" title="Link to this heading">#</a></h2>
+<p>A crack <span class="math notranslate nohighlight">\(|x_1| &lt; a\)</span> in plane strain, under a uniform pressure <span class="math notranslate nohighlight">\(p\)</span> or a uniform shear traction <span class="math notranslate nohighlight">\(\tau\)</span> on its faces. With the sign convention of BigWham 2.0 the system is <span class="math notranslate nohighlight">\(\mathbb{E}_H\cdot\Delta\mathbf{u} = -(\tau, p)\)</span> in the local frame (shear, normal) of each element. The DD and the stress intensity factors are</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta u(x_1) = \frac{4(1-\nu^2)}{E}\, q \sqrt{a^2 - x_1^2}, \qquad K = q\sqrt{\pi a},
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(q = p\)</span> for the opening and <span class="math notranslate nohighlight">\(K_I\)</span>, <span class="math notranslate nohighlight">\(q = \tau\)</span> for the slip and <span class="math notranslate nohighlight">\(K_{II}\)</span>, at both tips.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G</span><span class="p">,</span> <span class="n">nu</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.25</span>
+<span class="n">E</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">G</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nu</span><span class="p">)</span>
+<span class="n">Ep</span> <span class="o">=</span> <span class="n">E</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">nu</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># plane-strain modulus E'</span>
+<span class="n">a</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">griffith_operator</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""2DS0-H operator of the crack |x1| &lt; a, n equal segments."""</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">coor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)]</span>
+    <span class="n">conn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">bw</span><span class="o">.</span><span class="n">BEMatrix</span><span class="p">(</span><span class="s2">"2DS0-H"</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="p">[</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">],</span> <span class="n">max_leaf_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">eta</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">eps_aca</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span>
+                       <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+
+<span class="n">H</span> <span class="o">=</span> <span class="n">griffith_operator</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
+<span class="n">front</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">crack_front</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"tip elements:"</span><span class="p">,</span> <span class="n">front</span><span class="o">.</span><span class="n">elements</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"tip points:"</span><span class="p">,</span> <span class="n">front</span><span class="o">.</span><span class="n">points</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"h:"</span><span class="p">,</span> <span class="n">front</span><span class="o">.</span><span class="n">h</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">e</span><span class="p">,</span> <span class="n">F</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">front</span><span class="o">.</span><span class="n">elements</span><span class="p">,</span> <span class="n">front</span><span class="o">.</span><span class="n">frames</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"element </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">: x1 = </span><span class="si">{</span><span class="n">F</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">, x2 = </span><span class="si">{</span><span class="n">F</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>tip elements: [ 0 39]
+tip points: [[-1.0, 0.0], [1.0, 0.0]]
+h: [0.05 0.05]
+element 0: x1 = [-1.  0.], x2 = [-0. -1.]
+element 39: x1 = [1. 0.], x2 = [-0.  1.]
+</pre></div>
+</div>
+</div>
+</div>
+<p>The two tip elements are found (the segments with a free end), with <span class="math notranslate nohighlight">\(x_1\)</span> pointing away from the crack at each tip. The element normals are <span class="math notranslate nohighlight">\(+\mathbf{e}_2\)</span> (segments from left to right), so <span class="math notranslate nohighlight">\(x_2 = \mathbf{n}\)</span> at the right tip and <span class="math notranslate nohighlight">\(x_2 = -\mathbf{n}\)</span> at the left tip.</p>
+<section id="mode-i-pressure">
+<h3>Mode I: pressure<a class="headerlink" href="#mode-i-pressure" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">p</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">40</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">t</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span>  <span class="c1"># local (shear, normal)</span>
+<span class="n">b</span> <span class="o">=</span> <span class="o">-</span><span class="n">t</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>  <span class="c1"># H . DD = -(tau, p)</span>
+
+<span class="n">H_tip</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">with_tip_correction</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"operator:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">H_tip</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"alpha ="</span><span class="p">,</span> <span class="n">H_tip</span><span class="o">.</span><span class="n">alpha</span><span class="p">)</span>
+<span class="n">dd0</span><span class="p">,</span> <span class="n">info0</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+<span class="n">dd1</span><span class="p">,</span> <span class="n">info1</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">H_tip</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">info0</span><span class="o">.</span><span class="n">converged</span> <span class="ow">and</span> <span class="n">info1</span><span class="o">.</span><span class="n">converged</span>
+
+<span class="n">K_exact</span> <span class="o">=</span> <span class="n">p</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">a</span><span class="p">)</span>
+<span class="n">K0</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">stress_intensity_factors</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">dd0</span><span class="p">)</span>
+<span class="n">K1</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">stress_intensity_factors</span><span class="p">(</span><span class="n">H_tip</span><span class="p">,</span> <span class="n">dd1</span><span class="p">)</span>
+<span class="n">K1_mid</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">stress_intensity_factors</span><span class="p">(</span><span class="n">H_tip</span><span class="p">,</span> <span class="n">dd1</span><span class="p">,</span> <span class="n">rule</span><span class="o">=</span><span class="s2">"midpoint"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"K_I / K_exact without the correction: </span><span class="si">{</span><span class="n">K0</span><span class="o">.</span><span class="n">KI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">K_exact</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"K_I / K_exact with the correction:    </span><span class="si">{</span><span class="n">K1</span><span class="o">.</span><span class="n">KI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">K_exact</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  (midpoint rule, with the correction: </span><span class="si">{</span><span class="n">K1_mid</span><span class="o">.</span><span class="n">KI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">K_exact</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"K_II (should be 0): </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">K0</span><span class="o">.</span><span class="n">KII</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">K1</span><span class="o">.</span><span class="n">KII</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>operator: OperatorSum alpha = 0.3333333333333333
+K_I / K_exact without the correction: [1.32519279 1.32519279]
+K_I / K_exact with the correction:    [0.99231953 0.99231953]
+  (midpoint rule, with the correction: [0.93556783 0.93556783])
+K_II (should be 0): 0.0e+00, 0.0e+00
+</pre></div>
+</div>
+</div>
+</div>
+<p>The opening near the right tip, against the closed form. For the tip element, the relevant comparison is with the mean of the exact opening over the element (the P0 element carries one value):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xc</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">getCollocationPoints</span><span class="p">()[:,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">w_exact</span> <span class="o">=</span> <span class="n">width_griffith</span><span class="p">(</span><span class="n">xc</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="p">)</span>
+<span class="n">w0</span><span class="p">,</span> <span class="n">w1</span> <span class="o">=</span> <span class="n">dd0</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">dd1</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mean_exact_opening</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">x1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Mean of the exact opening over [x0, x1]."""</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">a</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arcsin</span><span class="p">(</span><span class="n">x</span> <span class="o">/</span> <span class="n">a</span><span class="p">))</span>  <span class="c1"># primitive of sqrt(a^2-x^2)</span>
+    <span class="k">return</span> <span class="mi">4</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">nu</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">p</span> <span class="o">/</span> <span class="n">E</span> <span class="o">*</span> <span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="n">x1</span><span class="p">)</span> <span class="o">-</span> <span class="n">F</span><span class="p">(</span><span class="n">x0</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">x1</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span>
+
+
+<span class="n">h</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">a</span> <span class="o">/</span> <span class="n">n</span>
+<span class="n">w_tip_mean</span> <span class="o">=</span> <span class="n">mean_exact_opening</span><span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">h</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tip element: opening / exact element mean = </span><span class="si">{</span><span class="n">w0</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">w_tip_mean</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> without,"</span>
+      <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">w1</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">w_tip_mean</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> with the correction"</span><span class="p">)</span>
+<span class="n">inner</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">xc</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="n">a</span>
+<span class="n">rel</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">w</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">inner</span><span class="p">]</span> <span class="o">-</span> <span class="n">w_exact</span><span class="p">[</span><span class="n">inner</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w_exact</span><span class="p">[</span><span class="n">inner</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"relative L2 error of the opening for |x1| &lt; 0.8 a: </span><span class="si">{</span><span class="n">rel</span><span class="p">(</span><span class="n">w0</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> without, </span><span class="si">{</span><span class="n">rel</span><span class="p">(</span><span class="n">w1</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> with"</span><span class="p">)</span>
+
+<span class="n">xf</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xf</span><span class="p">,</span> <span class="n">width_griffith</span><span class="p">(</span><span class="n">xf</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="p">),</span> <span class="s2">"k-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"closed form"</span><span class="p">)</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">style</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">((</span><span class="n">w0</span><span class="p">,</span> <span class="s2">"C0"</span><span class="p">,</span> <span class="s2">"P0, no correction"</span><span class="p">),</span> <span class="p">(</span><span class="n">w1</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="s2">"P0, tip correction"</span><span class="p">)):</span>
+    <span class="n">sel</span> <span class="o">=</span> <span class="n">edges</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mf">0.6</span> <span class="o">-</span> <span class="mf">1e-12</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">stairs</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">sel</span><span class="p">],</span> <span class="n">edges</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">sel</span><span class="p">,</span> <span class="kc">True</span><span class="p">]],</span> <span class="n">color</span><span class="o">=</span><span class="n">style</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"$x_1 / a$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"opening $w$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Griffith crack, 40 elements: opening near the tip"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>tip element: opening / exact element mean = 1.3353 without, 0.9999 with the correction
+relative L2 error of the opening for |x1| &lt; 0.8 a: 1.67e-02 without, 7.04e-05 with
+</pre></div>
+</div>
+<img alt="../_images/f4e71734facbf082e8236b4256336dee0fd0552022ad6b4d8088d264770e0134.png" src="../_images/f4e71734facbf082e8236b4256336dee0fd0552022ad6b4d8088d264770e0134.png" />
+</div>
+</div>
+<p>At 40 elements, without the correction, the tip element is 1.335 times too open with respect to the exact element mean, and <span class="math notranslate nohighlight">\(K_I\)</span> is too large by 32.5 % (ratio 1.325 at both tips). With the correction, the opening of the tip element equals the exact element mean (ratio 0.9999), <span class="math notranslate nohighlight">\(K_I\)</span> is within 0.8 % (0.992), and the error of the opening away from the tips drops from <span class="math notranslate nohighlight">\(1.7\times 10^{-2}\)</span> to <span class="math notranslate nohighlight">\(7.0\times10^{-5}\)</span>: the excess opening of the tip element was polluting the whole crack. These are the values reported in the BigWham release notes (#55: 1.325 → 0.992).</p>
+<p>The rule matters: the <code class="docutils literal notranslate"><span class="pre">&quot;average&quot;</span></code> rule matches the corrected elements, whose DD is the element mean of the <span class="math notranslate nohighlight">\(\sqrt{d}\)</span> profile. The <code class="docutils literal notranslate"><span class="pre">&quot;midpoint&quot;</span></code> rule applied to the same corrected DD gives 0.936, 6 % low: use the default rule with the correction.</p>
+</section>
+<section id="mode-ii-shear">
+<h3>Mode II: shear<a class="headerlink" href="#mode-ii-shear" title="Link to this heading">#</a></h3>
+<p>Under a uniform shear <span class="math notranslate nohighlight">\(\tau\)</span> along <span class="math notranslate nohighlight">\(\mathbf{e}_1\)</span> on the faces, the same steps give <span class="math notranslate nohighlight">\(K_{II}\)</span>, which should be <span class="math notranslate nohighlight">\(+\tau\sqrt{\pi a}\)</span> at both tips:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tau</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">t</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">tau</span>
+<span class="n">b</span> <span class="o">=</span> <span class="o">-</span><span class="n">t</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+<span class="n">dd0</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+<span class="n">dd1</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">H_tip</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+<span class="n">K0</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">stress_intensity_factors</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">dd0</span><span class="p">)</span>
+<span class="n">K1</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">stress_intensity_factors</span><span class="p">(</span><span class="n">H_tip</span><span class="p">,</span> <span class="n">dd1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"tip points x1:"</span><span class="p">,</span> <span class="n">K1</span><span class="o">.</span><span class="n">points</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"K_II / (tau sqrt(pi a)) without the correction: </span><span class="si">{</span><span class="n">K0</span><span class="o">.</span><span class="n">KII</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">tau</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"K_II / (tau sqrt(pi a)) with the correction:    </span><span class="si">{</span><span class="n">K1</span><span class="o">.</span><span class="n">KII</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">tau</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"K_I (should be 0): </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">K1</span><span class="o">.</span><span class="n">KI</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>tip points x1: [-1.  1.]
+K_II / (tau sqrt(pi a)) without the correction: [1.32519279 1.32519279]
+K_II / (tau sqrt(pi a)) with the correction:    [0.99231953 0.99231953]
+K_I (should be 0): 0.0e+00
+</pre></div>
+</div>
+</div>
+</div>
+<p><span class="math notranslate nohighlight">\(K_{II}\)</span> is positive at both tips, with the same ratios as in mode I (1.325 without, 0.992 with the correction): for straight 2D elements the normal and shear components of the self-effect are equal, and the two modes are uncoupled.</p>
+</section>
+<section id="convergence-with-refinement">
+<h3>Convergence with refinement<a class="headerlink" href="#convergence-with-refinement" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'elements'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'K/K_exact (no corr.)'</span><span class="si">:</span><span class="s2">&gt;21s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'K/K_exact (corr.)'</span><span class="si">:</span><span class="s2">&gt;18s</span><span class="si">}</span><span class="s2">"</span>
+      <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="s1">'inner error (no corr.)'</span><span class="si">:</span><span class="s2">&gt;23s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'inner error (corr.)'</span><span class="si">:</span><span class="s2">&gt;20s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">conv</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">160</span><span class="p">):</span>
+    <span class="n">Hn</span> <span class="o">=</span> <span class="n">griffith_operator</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="n">b</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">p</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">xc</span> <span class="o">=</span> <span class="n">Hn</span><span class="o">.</span><span class="n">getCollocationPoints</span><span class="p">()[:,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">w_exact</span> <span class="o">=</span> <span class="n">width_griffith</span><span class="p">(</span><span class="n">xc</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="p">)</span>
+    <span class="n">inner</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">xc</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="n">a</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">op</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Hn</span><span class="p">,</span> <span class="n">Hn</span><span class="o">.</span><span class="n">with_tip_correction</span><span class="p">()):</span>
+        <span class="n">dd</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">stress_intensity_factors</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">dd</span><span class="p">)</span><span class="o">.</span><span class="n">KI</span> <span class="o">/</span> <span class="n">K_exact</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">dd</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">row</span> <span class="o">+=</span> <span class="p">[</span><span class="n">K</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">inner</span><span class="p">]</span> <span class="o">-</span> <span class="n">w_exact</span><span class="p">[</span><span class="n">inner</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w_exact</span><span class="p">[</span><span class="n">inner</span><span class="p">])]</span>
+    <span class="n">conv</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">8d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">21.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="si">:</span><span class="s2">18.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">23.2e</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="si">:</span><span class="s2">20.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">conv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">conv</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>elements  K/K_exact (no corr.)  K/K_exact (corr.)  inner error (no corr.)  inner error (corr.)
+      20                1.3211             0.9876                3.35e-02             3.12e-04
+      40                1.3252             0.9923                1.67e-02             7.04e-05
+      80                1.3273             0.9947                8.29e-03             1.62e-05
+     160                1.3283             0.9958                4.14e-03             3.87e-06
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>Without the correction, <span class="math notranslate nohighlight">\(K_I\)</span> does not converge to the exact value: the ratio stays near 1.32–1.33 at every mesh size, because the tip element is too open by a fixed fraction, whatever its size. The inner opening converges at order 1.</p></li>
+<li><p>With the correction, <span class="math notranslate nohighlight">\(K_I\)</span> is within 1.3 % at 20 elements and 0.4 % at 160 elements (0.988, 0.992, 0.995, 0.996): it approaches the exact value, slowly. The inner opening converges at order 2 (ratios of about 4 per halving of <span class="math notranslate nohighlight">\(h\)</span>).</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"ratios of the inner error per halving, with the correction:"</span><span class="p">,</span> <span class="n">conv</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span> <span class="o">/</span> <span class="n">conv</span><span class="p">[</span><span class="mi">1</span><span class="p">:,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ratios without the correction:"</span><span class="p">,</span> <span class="n">conv</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">/</span> <span class="n">conv</span><span class="p">[</span><span class="mi">1</span><span class="p">:,</span> <span class="mi">2</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ratios of the inner error per halving, with the correction: [4.42517515 4.33603713 4.19959301]
+ratios without the correction: [2.01125819 2.00751194 2.00424234]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="d-penny-shaped-crack">
+<h2>3D: penny-shaped crack<a class="headerlink" href="#d-penny-shaped-crack" title="Link to this heading">#</a></h2>
+<p>A circular crack of radius <span class="math notranslate nohighlight">\(a\)</span> in the plane <span class="math notranslate nohighlight">\(x_3 = 0\)</span>. Under a uniform pressure <span class="math notranslate nohighlight">\(p\)</span>, <span class="bibtex-citation" id="id3">[<a class="reference internal" href="../references.html#id6" title="I. N. Sneddon. The distribution of stress in the neighbourhood of a crack in an elastic solid. Proceedings of the Royal Society of London A, 187(1009):229–260, 1946. doi:10.1098/rspa.1946.0077.">Sneddon, 1946</a>]</span></p>
+<div class="math notranslate nohighlight">
+\[
+K_I = \frac{2}{\sqrt{\pi}}\, p\sqrt{a}
+\]</div>
+<p>along the whole front. We mesh the disk with triangles with the gmsh Python API, and check that the normals are <span class="math notranslate nohighlight">\(+\mathbf{e}_3\)</span> (gmsh orients the plane disk this way; otherwise <code class="docutils literal notranslate"><span class="pre">bw.mesh.flip(conn)</span></code> reverses them). The mesh is an inscribed polygon: we compare with the closed form at the radius <span class="math notranslate nohighlight">\(a_{eq}\)</span> of the disk of the same area as the mesh.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">gmsh_disk</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Triangulated disk of the given radius in the plane x3 = 0, element size h."""</span>
+    <span class="n">gmsh</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+    <span class="n">gmsh</span><span class="o">.</span><span class="n">option</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="s2">"General.Terminal"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"penny"</span><span class="p">)</span>
+    <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">occ</span><span class="o">.</span><span class="n">addDisk</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">radius</span><span class="p">)</span>
+    <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">occ</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span>
+    <span class="n">gmsh</span><span class="o">.</span><span class="n">option</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="s2">"Mesh.MeshSizeMin"</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
+    <span class="n">gmsh</span><span class="o">.</span><span class="n">option</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="s2">"Mesh.MeshSizeMax"</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
+    <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">tags</span><span class="p">,</span> <span class="n">xyz</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">getNodes</span><span class="p">()</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">node_tags</span> <span class="o">=</span> <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">getElementsByType</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># 3-node triangles</span>
+    <span class="n">gmsh</span><span class="o">.</span><span class="n">finalize</span><span class="p">()</span>
+    <span class="n">index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">tags</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">index</span><span class="p">[</span><span class="n">tags</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tags</span><span class="p">))</span>
+    <span class="n">conn</span> <span class="o">=</span> <span class="n">index</span><span class="p">[</span><span class="n">node_tags</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">used</span><span class="p">,</span> <span class="n">conn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">return_inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># keep the nodes of the triangles only</span>
+    <span class="k">return</span> <span class="n">xyz</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)[</span><span class="n">used</span><span class="p">],</span> <span class="n">conn</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">equal_area_radius</span><span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">):</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">coor</span><span class="p">[</span><span class="n">conn</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">v</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">v</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">v</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">penny_operator</span><span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">):</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">BEMatrix</span><span class="p">(</span><span class="s2">"3DT0-H"</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="p">[</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">],</span> <span class="n">max_leaf_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">eta</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">eps_aca</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">,</span>
+                    <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">normals</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">get_element_normals</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">normals</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]),</span> <span class="s2">"normals are not +e3"</span>
+    <span class="k">return</span> <span class="n">H</span>
+
+
+<span class="n">coor</span><span class="p">,</span> <span class="n">conn</span> <span class="o">=</span> <span class="n">gmsh_disk</span><span class="p">(</span><span class="mf">0.0625</span><span class="p">)</span>
+<span class="n">H3</span> <span class="o">=</span> <span class="n">penny_operator</span><span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span>
+<span class="n">a_eq</span> <span class="o">=</span> <span class="n">equal_area_radius</span><span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span>
+<span class="n">front3</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">crack_front</span><span class="p">(</span><span class="n">H3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">conn</span><span class="p">)</span><span class="si">}</span><span class="s2"> triangles, a_eq = </span><span class="si">{</span><span class="n">a_eq</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"front triangles (one edge on the front): </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">front3</span><span class="o">.</span><span class="n">elements</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
+      <span class="sa">f</span><span class="s2">"touching the front by a vertex: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">front3</span><span class="o">.</span><span class="n">vertex</span><span class="p">)</span><span class="si">}</span><span class="s2">, others: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">front3</span><span class="o">.</span><span class="n">others</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">4.5</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">coor</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coor</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">conn</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"0.5"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">coor</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coor</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">conn</span><span class="p">[</span><span class="n">front3</span><span class="o">.</span><span class="n">elements</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">front3</span><span class="o">.</span><span class="n">elements</span><span class="p">)),</span>
+             <span class="n">cmap</span><span class="o">=</span><span class="s2">"Reds"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">coor</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coor</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">conn</span><span class="p">[</span><span class="n">front3</span><span class="o">.</span><span class="n">vertex</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">front3</span><span class="o">.</span><span class="n">vertex</span><span class="p">)),</span>
+             <span class="n">cmap</span><span class="o">=</span><span class="s2">"Blues"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"front triangles (red) and vertex triangles (blue)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1913 triangles, a_eq = 0.99968
+front triangles (one edge on the front): 101, touching the front by a vertex: 103, others: 0
+</pre></div>
+</div>
+<img alt="../_images/02a03bca6424b3854e266e505edddfcf765aca7326aed51745a914415f24f974.png" src="../_images/02a03bca6424b3854e266e505edddfcf765aca7326aed51745a914415f24f974.png" />
+</div>
+</div>
+<section id="id4">
+<h3>Mode I: pressure<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">solve_penny</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">traction</span><span class="p">,</span> <span class="n">correction</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Solve for a uniform traction (global components) on the faces: H . DD = -traction."""</span>
+    <span class="n">op</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">with_tip_correction</span><span class="p">()</span> <span class="k">if</span> <span class="n">correction</span> <span class="k">else</span> <span class="n">H</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="o">-</span><span class="n">H</span><span class="o">.</span><span class="n">convert_to_local</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">traction</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">//</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">dd</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">info</span><span class="o">.</span><span class="n">converged</span>
+    <span class="k">return</span> <span class="n">op</span><span class="p">,</span> <span class="n">dd</span>
+
+
+<span class="n">KI_exact</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">p</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a_eq</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="n">sif3</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">correction</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+    <span class="n">op</span><span class="p">,</span> <span class="n">dd</span> <span class="o">=</span> <span class="n">solve_penny</span><span class="p">(</span><span class="n">H3</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">p</span><span class="p">],</span> <span class="n">correction</span><span class="p">)</span>
+    <span class="n">sif3</span><span class="p">[</span><span class="n">correction</span><span class="p">]</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">stress_intensity_factors</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">dd</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">sif3</span><span class="p">[</span><span class="n">correction</span><span class="p">]</span><span class="o">.</span><span class="n">KI</span> <span class="o">/</span> <span class="n">KI_exact</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"correction </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">correction</span><span class="p">)</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2">: K_I / K_exact mean </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, min </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">,"</span>
+          <span class="sa">f</span><span class="s2">" max </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">, std </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">; |K_II|, |K_III| max"</span>
+          <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sif3</span><span class="p">[</span><span class="n">correction</span><span class="p">]</span><span class="o">.</span><span class="n">KII</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">sif3</span><span class="p">[</span><span class="n">correction</span><span class="p">]</span><span class="o">.</span><span class="n">KIII</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">correction</span><span class="p">:</span>
+        <span class="n">xc</span> <span class="o">=</span> <span class="n">H3</span><span class="o">.</span><span class="n">getCollocationPoints</span><span class="p">()</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">H3</span><span class="o">.</span><span class="n">convert_to_global</span><span class="p">(</span><span class="n">dd</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)[:,</span> <span class="mi">2</span><span class="p">]</span>
+        <span class="n">w_ex</span> <span class="o">=</span> <span class="n">width_penny</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">xc</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xc</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">a_eq</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  opening: relative L2 error </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">w_ex</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w_ex</span><span class="p">)</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">correction</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">((</span><span class="kc">False</span><span class="p">,</span> <span class="s2">"C0"</span><span class="p">,</span> <span class="s2">"no correction"</span><span class="p">),</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="s2">"tip correction"</span><span class="p">)):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">sif3</span><span class="p">[</span><span class="n">correction</span><span class="p">]</span>
+    <span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">points</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">.</span><span class="n">points</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]))</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">theta</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="n">s</span><span class="o">.</span><span class="n">KI</span><span class="p">[</span><span class="n">order</span><span class="p">]</span> <span class="o">/</span> <span class="n">KI_exact</span><span class="p">,</span> <span class="s2">".-"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"polar angle $\theta$ of the front element (degrees)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$K_I / K_I^</span><span class="si">{exact}</span><span class="s2">$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"penny-shaped crack under pressure, gmsh mesh h = a/16"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>correction False: K_I / K_exact mean 1.3941, min 1.3646, max 1.4444, std 0.0148; |K_II|, |K_III| max 1.0e-16, 1.0e-16
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>correction True : K_I / K_exact mean 1.0058, min 0.9827, max 1.0381, std 0.0103; |K_II|, |K_III| max 7.5e-17, 7.1e-17
+  opening: relative L2 error 5.29e-03
+</pre></div>
+</div>
+<img alt="../_images/51c63b10589ad37820a94caede191cbfec150c4ee42ce8b70581d64ecbc8b352.png" src="../_images/51c63b10589ad37820a94caede191cbfec150c4ee42ce8b70581d64ecbc8b352.png" />
+</div>
+</div>
+<p>Without the correction, <span class="math notranslate nohighlight">\(K_I\)</span> is too large by 39 % on average (ratios 1.365 to 1.444), as expected from front triangles about 40 % too open. With the correction, the mean is 1.006, each front element is between 0.983 and 1.038, and the relative <span class="math notranslate nohighlight">\(L_2\)</span> error of the opening drops to <span class="math notranslate nohighlight">\(5.3\times10^{-3}\)</span>. The scatter follows the shapes of the front triangles of the unstructured mesh.</p>
+<p>The convergence of the mean and of the scatter with the element size, and the effect of the mesh: the same crack meshed with concentric rings of nodes (the mesh of the notebook on solvers):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">disk_triangles</span><span class="p">(</span><span class="n">n_rings</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Disk: the centre and n_rings rings of 6k nodes, Delaunay triangles, normal +e3."""</span>
+    <span class="n">pts</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_rings</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">pts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">/</span> <span class="n">n_rings</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="p">)])</span>
+    <span class="n">xy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span>
+    <span class="n">conn</span> <span class="o">=</span> <span class="n">Delaunay</span><span class="p">(</span><span class="n">xy</span><span class="p">)</span><span class="o">.</span><span class="n">simplices</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span> <span class="o">=</span> <span class="n">xy</span><span class="p">[</span><span class="n">conn</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]]</span> <span class="o">-</span> <span class="n">xy</span><span class="p">[</span><span class="n">conn</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]],</span> <span class="n">xy</span><span class="p">[</span><span class="n">conn</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]]</span> <span class="o">-</span> <span class="n">xy</span><span class="p">[</span><span class="n">conn</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]]</span>
+    <span class="n">clockwise</span> <span class="o">=</span> <span class="n">d1</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">d2</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">d1</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">d2</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span>
+    <span class="n">conn</span><span class="p">[</span><span class="n">clockwise</span><span class="p">]</span> <span class="o">=</span> <span class="n">conn</span><span class="p">[</span><span class="n">clockwise</span><span class="p">][:,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">xy</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">xy</span><span class="p">))],</span> <span class="n">conn</span>
+
+
+<span class="n">meshes</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"gmsh h = a/10"</span><span class="p">:</span> <span class="n">gmsh_disk</span><span class="p">(</span><span class="mf">0.1</span><span class="p">),</span> <span class="s2">"gmsh h = a/16"</span><span class="p">:</span> <span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">),</span>
+          <span class="s2">"gmsh h = a/25"</span><span class="p">:</span> <span class="n">gmsh_disk</span><span class="p">(</span><span class="mf">0.04</span><span class="p">),</span> <span class="s2">"rings, 16"</span><span class="p">:</span> <span class="n">disk_triangles</span><span class="p">(</span><span class="mi">16</span><span class="p">)}</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'mesh'</span><span class="si">:</span><span class="s2">15s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'triangles'</span><span class="si">:</span><span class="s2">&gt;9s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'mean (no corr.)'</span><span class="si">:</span><span class="s2">&gt;15s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'mean'</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'min'</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'max'</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}</span><span class="s2">"</span>
+      <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="s1">'std'</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'within 2 %'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">ring_sif</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">cm</span><span class="p">,</span> <span class="n">cn</span><span class="p">)</span> <span class="ow">in</span> <span class="n">meshes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">Hm</span> <span class="o">=</span> <span class="n">penny_operator</span><span class="p">(</span><span class="n">cm</span><span class="p">,</span> <span class="n">cn</span><span class="p">)</span>
+    <span class="n">K_ex</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">p</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">equal_area_radius</span><span class="p">(</span><span class="n">cm</span><span class="p">,</span> <span class="n">cn</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+    <span class="n">op</span><span class="p">,</span> <span class="n">dd</span> <span class="o">=</span> <span class="n">solve_penny</span><span class="p">(</span><span class="n">Hm</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">p</span><span class="p">],</span> <span class="kc">False</span><span class="p">)</span>
+    <span class="n">r0</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">stress_intensity_factors</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">dd</span><span class="p">)</span><span class="o">.</span><span class="n">KI</span> <span class="o">/</span> <span class="n">K_ex</span>
+    <span class="n">op</span><span class="p">,</span> <span class="n">dd</span> <span class="o">=</span> <span class="n">solve_penny</span><span class="p">(</span><span class="n">Hm</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">p</span><span class="p">],</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">stress_intensity_factors</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">dd</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">KI</span> <span class="o">/</span> <span class="n">K_ex</span>
+    <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"rings"</span><span class="p">):</span>
+        <span class="n">ring_sif</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">15s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cn</span><span class="p">)</span><span class="si">:</span><span class="s2">9d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">15.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">"</span>
+          <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.02</span><span class="p">)</span><span class="si">:</span><span class="s2">10.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mesh            triangles mean (no corr.)    mean     min     max     std within 2 %
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gmsh h = a/10         757          1.3951  1.0094  0.9752  1.0351  0.0106        81%
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gmsh h = a/16        1913          1.3941  1.0058  0.9827  1.0381  0.0103        89%
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>gmsh h = a/25        4650          1.3924  1.0051  0.9806  1.0336  0.0097        90%
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>rings, 16            1536          1.4050  0.9948  0.9481  1.0058  0.0183        88%
+</pre></div>
+</div>
+</div>
+</div>
+<p>With the correction, on the three gmsh meshes the mean of <span class="math notranslate nohighlight">\(K_I\)</span> is within 1 % of the exact value and the standard deviation along the front is about 1 %; the extreme values (about <span class="math notranslate nohighlight">\(-2.5\)</span> % and <span class="math notranslate nohighlight">\(+4\)</span> %) do not decrease with refinement. They depend on the shape of the individual front triangles, not on their size. On the ring mesh, the mean is 0.995 and 88 % of the front elements are within 2 %, but a few are 5 % low (minimum 0.948):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">s</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">ring_sif</span>
+<span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">points</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">.</span><span class="n">points</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]))</span>
+<span class="n">low</span> <span class="o">=</span> <span class="n">r</span> <span class="o">&lt;</span> <span class="mf">0.97</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"front elements more than 3 </span><span class="si">% lo</span><span class="s2">w, polar angles (degrees):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">theta</span><span class="p">[</span><span class="n">low</span><span class="p">],</span> <span class="mi">1</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>front elements more than 3 % low, polar angles (degrees): [-178.1 -121.9 -118.1  -61.9  -58.1   -1.9    1.9   58.1   61.9  118.1
+  121.9  178.1]
+</pre></div>
+</div>
+</div>
+</div>
+<p>These twelve elements lie on either side of the six directions <span class="math notranslate nohighlight">\(0°\)</span>, <span class="math notranslate nohighlight">\(\pm 60°\)</span>, <span class="math notranslate nohighlight">\(\pm 120°\)</span> and <span class="math notranslate nohighlight">\(180°\)</span>, where the triangles between the two outer rings change orientation (the hexagonal structure of the ring mesh). Without the correction, the ratio is 1.39–1.41 on every mesh: the correction removes the bias, and the remaining scatter, a few per cent, is the accuracy to expect from P0 triangles at the front.</p>
+</section>
+<section id="modes-ii-and-iii-shear">
+<h3>Modes II and III: shear<a class="headerlink" href="#modes-ii-and-iii-shear" title="Link to this heading">#</a></h3>
+<p>Under a uniform shear <span class="math notranslate nohighlight">\(\tau\)</span> along <span class="math notranslate nohighlight">\(\mathbf{e}_1\)</span> on the faces, the stress intensity factors in the front frame (<span class="math notranslate nohighlight">\(x_1 = \mathbf{e}_r\)</span>, <span class="math notranslate nohighlight">\(x_2 = \mathbf{e}_3\)</span>, <span class="math notranslate nohighlight">\(x_3 = -\mathbf{e}_\theta\)</span>) are <span class="bibtex-citation" id="id5">[<a class="reference internal" href="../references.html#id9" title="M. K. Kassir and G. C. Sih. Three-dimensional crack problems. Volume 2 of Mechanics of Fracture. Noordhoff International Publishing, Leyden, 1975.">Kassir and Sih, 1975</a>]</span></p>
+<div class="math notranslate nohighlight">
+\[
+K_{II} = \frac{4\tau}{2-\nu}\sqrt{\frac{a}{\pi}}\cos\theta, \qquad
+K_{III} = \frac{4(1-\nu)\tau}{2-\nu}\sqrt{\frac{a}{\pi}}\sin\theta .
+\]</div>
+<p>The sign of <span class="math notranslate nohighlight">\(K_{III}\)</span> follows from the frame: the slip is along <span class="math notranslate nohighlight">\(\mathbf{e}_1\)</span>, whose component on <span class="math notranslate nohighlight">\(x_3 = -\mathbf{e}_\theta\)</span> is <span class="math notranslate nohighlight">\(\sin\theta\)</span>. In a frame with <span class="math notranslate nohighlight">\(x_3 = +\mathbf{e}_\theta\)</span> (that of Kassir and Sih), <span class="math notranslate nohighlight">\(K_{III}\)</span> changes sign.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">tau</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">nu</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a_eq</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">),</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">correction</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">((</span><span class="kc">False</span><span class="p">,</span> <span class="s2">"C0"</span><span class="p">,</span> <span class="s2">"no correction"</span><span class="p">),</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="s2">"C3"</span><span class="p">,</span> <span class="s2">"tip correction"</span><span class="p">)):</span>
+    <span class="n">op</span><span class="p">,</span> <span class="n">dd</span> <span class="o">=</span> <span class="n">solve_penny</span><span class="p">(</span><span class="n">H3</span><span class="p">,</span> <span class="p">[</span><span class="n">tau</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="n">correction</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">stress_intensity_factors</span><span class="p">(</span><span class="n">op</span><span class="p">,</span> <span class="n">dd</span><span class="p">)</span>
+    <span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">points</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">.</span><span class="n">points</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">KII_ex</span><span class="p">,</span> <span class="n">KIII_ex</span> <span class="o">=</span> <span class="n">c</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="n">c</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">nu</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+    <span class="n">eII</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">KII</span> <span class="o">-</span> <span class="n">KII_ex</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="n">c</span>
+    <span class="n">eIII</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">KIII</span> <span class="o">-</span> <span class="n">KIII_ex</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">c</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">nu</span><span class="p">))</span>
+    <span class="n">m2</span><span class="p">,</span> <span class="n">m3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">KII_ex</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">c</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">KIII_ex</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">c</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">nu</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"correction </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">correction</span><span class="p">)</span><span class="si">:</span><span class="s2">5s</span><span class="si">}</span><span class="s2">: K_II / exact mean </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">KII</span><span class="p">[</span><span class="n">m2</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">KII_ex</span><span class="p">[</span><span class="n">m2</span><span class="p">])</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">,"</span>
+          <span class="sa">f</span><span class="s2">" K_III / exact mean </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">KIII</span><span class="p">[</span><span class="n">m3</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">KIII_ex</span><span class="p">[</span><span class="n">m3</span><span class="p">])</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> (where |K| &gt; half its maximum);"</span>
+          <span class="sa">f</span><span class="s2">" max error / max K: </span><span class="si">{</span><span class="n">eII</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> (II), </span><span class="si">{</span><span class="n">eIII</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> (III); |K_I| max </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">KI</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">theta</span><span class="p">[</span><span class="n">order</span><span class="p">]),</span> <span class="n">s</span><span class="o">.</span><span class="n">KII</span><span class="p">[</span><span class="n">order</span><span class="p">]</span> <span class="o">/</span> <span class="n">c</span><span class="p">,</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">theta</span><span class="p">[</span><span class="n">order</span><span class="p">]),</span> <span class="n">s</span><span class="o">.</span><span class="n">KIII</span><span class="p">[</span><span class="n">order</span><span class="p">]</span> <span class="o">/</span> <span class="n">c</span><span class="p">,</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+<span class="n">th</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="s2">"k-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"closed form"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">nu</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="s2">"k-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"closed form"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$K_</span><span class="si">{II}</span><span class="s2">\,(2-\nu)\,/\,(4\tau\sqrt{a/\pi})$"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$K_</span><span class="si">{III}</span><span class="s2">\,(2-\nu)\,/\,(4\tau\sqrt{a/\pi})$"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\theta$ (degrees)"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>correction False: K_II / exact mean 1.3607, K_III / exact mean 1.4264 (where |K| &gt; half its maximum); max error / max K: 0.386 (II), 0.476 (III); |K_I| max 2.1e-16
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>correction True : K_II / exact mean 1.0074, K_III / exact mean 0.9946 (where |K| &gt; half its maximum); max error / max K: 0.031 (II), 0.034 (III); |K_I| max 1.6e-16
+</pre></div>
+</div>
+<img alt="../_images/5784a5c8f59d89ff5199d5a12282814105436af18f763015cbd74bf84da4e76c.png" src="../_images/5784a5c8f59d89ff5199d5a12282814105436af18f763015cbd74bf84da4e76c.png" />
+</div>
+</div>
+<p>With the correction, <span class="math notranslate nohighlight">\(K_{II}\)</span> and <span class="math notranslate nohighlight">\(K_{III}\)</span> follow the closed form with the expected signs, and the mean ratios are 1.007 (<span class="math notranslate nohighlight">\(K_{II}\)</span>) and 0.995 (<span class="math notranslate nohighlight">\(K_{III}\)</span>) where the factor is larger than half its maximum. Without it, they are 1.36 and 1.43. With the correction, the largest pointwise errors are 3.1 % (<span class="math notranslate nohighlight">\(K_{II}\)</span>) and 3.4 % (<span class="math notranslate nohighlight">\(K_{III}\)</span>) of the maximum value; <span class="math notranslate nohighlight">\(K_I\)</span> vanishes (below <span class="math notranslate nohighlight">\(10^{-15}\)</span>). BigWham’s own calibration reports mode II within 0.996–1.020 and mode III within 0.945–1.015 at <span class="math notranslate nohighlight">\(\nu = 0.25\)</span> (<a class="reference external" href="http://Status.md">Status.md</a>, #60).</p>
+</section>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bw.crack_front(H)</span></code> finds the tip and front elements of a P0 crack mesh and their front frames; <code class="docutils literal notranslate"><span class="pre">bw.stress_intensity_factors(H,</span> <span class="pre">dd)</span></code> returns <span class="math notranslate nohighlight">\(K_I\)</span>, <span class="math notranslate nohighlight">\(K_{II}\)</span> (and <span class="math notranslate nohighlight">\(K_{III}\)</span>) by displacement correlation with the DD of these elements, with signs fixed by the front frame.</p></li>
+<li><p>Without the tip correction, the P0 tip elements are too open, and <span class="math notranslate nohighlight">\(K\)</span> is biased high by a mesh-independent factor: 1.325 in 2D (Griffith, every mesh), about 1.39–1.41 on 3D triangles. Refining the mesh does not remove it.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">H.with_tip_correction()</span></code>: in 2D, <span class="math notranslate nohighlight">\(K\)</span> within 0.8 % at 40 elements, converging toward the exact value, and the inner opening converging at order 2 instead of 1; in 3D, on triangles, the mean of <span class="math notranslate nohighlight">\(K_I\)</span>, <span class="math notranslate nohighlight">\(K_{II}\)</span>, <span class="math notranslate nohighlight">\(K_{III}\)</span> within 1 % and each front element within a few per cent (about 4 % on the gmsh meshes, 5 % at twelve elements of the ring mesh).</p></li>
+<li><p>The correction is opt-in, and not for cohesive cracks, whose tips close like <span class="math notranslate nohighlight">\(d^{3/2}\)</span>.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./getting-started"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="solvers_and_preconditioners.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Solving the boundary element system: <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and preconditioners</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="bematrix_toolbox.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">The BEMatrix object: kernels, frames, fields at points, saving and loading</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-near-tip-profile-and-the-displacement-correlation">The near-tip profile and the displacement correlation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tip-correction">The tip correction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-griffith-crack">2D: Griffith crack</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mode-i-pressure">Mode I: pressure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mode-ii-shear">Mode II: shear</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#convergence-with-refinement">Convergence with refinement</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-penny-shaped-crack">3D: penny-shaped crack</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Mode I: pressure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modes-ii-and-iii-shear">Modes II and III: shear</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brice Lecampion
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+© Copyright 2025.
+</p>   
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

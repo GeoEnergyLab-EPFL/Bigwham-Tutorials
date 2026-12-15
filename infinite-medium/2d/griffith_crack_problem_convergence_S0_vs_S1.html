@@ -1,0 +1,1470 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes &#8212; BigWham Tutorials</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Griffith crack: convergence of the piece-wise constant element (2DS0)" href="griffith_crack_problem_convergence_2DS0.html" />
+    <link rel="prev" title="Meshes: gmsh and bw.mesh" href="../../getting-started/meshing_with_gmsh.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../frontmatter.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BigWham Tutorials</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../frontmatter.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before starting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installing bigwham4py and running the tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conventions.html">Conventions of BigWham</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting with BigWham</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/bigwham_first_steps_griffith.html">First steps with BigWham: the 2D Griffith crack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/solvers_and_preconditioners.html">Solving the boundary element system: <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and preconditioners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/crack_tips_and_sif.html">Crack tips: tip correction and stress intensity factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/bematrix_toolbox.html">The BEMatrix object: kernels, frames, fields at points, saving and loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/displacements_stresses_griffith_crack_2DS0.html">Elastic fields around a Griffith crack</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/meshing_with_gmsh.html">Meshes: gmsh and <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 2D</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="griffith_crack_problem_convergence_2DS0.html">Griffith crack: convergence of the piece-wise constant element (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="griffith_crack_non_uniform_mesh_S0_vs_S1.html">Uniform vs non-uniform mesh size for a simple straigth crack : S0 vs S1 elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="displacements_stresses_griffith_crack_2DS1.html">Elastic field around a Griffith crack - 2D Piece-wise linear element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="griffith_crack_S3DS0.html">Blade-like crack of finite height: the simplified 3D kernel S3DS0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="finite_dislocation_2d.html">Elastic fields around a finite dislocation segment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Arc_crack_isotropic_tension.html">Arc crack under remote uniform isotropic tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Dugdale_crack_2DS0.html">2d Bilby-Cottrell-Swinden-Dugdale Cohesive Crack example</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="Dugdale_crack_2DS1.html">2D BCSD Crack example (2DS1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Dugdale_crack_force_bc_2DS0.html">2d BCSD Crack inverse problem (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Dugdale_crack_force_bc_2DS1.html">2D BCSD Crack inverse problem example (2DS1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 3D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../3d/penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3d/displacements_stresses_penny_shaped_crack_tensile.html">Elastic field around a penny-shaped (radial) crack under uniform tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3d/penny_shaped_crack_tensile_R0.html">Penny-shaped crack under uniform tension - solution on a cartesian mesh made of square elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../3d/blade_crack_tensile_T0.html">Blade (rectangular) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3d/triangular_dislocation_T0_fs_checks.html">Checks of different solutions for a triangular dislocation</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - axisymmetric</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../axisymmetric/uniform_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../axisymmetric/PtLoad_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under point load tension (at origin) - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../axisymmetric/CentralRegionLoaded_tensile_penny_shaped_crack_axi.html">Penny-shaped crack tension over a finite region at its center - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../axisymmetric/CentralRegionLoaded_unidirectional_shear_penny_shaped_crack_axi.html">Penny-shaped crack under unidirectional shear over a finite region at its center - axisymmetric shear crack problem</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Half space</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../half-space/half_space_deep_penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../half-space/half_penny_surface_crack.html">Half-penny-shaped surface crack in a half space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Bodies with a boundary - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../bounded-bodies/2d/uniaxial_pull_2d.html">Uniaxial pull of a rectangle</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/bigwham_hmat_computational_scaling_griffith.html">Hierarchical matrix scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/penny_shaped_crack_threading_timing.html">Effect of the number of threads: penny-shaped crack</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#piece-wise-constant-interpolation-element-2ds0">Piece-wise constant interpolation element (2DS0)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#piece-wise-linear-element-2ds1">Piece-wise linear element (2DS1)</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="piece-wise-constant-versus-piece-wise-linear-discretization-accuracy-for-uniform-meshes">
+<h1>Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes<a class="headerlink" href="#piece-wise-constant-versus-piece-wise-linear-discretization-accuracy-for-uniform-meshes" title="Link to this heading">#</a></h1>
+<p>Plane Elasticity problem</p>
+<p>We explore the rate of convergence of collocation BEM as we refine the mesh for both 2DS0 (piece-wise constant) and 2DS1 (piece-wise linear) elements for the Griffith problem: 2D straight crack in an infinite isotropic elastic medium  under uniform remote tension.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># imports etc.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">bigwham4py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">bw</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bigwham4py</span><span class="w"> </span><span class="kn">import</span> <span class="n">BEMatrix</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">bwtutorials.solutions.griffith_crack</span><span class="w"> </span><span class="kn">import</span> <span class="n">width_griffith</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We define a function in order to solve the Griffith problem with a given number of elements: either for S0 elements (piece-wise constant displacement interpolation) or S1 elements (piece-wise linear interpolation over the element but discontinuous between element). Note that when computing the relative error norms, or root mean-square error, we exclude the values at the two crack tips (first and last element for S0, first and last node for S1).</p>
+<p>The crack lies along <span class="math notranslate nohighlight">\(\mathbf{e}_1\)</span>, with the normal of its elements <span class="math notranslate nohighlight">\(\mathbf{n}=\mathbf{e}_2\)</span>. With the sign convention of BigWham (from version 2.0), the displacement discontinuity <span class="math notranslate nohighlight">\(\Delta u_i = u_i^+ - u_i^-\)</span> is positive in opening, and the faces free of traction under a remote tension <span class="math notranslate nohighlight">\(\sigma_{22}^\infty\)</span> give the system <span class="math notranslate nohighlight">\(\mathbb{E}_H \cdot \Delta\mathbf{u} = -\mathbf{T}^\infty\)</span>, with (shear, normal) components <span class="math notranslate nohighlight">\(-\mathbf{T}^\infty = [0,-\sigma_{22}^\infty,...,0,-\sigma_{22}^\infty]\)</span> (see the first steps notebook). We solve for <span class="math notranslate nohighlight">\(\sigma_{22}^\infty=1\)</span>.</p>
+<p>We also set the elastic properties of the medium. Note that Bigwham’s input are the Young’s modulus <span class="math notranslate nohighlight">\(E\)</span> and Poisson’s ratio <span class="math notranslate nohighlight">\(\nu\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">nu</span> <span class="o">=</span> <span class="mf">0.25</span>
+<span class="n">E</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">G</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nu</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">solveGriffith</span><span class="p">(</span><span class="n">nelts</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">kernel</span> <span class="o">=</span> <span class="s2">"2DS0-H"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Wrapper function to solve the Griffith problem with a given number of elements + element type for a crack in [-a,a] along the e1 axis"""</span>
+    <span class="n">coor1D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">nelts</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">coor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">coor1D</span><span class="p">,</span> <span class="n">coor1D</span> <span class="o">*</span> <span class="mf">0.0</span><span class="p">]))</span>
+    <span class="n">conn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfunction</span><span class="p">(</span><span class="k">lambda</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">nelts</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int_</span><span class="p">)</span>
+    <span class="c1"># H-matrix parameters - choosen here to have an accurate solution</span>
+    <span class="n">max_leaf_size</span><span class="o">=</span><span class="mi">100</span>
+    <span class="n">eta</span><span class="o">=</span><span class="mf">2.</span>
+    <span class="n">eps_aca</span><span class="o">=</span><span class="mf">1.e-6</span>
+    <span class="n">elas_prop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">])</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">BEMatrix</span><span class="p">(</span><span class="n">kernel</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="n">elas_prop</span><span class="p">,</span> <span class="n">max_leaf_size</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eps_aca</span><span class="p">)</span>
+    <span class="c1"># right-hand side -T^inf for a unit remote tension sigma_22^inf = 1: the element normal is +e2,</span>
+    <span class="c1"># local components (shear, normal) at each collocation point</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.</span>
+    <span class="c1"># GMRES with an ILU decomposition of the full blocks as preconditioner</span>
+    <span class="n">d</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"gmres"</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">info</span><span class="o">.</span><span class="n">converged</span>
+    <span class="n">dd</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>  <span class="c1"># (shear, normal) displacement discontinuity, positive in opening</span>
+    <span class="n">col_pts</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">getMeshCollocationPoints</span><span class="p">()</span>
+    <span class="n">x_coor_</span><span class="o">=</span><span class="n">col_pts</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span>
+    <span class="c1"># Crack opening displacement discontinuity from analytical solution </span>
+    <span class="c1"># note that 2DS1 segment have their solution at nodes.... </span>
+    <span class="c1"># note that 2DS1 segment have displacement disconinuity at element vertex for each element</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">kernel</span> <span class="o">==</span><span class="s2">"2DS1-H"</span><span class="p">):</span>
+        <span class="n">x_coor_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">nelts</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nelts</span><span class="p">):</span>
+            <span class="n">x_coor_</span><span class="p">[</span><span class="n">e</span><span class="o">*</span><span class="mi">2</span><span class="p">:</span><span class="n">e</span><span class="o">*</span><span class="mi">2</span><span class="o">+</span><span class="mi">2</span><span class="p">]</span><span class="o">=</span><span class="n">coor1D</span><span class="p">[</span><span class="n">conn</span><span class="p">[</span><span class="n">e</span><span class="p">]]</span>
+    <span class="n">w_true</span><span class="o">=</span><span class="n">width_griffith</span><span class="p">(</span><span class="n">x_coor_</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">sig</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">G</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">nu</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+    <span class="n">w_0</span> <span class="o">=</span> <span class="n">width_griffith</span><span class="p">(</span><span class="n">x_coor_</span><span class="o">*</span><span class="mf">0.</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">sig</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">G</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">nu</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+    <span class="c1"># we compute error - metric w.o accounting for the point near the tip</span>
+    <span class="n">rmse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">dd</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">w_true</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">w_true</span><span class="o">.</span><span class="n">size</span><span class="o">-</span><span class="mi">2</span><span class="p">))</span>
+    <span class="n">l2rel</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">((</span><span class="n">dd</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">w_true</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])))</span><span class="o">/</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w_true</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="n">l2rel_wo</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">((</span><span class="n">dd</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">w_true</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">])))</span><span class="o">/</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w_0</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">x_coor_</span><span class="p">,</span><span class="n">dd</span><span class="p">,</span><span class="n">w_true</span><span class="p">,</span><span class="n">rmse</span><span class="p">,</span><span class="n">l2rel</span><span class="p">,</span><span class="n">l2rel_wo</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="piece-wise-constant-interpolation-element-2ds0">
+<h2>Piece-wise constant interpolation element (2DS0)<a class="headerlink" href="#piece-wise-constant-interpolation-element-2ds0" title="Link to this heading">#</a></h2>
+<p>Let’s first look at the solution for S0 element, using 30 elements. We see that the numerical solution estimate of the fracture width is sligthly larger than the true solution. This is typical for this type of boundary element (see Crouch &amp; Starfield - chapter 5).</p>
+<div class="cell tag_scroll-output docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xcorr</span><span class="p">,</span><span class="n">dd_sol</span><span class="p">,</span><span class="n">w_true</span><span class="p">,</span><span class="n">rmse</span><span class="p">,</span><span class="n">l2rel</span><span class="p">,</span><span class="n">l2r_w0</span> <span class="o">=</span> <span class="n">solveGriffith</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">kernel</span><span class="o">=</span><span class="s2">"2DS0-H"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xcorr</span><span class="p">,</span> <span class="n">dd_sol</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"."</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">xcorr</span><span class="p">,</span> <span class="n">w_true</span><span class="p">,</span> <span class="s2">"-r"</span><span class="p">)</span> 
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'width(x)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s1">'Numerical (S0)'</span><span class="p">,</span><span class="s1">'Analytical'</span><span class="p">]);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 5.6541e-05 s
+Compression ratio - 1
+Hmat object - built 
+</pre></div>
+</div>
+<img alt="../../_images/993ba47c6b2cc0dd24f6c7a73f3c6279226d1f65201a6737aae79620c267e1ed.png" src="../../_images/993ba47c6b2cc0dd24f6c7a73f3c6279226d1f65201a6737aae79620c267e1ed.png" />
+</div>
+</div>
+<p>Now, let’s perform the same numerical simulation for different number of elements. We solve the problem increase the number of elements from 10 to 10’000. We compute the “approximate” rate of convergence of both the rmse and l2 relative error.
+Note that the RMSE and relative L2 norm are defined respetively as</p>
+<div class="math notranslate nohighlight">
+\[rmse = \sqrt{\sum_{i=1,N} (num_i - true_i)^2/N} \]</div>
+<p>and</p>
+<div class="math notranslate nohighlight">
+\[L_{2 rel} = \frac{\||  \mathbf{num} - \mathbf{true} \||_2}{\|| \mathbf{true} \||_2}\]</div>
+<p>As <span class="math notranslate nohighlight">\(\|\mathbf{true}\|_2\)</span> grows like <span class="math notranslate nohighlight">\(\sqrt{N}\)</span>, the two metrics differ by a factor nearly independent of <span class="math notranslate nohighlight">\(N\)</span>: they converge at the same rate.</p>
+<p>To esitmate the rate of convernce of an error metric <span class="math notranslate nohighlight">\(e\)</span>, we compute:
+$<span class="math notranslate nohighlight">\( \beta = \log{(e_2/e_1)}/\log{(N_1/N_2)} \)</span>$</p>
+<p>where <span class="math notranslate nohighlight">\(e_1\)</span> is the error for <span class="math notranslate nohighlight">\(N_1\)</span> unknowns, respectively for <span class="math notranslate nohighlight">\(e_2\)</span> (with <span class="math notranslate nohighlight">\(N_2&lt;N_1\)</span>).</p>
+<div class="cell tag_scroll-output docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">list_nelts_P0</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">,</span><span class="mi">50</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">500</span><span class="p">,</span><span class="mi">1000</span><span class="p">,</span><span class="mi">2000</span><span class="p">,</span><span class="mi">5000</span><span class="p">,</span><span class="mi">10000</span><span class="p">])</span>
+<span class="n">rmse_P0</span> <span class="o">=</span><span class="p">[]</span>
+<span class="n">l2_rel_P0</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">l2_rel_wo_P0</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">list_nelts_P0</span><span class="p">:</span>
+    <span class="n">col_pts</span><span class="p">,</span><span class="n">dd_sol</span><span class="p">,</span><span class="n">wtr</span><span class="p">,</span><span class="n">rmse_n</span><span class="p">,</span><span class="n">lerel_n</span><span class="p">,</span><span class="n">lerel_wo_n</span> <span class="o">=</span> <span class="n">solveGriffith</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">kernel</span><span class="o">=</span><span class="s2">"2DS0-H"</span><span class="p">)</span>
+    <span class="n">rmse_P0</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rmse_n</span><span class="p">)</span>
+    <span class="n">l2_rel_P0</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lerel_n</span><span class="p">)</span>
+    <span class="n">l2_rel_wo_P0</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lerel_wo_n</span><span class="p">)</span>
+    
+<span class="c1"># computing the rate of convergence</span>
+<span class="n">beta_rmse_P0</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">rmse_P0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">/</span><span class="n">rmse_P0</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="n">list_nelts_P0</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">list_nelts_P0</span><span class="o">.</span><span class="n">size</span><span class="o">-</span><span class="mi">1</span><span class="p">)]</span>
+<span class="n">beta_l2_P0</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">l2_rel_P0</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">/</span><span class="n">l2_rel_P0</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="n">list_nelts_P0</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">list_nelts_P0</span><span class="o">.</span><span class="n">size</span><span class="o">-</span><span class="mi">1</span><span class="p">)];</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 6.6334e-05 s
+BigWham constructed Hmat of size (30 x 2) X (30 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 4.35e-05 s
+Compression ratio - 1
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 4.8625e-05 s
+BigWham constructed Hmat of size (10 x 2) X (10 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 4.5917e-05 s
+Compression ratio - 1
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 5.0416e-05 s
+BigWham constructed Hmat of size (20 x 2) X (20 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 9.1208e-05 s
+Compression ratio - 1
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 9.4416e-05 s
+BigWham constructed Hmat of size (50 x 2) X (50 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.000229208 s
+Compression ratio - 1
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.000232584 s
+BigWham constructed Hmat of size (100 x 2) X (100 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =1
+Number of blocks =4
+Number of full blocks =4
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.000331041 s
+Compression ratio - 1
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.000336666 s
+BigWham constructed Hmat of size (200 x 2) X (200 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =3
+Number of blocks =46
+Number of full blocks =22
+Number of low rank blocks =24
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.000896542 s
+Compression ratio - 0.413744
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 0.413744, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.00090475 s
+BigWham constructed Hmat of size (500 x 2) X (500 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =4
+Number of blocks =112
+Number of full blocks =46
+Number of low rank blocks =66
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.00225304 s
+Compression ratio - 0.239184
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 0.239184, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.00225871 s
+BigWham constructed Hmat of size (1000 x 2) X (1000 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =5
+Number of blocks =250
+Number of full blocks =94
+Number of low rank blocks =156
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.00509146 s
+Compression ratio - 0.13467
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 0.13467, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.00510067 s
+BigWham constructed Hmat of size (2000 x 2) X (2000 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =6
+Number of blocks =532
+Number of full blocks =190
+Number of low rank blocks =342
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.0201245 s
+Compression ratio - 0.0689573
+Hmat object - built 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hierarchical matrix construction complete.
+Compression Ratio = 0.0689573, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.0201386 s
+BigWham constructed Hmat of size (5000 x 2) X (5000 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =7
+Number of blocks =1102
+Number of full blocks =382
+Number of low rank blocks =720
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.0391033 s
+Compression ratio - 0.0373581
+Hmat object - built 
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">e_rmse</span><span class="p">,</span> <span class="n">e_l2</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">,</span> <span class="n">rmse_P0</span><span class="p">,</span> <span class="n">l2_rel_P0</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"N = </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">5d</span><span class="si">}</span><span class="s2">: RMSE </span><span class="si">{</span><span class="n">e_rmse</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">, relative L2 error </span><span class="si">{</span><span class="n">e_l2</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"local rates, RMSE:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">beta_rmse_P0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"; L2:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">beta_l2_P0</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N =    10: RMSE 8.97e-02, relative L2 error 6.73e-02
+N =    20: RMSE 4.86e-02, relative L2 error 3.79e-02
+N =    50: RMSE 2.15e-02, relative L2 error 1.72e-02
+N =   100: RMSE 1.16e-02, relative L2 error 9.34e-03
+N =   200: RMSE 6.16e-03, relative L2 error 5.01e-03
+N =   500: RMSE 2.66e-03, relative L2 error 2.17e-03
+N =  1000: RMSE 1.40e-03, relative L2 error 1.14e-03
+N =  2000: RMSE 7.34e-04, relative L2 error 5.99e-04
+N =  5000: RMSE 3.10e-04, relative L2 error 2.53e-04
+N = 10000: RMSE 1.61e-04, relative L2 error 1.31e-04
+local rates, RMSE: [0.89 0.9  0.91 0.92 0.93 0.93 0.94] ; L2: [0.86 0.88 0.9  0.91 0.92 0.93 0.94]
+</pre></div>
+</div>
+</div>
+</div>
+<p>The relative L2 error decreases from 6.7 % for 10 elements to 1.3e-4 for 10’000 elements. The local rate of convergence (median 0.92 for the RMSE, 0.91 for the L2 norm) is slightly below 1 and increases slowly with <span class="math notranslate nohighlight">\(N\)</span> (from 0.86 to 0.94 for the L2 norm).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">,</span> <span class="n">rmse_P0</span><span class="p">,</span> <span class="s2">"-*"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="n">list_nelts_P0</span><span class="o">**</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">beta_rmse_P0</span><span class="p">),</span> <span class="s2">"-"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'S0 elements - RMSE vs Ndofs '</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'N dofs'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'RMSE'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s1">'Bigwham'</span><span class="p">,</span><span class="s1">'estimate rate '</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">beta_rmse_P0</span><span class="p">[::])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">decimals</span><span class="o">=</span><span class="mi">2</span><span class="p">))]);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/ba792a28696df1cbda78ffc5c007fecdc7e18bc9094e27b9b926a1a4dcadaa7f.png" src="../../_images/ba792a28696df1cbda78ffc5c007fecdc7e18bc9094e27b9b926a1a4dcadaa7f.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">,</span> <span class="n">l2_rel_P0</span><span class="p">,</span> <span class="s2">"-*"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="n">list_nelts_P0</span><span class="o">**</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">beta_l2_P0</span><span class="p">),</span> <span class="s2">"-"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'S0 elements - L2 norm relative error vs Ndofs '</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'N dofs'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'L2 norm of relative error'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s1">'Bigwham'</span><span class="p">,</span><span class="s1">'estimate rate '</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">beta_l2_P0</span><span class="p">[::])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">decimals</span><span class="o">=</span><span class="mi">2</span><span class="p">))]);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/cacd4417164224aaa09958dc951cec4387f06f495b2443632cb8661b3d61b616.png" src="../../_images/cacd4417164224aaa09958dc951cec4387f06f495b2443632cb8661b3d61b616.png" />
+</div>
+</div>
+</section>
+<section id="piece-wise-linear-element-2ds1">
+<h2>Piece-wise linear element (2DS1)<a class="headerlink" href="#piece-wise-linear-element-2ds1" title="Link to this heading">#</a></h2>
+<p>We now move to the case of piece-wise linear elements. First, we perform a simulation with N=10 elements such that we can ‘compare’ with the solution obtained with 20 S0 elements. Because it’s fast we recompute here the S0 solution too. The solution with S1 elements is much more accurate than the S0 element for the same number of degree of freedoms, except near the tip (where the numerical opening obtained with S1 element is not zero)… the linear discretization is still insufficient to capture the LEFM square-root near-tip behavior.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The unknown of the piece-wise linear element are located at the vertex of the element, while the collocation points (where equilibrium is enforced) are located within the element at <span class="math notranslate nohighlight">\([-a/\sqrt{2},a/\sqrt{2} ]\)</span> (for an element of size <span class="math notranslate nohighlight">\(h=2a\)</span>).</p>
+</div>
+<div class="cell tag_scroll-output docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x_corr_P0</span><span class="p">,</span><span class="n">dd_sol_P0</span><span class="p">,</span><span class="n">w_true_P0</span><span class="p">,</span><span class="n">rmse_P0_e</span><span class="p">,</span><span class="n">l2rel_P0_e</span><span class="p">,</span><span class="n">l2rel_P0_e_wo</span> <span class="o">=</span> <span class="n">solveGriffith</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">kernel</span><span class="o">=</span><span class="s2">"2DS0-H"</span><span class="p">)</span>
+<span class="n">x_corr_P1</span><span class="p">,</span><span class="n">dd_sol_P1</span><span class="p">,</span><span class="n">w_true_P1</span><span class="p">,</span><span class="n">rmse_P1_e</span><span class="p">,</span><span class="n">l2rel_P1_e</span><span class="p">,</span><span class="n">l2rel_P1_e_wo</span>  <span class="o">=</span> <span class="n">solveGriffith</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">kernel</span><span class="o">=</span><span class="s2">"2DS1-H"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_corr_P0</span><span class="p">,</span> <span class="n">dd_sol_P0</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"."</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_corr_P1</span><span class="p">,</span> <span class="n">dd_sol_P1</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"*g"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x_corr_P1</span><span class="p">,</span> <span class="n">w_true_P1</span><span class="p">,</span> <span class="s2">"-r"</span><span class="p">)</span> 
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'width(x)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'x'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s1">'S0 elements'</span><span class="p">,</span><span class="s1">'S1 elements'</span><span class="p">,</span><span class="s1">'True'</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'RMSE - SO elements:'</span><span class="p">,</span><span class="n">rmse_P0_e</span><span class="p">,</span><span class="s1">', Relative error (L2) - S0 elements: '</span><span class="p">,</span><span class="n">l2rel_P0_e</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'RMSE - S1 elements:'</span><span class="p">,</span><span class="n">rmse_P1_e</span><span class="p">,</span><span class="s1">', Relative error (L2) - S1 elements: '</span><span class="p">,</span><span class="n">l2rel_P1_e</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hierarchical matrix construction complete.
+Compression Ratio = 0.0373581, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.0391235 s
+BigWham constructed Hmat of size (10000 x 2) X (10000 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 7.9875e-05 s
+Compression ratio - 1
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 8.6625e-05 s
+BigWham constructed Hmat of size (20 x 2) X (20 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS1-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.000121666 s
+Compression ratio - 1
+Hmat object - built 
+RMSE - SO elements: 0.0486136009211934 , Relative error (L2) - S0 elements:  0.03791031200686239
+RMSE - S1 elements: 0.008583965302520138 , Relative error (L2) - S1 elements:  0.006682607924731076
+</pre></div>
+</div>
+<img alt="../../_images/d2ccfd93d8c9093d196a47979435a6e5a2d00cd491f982e1ea25f1e74f5d99d6.png" src="../../_images/d2ccfd93d8c9093d196a47979435a6e5a2d00cd491f982e1ea25f1e74f5d99d6.png" />
+</div>
+</div>
+<p>For the same 20 unknowns (opening), the relative L2 error is 0.7 % with 10 S1 elements against 3.8 % with 20 S0 elements (RMSE 0.009 against 0.049).</p>
+<p>We now turn to explore the convergence rate for piece-wise linear S1 elements. Keep in mind that here the number of dof is twice the number of elements ! we therefore perform simulations with a discretization half of the ones previusly used for S0 elements.</p>
+<div class="cell tag_scroll-output docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">list_nelts_P1_aux</span><span class="o">=</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="n">list_nelts_P1</span><span class="o">=</span><span class="n">list_nelts_P1_aux</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="c1">#np.array([10,20,50,100,200,500,1000,2000,5000,10000])</span>
+<span class="n">rmse_P1</span> <span class="o">=</span><span class="p">[]</span>
+<span class="n">l2_rel_P1</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">list_nelts_P1</span><span class="p">:</span>
+    <span class="n">col_pts</span><span class="p">,</span><span class="n">dd_sol</span><span class="p">,</span><span class="n">wtr</span><span class="p">,</span><span class="n">rmse_n</span><span class="p">,</span><span class="n">lerel_n</span><span class="p">,</span><span class="n">leresl_wo_n</span> <span class="o">=</span> <span class="n">solveGriffith</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">kernel</span><span class="o">=</span><span class="s2">"2DS1-H"</span><span class="p">)</span>
+    <span class="n">rmse_P1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rmse_n</span><span class="p">)</span>
+    <span class="n">l2_rel_P1</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lerel_n</span><span class="p">)</span>
+    
+<span class="c1"># computing the rate of convergence</span>
+<span class="n">beta_rmse_P1</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">rmse_P1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">/</span><span class="n">rmse_P1</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">list_nelts_P1</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="n">list_nelts_P1</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">list_nelts_P1</span><span class="o">.</span><span class="n">size</span><span class="o">-</span><span class="mi">1</span><span class="p">)]</span>
+<span class="n">beta_l2_P1</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">l2_rel_P1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">/</span><span class="n">l2_rel_P1</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">list_nelts_P1</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="n">list_nelts_P1</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">list_nelts_P1</span><span class="o">.</span><span class="n">size</span><span class="o">-</span><span class="mi">1</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.000127167 s
+BigWham constructed Hmat of size (20 x 2) X (20 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS1-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 9.8333e-05 s
+Compression ratio - 1
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.000110166 s
+BigWham constructed Hmat of size (10 x 2) X (10 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS1-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.000121625 s
+Compression ratio - 1
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.000126541 s
+BigWham constructed Hmat of size (20 x 2) X (20 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS1-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.000532 s
+Compression ratio - 1
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.000535125 s
+BigWham constructed Hmat of size (50 x 2) X (50 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS1-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.00228558 s
+Compression ratio - 1
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.00229958 s
+BigWham constructed Hmat of size (100 x 2) X (100 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS1-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =1
+Number of blocks =4
+Number of full blocks =4
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.00226104 s
+Compression ratio - 1
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 1, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.00226487 s
+BigWham constructed Hmat of size (200 x 2) X (200 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS1-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =3
+Number of blocks =46
+Number of full blocks =22
+Number of low rank blocks =24
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.00402275 s
+Compression ratio - 0.413744
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 0.413744, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.00402683 s
+BigWham constructed Hmat of size (500 x 2) X (500 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS1-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =4
+Number of blocks =112
+Number of full blocks =46
+Number of low rank blocks =66
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.0103841 s
+Compression ratio - 0.239184
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 0.239184, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.010393 s
+BigWham constructed Hmat of size (1000 x 2) X (1000 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS1-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =5
+Number of blocks =250
+Number of full blocks =94
+Number of low rank blocks =156
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.0277775 s
+Compression ratio - 0.13467
+Hmat object - built 
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hierarchical matrix construction complete.
+Compression Ratio = 0.13467, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.0277877 s
+BigWham constructed Hmat of size (2000 x 2) X (2000 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 2DS1-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =6
+Number of blocks =532
+Number of full blocks =190
+Number of low rank blocks =342
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.0940933 s
+Compression ratio - 0.0689573
+Hmat object - built 
+Hierarchical matrix construction complete.
+Compression Ratio = 0.0689573, eps_aca = 1e-06, eta = 2
+Hierarchical matrix total construction time : 0.0941086 s
+BigWham constructed Hmat of size (5000 x 2) X (5000 x 2)
+--------------------
+--------------------
+Creation of a square BigWhamIO object with verbose on
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Kernel = 2DS1-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =7
+Number of blocks =1102
+Number of full blocks =382
+Number of low rank blocks =720
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.140232 s
+Compression ratio - 0.0373581
+Hmat object - built 
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">e_rmse</span><span class="p">,</span> <span class="n">e_l2</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">list_nelts_P1</span><span class="p">,</span> <span class="n">rmse_P1</span><span class="p">,</span> <span class="n">l2_rel_P1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"N dofs = </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">5d</span><span class="si">}</span><span class="s2">: RMSE </span><span class="si">{</span><span class="n">e_rmse</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">, relative L2 error </span><span class="si">{</span><span class="n">e_l2</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"local rates, RMSE:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">beta_rmse_P1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"; L2:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">beta_l2_P1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N dofs =    10: RMSE 1.42e-02, relative L2 error 1.06e-02
+N dofs =    20: RMSE 8.58e-03, relative L2 error 6.68e-03
+N dofs =    50: RMSE 5.63e-03, relative L2 error 4.51e-03
+N dofs =   100: RMSE 3.67e-03, relative L2 error 2.96e-03
+N dofs =   200: RMSE 2.25e-03, relative L2 error 1.83e-03
+N dofs =   500: RMSE 1.12e-03, relative L2 error 9.16e-04
+N dofs =  1000: RMSE 6.49e-04, relative L2 error 5.29e-04
+N dofs =  2000: RMSE 3.69e-04, relative L2 error 3.01e-04
+N dofs =  5000: RMSE 1.72e-04, relative L2 error 1.41e-04
+N dofs = 10000: RMSE 9.65e-05, relative L2 error 7.88e-05
+local rates, RMSE: [0.46 0.62 0.7  0.76 0.79 0.81 0.83] ; L2: [0.43 0.6  0.7  0.75 0.79 0.81 0.83]
+</pre></div>
+</div>
+</div>
+</div>
+<p>The convergence rate of the RMSE is smaller than for S0 and increases with the number of elements (local rate from 0.46 to 0.83), so we exclude the first few points for the estimate of the convergence rate (0.82). Note however, that the values are lower than the S0 for the same number of dofs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">list_nelts_P1</span><span class="p">,</span><span class="n">rmse_P1</span><span class="p">,</span> <span class="s2">"-*g"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">list_nelts_P1</span><span class="p">,</span> <span class="mf">0.2</span><span class="o">/</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">list_nelts_P1</span><span class="p">)</span><span class="o">**</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">beta_rmse_P1</span><span class="p">[</span><span class="mi">5</span><span class="p">::]),</span> <span class="s2">"-"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'S1 elements - RMSE vs Ndofs'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'N dofs'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'RMSE'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s1">'Bigwham'</span><span class="p">,</span><span class="s1">'estimate rate '</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">beta_rmse_P1</span><span class="p">[</span><span class="mi">5</span><span class="p">::])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">decimals</span><span class="o">=</span><span class="mi">2</span><span class="p">))]);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/c2d301e37b6ea0dcfd4f8814c98575c3e65edfd1048269c14c1ee6a9832a9ed8.png" src="../../_images/c2d301e37b6ea0dcfd4f8814c98575c3e65edfd1048269c14c1ee6a9832a9ed8.png" />
+</div>
+</div>
+<p>The convergence of the L2 norm follows that of the RMSE: its rate (median 0.76, increasing from 0.43 to 0.83) is lower than for S0 elements (0.91) over this range of meshes. However, again, the error is consistently smaller for the same number of dofs: 1.1e-2 against 6.7e-2 for 10 dofs, 7.9e-5 against 1.3e-4 for 10’000 dofs.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">,</span> <span class="n">l2_rel_P1</span><span class="p">,</span> <span class="s2">"-*g"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">,</span> <span class="mf">.15</span><span class="o">/</span><span class="n">list_nelts_P0</span><span class="o">**</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">beta_l2_P1</span><span class="p">),</span> <span class="s2">"-"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'S1 element - L2 norm relative error vs Ndofs'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'N dofs'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'L2 norm of relative error'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s1">'Bigwham'</span><span class="p">,</span><span class="s1">'estimate rate '</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">beta_l2_P1</span><span class="p">[::])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">decimals</span><span class="o">=</span><span class="mi">2</span><span class="p">))]);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/ecb464514f54a20068000009947c859703e545ac9921a40d0244d32e5d40486c.png" src="../../_images/ecb464514f54a20068000009947c859703e545ac9921a40d0244d32e5d40486c.png" />
+</div>
+</div>
+<p>We now compare on the same plot the convergence of the P0 and P1 elements… of course as function of the number of degree of freedoms (number of unknowns).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">,</span><span class="n">rmse_P0</span><span class="p">,</span> <span class="s2">".-b"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">,</span><span class="n">rmse_P1</span><span class="p">,</span> <span class="s2">"*-g"</span><span class="p">)</span>
+<span class="c1">#</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'S0 vs S1 elements - RMSE vs Ndofs'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'N dofs'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'RMSE'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s1">'S0 elements'</span><span class="p">,</span><span class="s1">'S1 elements'</span><span class="p">]);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/a237aee03945a0d99eac12a01096104426d19ca8337155b962555cbc7f2b9a3b.png" src="../../_images/a237aee03945a0d99eac12a01096104426d19ca8337155b962555cbc7f2b9a3b.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">,</span> <span class="n">l2_rel_P0</span><span class="p">,</span> <span class="s2">".-b"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts_P0</span><span class="p">,</span> <span class="n">l2_rel_P1</span><span class="p">,</span> <span class="s2">"-*g"</span><span class="p">)</span>
+<span class="c1">#</span>
+<span class="c1">#plt.loglog(list_nelts_P0, 1/list_nelts_P0**np.median(beta_l2_P1), "-")</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'S0 vs S1 elements - L2 norm of relative error vs Ndofs'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'N dofs'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'L2 norm of relative diff'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s1">'S0 elements'</span><span class="p">,</span><span class="s1">'S1 elements'</span><span class="p">]);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/29dc3e98ad06e2a3a6cbb7b26204f8e61f87257c5da1e1450faae0fbaca4ad06.png" src="../../_images/29dc3e98ad06e2a3a6cbb7b26204f8e61f87257c5da1e1450faae0fbaca4ad06.png" />
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./infinite-medium/2d"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../getting-started/meshing_with_gmsh.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Meshes: gmsh and <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="griffith_crack_problem_convergence_2DS0.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Griffith crack: convergence of the piece-wise constant element (2DS0)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#piece-wise-constant-interpolation-element-2ds0">Piece-wise constant interpolation element (2DS0)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#piece-wise-linear-element-2ds1">Piece-wise linear element (2DS1)</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brice Lecampion
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+© Copyright 2025.
+</p>   
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

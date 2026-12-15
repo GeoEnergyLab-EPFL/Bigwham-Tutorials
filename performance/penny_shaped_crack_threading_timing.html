@@ -1,0 +1,904 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Effect of the number of threads: penny-shaped crack &#8212; BigWham Tutorials</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'performance/penny_shaped_crack_threading_timing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="References" href="../references.html" />
+    <link rel="prev" title="Hierarchical matrix scaling" href="bigwham_hmat_computational_scaling_griffith.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../frontmatter.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BigWham Tutorials</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../frontmatter.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before starting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installing bigwham4py and running the tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">Conventions of BigWham</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting with BigWham</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/bigwham_first_steps_griffith.html">First steps with BigWham: the 2D Griffith crack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/solvers_and_preconditioners.html">Solving the boundary element system: <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and preconditioners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/crack_tips_and_sif.html">Crack tips: tip correction and stress intensity factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/bematrix_toolbox.html">The BEMatrix object: kernels, frames, fields at points, saving and loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/displacements_stresses_griffith_crack_2DS0.html">Elastic fields around a Griffith crack</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/meshing_with_gmsh.html">Meshes: gmsh and <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1.html">Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_problem_convergence_2DS0.html">Griffith crack: convergence of the piece-wise constant element (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_non_uniform_mesh_S0_vs_S1.html">Uniform vs non-uniform mesh size for a simple straigth crack : S0 vs S1 elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/displacements_stresses_griffith_crack_2DS1.html">Elastic field around a Griffith crack - 2D Piece-wise linear element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_S3DS0.html">Blade-like crack of finite height: the simplified 3D kernel S3DS0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/finite_dislocation_2d.html">Elastic fields around a finite dislocation segment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Arc_crack_isotropic_tension.html">Arc crack under remote uniform isotropic tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_2DS0.html">2d Bilby-Cottrell-Swinden-Dugdale Cohesive Crack example</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_2DS1.html">2D BCSD Crack example (2DS1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_force_bc_2DS0.html">2d BCSD Crack inverse problem (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_force_bc_2DS1.html">2D BCSD Crack inverse problem example (2DS1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 3D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/displacements_stresses_penny_shaped_crack_tensile.html">Elastic field around a penny-shaped (radial) crack under uniform tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/penny_shaped_crack_tensile_R0.html">Penny-shaped crack under uniform tension - solution on a cartesian mesh made of square elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/blade_crack_tensile_T0.html">Blade (rectangular) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/triangular_dislocation_T0_fs_checks.html">Checks of different solutions for a triangular dislocation</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - axisymmetric</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/uniform_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/PtLoad_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under point load tension (at origin) - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/CentralRegionLoaded_tensile_penny_shaped_crack_axi.html">Penny-shaped crack tension over a finite region at its center - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/CentralRegionLoaded_unidirectional_shear_penny_shaped_crack_axi.html">Penny-shaped crack under unidirectional shear over a finite region at its center - axisymmetric shear crack problem</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Half space</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../half-space/half_space_deep_penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../half-space/half_penny_surface_crack.html">Half-penny-shaped surface crack in a half space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Bodies with a boundary - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../bounded-bodies/2d/uniaxial_pull_2d.html">Uniaxial pull of a rectangle</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bigwham_hmat_computational_scaling_griffith.html">Hierarchical matrix scaling</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Effect of the number of threads: penny-shaped crack</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/performance/penny_shaped_crack_threading_timing.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Effect of the number of threads: penny-shaped crack</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effect-of-the-number-of-threads">Effect of the number of threads</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="effect-of-the-number-of-threads-penny-shaped-crack">
+<h1>Effect of the number of threads: penny-shaped crack<a class="headerlink" href="#effect-of-the-number-of-threads-penny-shaped-crack" title="Link to this heading">#</a></h1>
+<p>Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution
+3D Elastic problem</p>
+<p>Solution for the displacement discontinuity of a flat penny-shaped crack  <span class="math notranslate nohighlight">\( r \in [0,a], \theta \in [0,2\pi] \)</span> under pure tensile loading <span class="math notranslate nohighlight">\(\sigma\)</span>.</p>
+<p>Solution of the hyper-singular traction collocation BEM via an iterative solver using Triangular 0 order element so-called T0.</p>
+<p>The analytical solution for the  crack displacement discontinuity is given  for <span class="math notranslate nohighlight">\( r \in [0,a], \theta \in [0,2\pi]  \)</span> as:</p>
+<p><span class="math notranslate nohighlight">\(\Delta u_z (r,\theta,z=0)= u_z (r,\theta,z=0^+)-u_z(r,\theta,z=0^-)=  \frac{8 \sigma}{ \pi E^\prime} \sqrt{a^2-r^2} =\frac{4 (1-\nu) \sigma}{\pi G} \sqrt{a^2-r^2}  \)</span></p>
+<p><span class="math notranslate nohighlight">\(\Delta u_r (r,\theta,z=0)= \Delta u_\theta (r,\theta,z=0)= 0 \)</span></p>
+<p>where <span class="math notranslate nohighlight">\(E^\prime = E / (1-\nu^2) \)</span> is the plane strain Young’s modulus, <span class="math notranslate nohighlight">\(G = E/ (2(1+\nu)) \)</span> the shear modulus, <span class="math notranslate nohighlight">\(E\)</span> the Young’s modulus and <span class="math notranslate nohighlight">\(\nu\)</span> the Poisson’s ratio.</p>
+<p>This is the sign convention of BigWham (from version 2.0 on): the displacement discontinuity <span class="math notranslate nohighlight">\(\Delta u_i = u_i^+ - u_i^-\)</span> is positive in opening, the normal <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> of each element pointing from its <span class="math notranslate nohighlight">\(-\)</span> face to its <span class="math notranslate nohighlight">\(+\)</span> face (here <span class="math notranslate nohighlight">\(\mathbf{n}=\mathbf{e}_z\)</span> for every element, see below). The crack faces being free of traction, the displacement discontinuities cancel the traction <span class="math notranslate nohighlight">\(\sigma\)</span> of the remote tension: <span class="math notranslate nohighlight">\(\mathbb{E}_H \cdot \Delta\mathbf{u} = -\sigma\)</span> in the normal component.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># %% importing BigWham </span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">bigwham4py</span><span class="w"> </span><span class="kn">import</span> <span class="n">BEMatrix</span>
+
+<span class="c1"># load the analytical solution </span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">bwtutorials.solutions.penny_shaped_crack_uniform</span><span class="w"> </span><span class="kn">import</span> <span class="n">width</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#Elastic properties</span>
+<span class="n">G</span><span class="o">=</span><span class="mf">1.</span>
+<span class="n">nu</span><span class="o">=</span><span class="mf">0.15</span>
+
+<span class="n">rr</span> <span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.00001</span><span class="p">,</span><span class="mf">10.</span><span class="p">,</span><span class="mi">1000</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#%% mesh a circle with gmsh: element size center_res at the centre, out_res on the crack front</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bwtutorials.meshes</span><span class="w"> </span><span class="kn">import</span> <span class="n">penny_mesh</span>
+
+<span class="n">center_res</span> <span class="o">=</span> <span class="mf">0.4</span>
+<span class="n">out_res</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span class="n">Lx_ext</span> <span class="o">=</span> <span class="mf">1.</span>
+
+<span class="c1"># penny_mesh (bwtutorials.meshes, gmsh Python API): four quarter disks, gmsh algorithm 2;</span>
+<span class="c1"># the vertices are ordered counterclockwise seen from +z: the normal of every element is +e_3</span>
+<span class="c1"># (no vertex swap needed; checked below with get_element_normals)</span>
+<span class="n">coor</span><span class="p">,</span><span class="n">conn</span><span class="o">=</span><span class="n">penny_mesh</span><span class="p">(</span><span class="n">Lx_ext</span><span class="p">,</span><span class="n">center_res</span><span class="p">,</span><span class="n">out_res</span><span class="p">)</span>
+
+<span class="c1">## plotting the unstructured mesh</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="n">triang</span><span class="o">=</span><span class="n">matplotlib</span><span class="o">.</span><span class="n">tri</span><span class="o">.</span><span class="n">Triangulation</span><span class="p">(</span><span class="n">coor</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">coor</span><span class="p">[:,</span><span class="mi">1</span><span class="p">],</span> <span class="n">triangles</span><span class="o">=</span><span class="n">conn</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">fig1</span><span class="p">,</span> <span class="n">ax1</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="s1">'b-'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="s1">'ko'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/92f278150ad5193427e6f524e9b80d25211d1050a58647e00ad7cbf54f253cd1.png" src="../_images/92f278150ad5193427e6f524e9b80d25211d1050a58647e00ad7cbf54f253cd1.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">kernel</span> <span class="o">=</span> <span class="s2">"3DT0-H"</span>
+<span class="n">elas_prop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="o">*</span><span class="n">G</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">nu</span><span class="p">),</span> <span class="n">nu</span><span class="p">])</span>
+<span class="n">eta</span><span class="o">=</span><span class="mf">3.0</span>
+<span class="n">max_leaf_size</span> <span class="o">=</span> <span class="mi">64</span>
+<span class="n">eps_aca</span> <span class="o">=</span> <span class="mf">1.0e-3</span>
+
+<span class="n">h</span> <span class="o">=</span> <span class="n">BEMatrix</span><span class="p">(</span><span class="n">kernel</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="n">elas_prop</span><span class="p">,</span> <span class="n">max_leaf_size</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eps_aca</span><span class="p">,</span><span class="n">n_openMP_threads</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="c1"># checking that the mesh is properly oriented: every normal along +e_z</span>
+<span class="n">normals</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">get_element_normals</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"n . e_z: min"</span><span class="p">,</span> <span class="n">normals</span><span class="p">[:,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">"max"</span><span class="p">,</span> <span class="n">normals</span><span class="p">[:,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>--------------------
+Creation of a square BigWhamIO object with verbose on
+n . e_z: min 1.0 max 1.0
+Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 3DT0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =7
+Number of blocks =2800
+Number of full blocks =1332
+Number of low rank blocks =1468
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 0.222882 s
+Compression ratio - 0.115504
+Hmat object - built 
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h</span><span class="o">.</span><span class="n">get_omp_threads</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>8
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">h</span><span class="o">.</span><span class="n">shape</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(21384, 21384)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># uniform tensile loads</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">f</span><span class="p">[</span><span class="mi">2</span><span class="p">::</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mf">1.</span>   <span class="c1"># right-hand side -sigma: E_H . DD = -sigma (BigWham &gt;= 2.0)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="effect-of-the-number-of-threads">
+<h2>Effect of the number of threads<a class="headerlink" href="#effect-of-the-number-of-threads" title="Link to this heading">#</a></h2>
+<p>We build the same hierarchical matrix with 1, 2, 4, 8 threads and all the cores of the machine, and time its construction and the matrix-vector product (wall-clock time, mean of 20 products after a first one). The times depend on the machine: the values quoted below were measured on a laptop with 14 cores (10 performance and 4 efficiency cores).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="n">threads</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">cpu_count</span><span class="p">()})</span>
+<span class="n">t_build</span><span class="p">,</span> <span class="n">t_matvec</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">threads</span><span class="p">:</span>
+    <span class="n">zt</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">h_n</span> <span class="o">=</span> <span class="n">BEMatrix</span><span class="p">(</span><span class="n">kernel</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="n">elas_prop</span><span class="p">,</span> <span class="n">max_leaf_size</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eps_aca</span><span class="p">,</span> <span class="n">n_openMP_threads</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">t_build</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">zt</span><span class="p">)</span>
+    <span class="n">h_n</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>   <span class="c1"># first product (memory allocation)</span>
+    <span class="n">zt</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
+        <span class="n">h_n</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="n">t_matvec</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">zt</span><span class="p">)</span> <span class="o">/</span> <span class="mi">20</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> threads: construction </span><span class="si">{</span><span class="n">t_build</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">6.3f</span><span class="si">}</span><span class="s2"> s (speed-up </span><span class="si">{</span><span class="n">t_build</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">t_build</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">4.1f</span><span class="si">}</span><span class="s2">), "</span>
+          <span class="sa">f</span><span class="s2">"mat-vec </span><span class="si">{</span><span class="mf">1e3</span><span class="o">*</span><span class="n">t_matvec</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> ms (speed-up </span><span class="si">{</span><span class="n">t_matvec</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">t_matvec</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">4.1f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Hierarchical matrix construction complete.
+Compression Ratio = 0.115504, eps_aca = 0.001, eta = 3
+Hierarchical matrix total construction time : 0.222914 s
+BigWham constructed Hmat of size (7128 x 3) X (7128 x 3)
+--------------------
+ 1 threads: construction  1.329 s (speed-up  1.0), mat-vec   4.24 ms (speed-up  1.0)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 2 threads: construction  0.761 s (speed-up  1.7), mat-vec   2.62 ms (speed-up  1.6)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 4 threads: construction  0.454 s (speed-up  2.9), mat-vec   2.38 ms (speed-up  1.8)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> 8 threads: construction  0.334 s (speed-up  4.0), mat-vec   2.08 ms (speed-up  2.0)
+14 threads: construction  0.274 s (speed-up  4.9), mat-vec   2.03 ms (speed-up  2.1)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">threads</span><span class="p">,</span> <span class="n">t_build</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">t_build</span><span class="p">),</span> <span class="s1">'o-'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">threads</span><span class="p">,</span> <span class="n">t_matvec</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">t_matvec</span><span class="p">),</span> <span class="s1">'s-'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">threads</span><span class="p">,</span> <span class="n">threads</span><span class="p">,</span> <span class="s1">'k--'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'number of threads'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'speed-up'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">([</span><span class="s1">'H-matrix construction'</span><span class="p">,</span> <span class="s1">'matrix-vector product'</span><span class="p">,</span> <span class="s1">'ideal'</span><span class="p">]);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/62081c8c25313cd4112787a39ccfe774bbd9d56cea73e9021800df88f6394c2d.png" src="../_images/62081c8c25313cd4112787a39ccfe774bbd9d56cea73e9021800df88f6394c2d.png" />
+</div>
+</div>
+<p>For this problem (21’384 unknowns), the construction of the hierarchical matrix, dominated by the evaluation of the kernel in the full and low-rank blocks, scales well: about 2.9 times faster with 4 threads, about 4 times with 8 and 4.4 to 4.9 times with 14 (the efficiency cores are slower). The matrix-vector product gains only a factor of about 2, reached from 4 threads on: it reads every stored block once for a few operations per entry, so it is limited by the memory bandwidth rather than by the number of cores (as measured in the BigWham development notes). Two runs differ by about 10 %.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#h._getPattern()</span>
+<span class="n">h</span><span class="o">.</span><span class="n">plotPattern</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/89d5398c25540835425a972ae4958eb7c6228fc5a3033aebd8f5e9cfd841335c.png" src="../_images/89d5398c25540835425a972ae4958eb7c6228fc5a3033aebd8f5e9cfd841335c.png" />
+<img alt="../_images/89d5398c25540835425a972ae4958eb7c6228fc5a3033aebd8f5e9cfd841335c.png" src="../_images/89d5398c25540835425a972ae4958eb7c6228fc5a3033aebd8f5e9cfd841335c.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">bigwham4py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">bw</span>
+
+<span class="n">jac_ilu</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">ilu_preconditioner</span><span class="p">(</span><span class="n">drop_tol</span><span class="o">=</span><span class="mf">1e-1</span><span class="p">,</span> <span class="n">fill_factor</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># we use a ILU decomposition of the full blocks for efficient solution via gmres</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"gmres"</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="n">jac_ilu</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"converged: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">converged</span><span class="si">}</span><span class="s2">, GMRES iterations: </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">iterations</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">d_global</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">convert_to_global</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>converged: True, GMRES iterations: 29
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig1</span><span class="p">,</span> <span class="n">ax1</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="n">tri</span><span class="o">=</span><span class="n">ax1</span><span class="o">.</span><span class="n">tripcolor</span><span class="p">(</span><span class="n">triang</span><span class="p">,</span> <span class="n">d_global</span><span class="p">[</span><span class="mi">2</span><span class="p">::</span><span class="mi">3</span><span class="p">],</span><span class="n">cmap</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">rainbow</span><span class="p">,</span> 
+                    <span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'equal'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">tri</span><span class="p">)</span> 
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'width (m)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/3a7383cc9aec4b492b9fbce549d76dc63d83c899fb78d5acc06dd2c2184a0ea9.png" src="../_images/3a7383cc9aec4b492b9fbce549d76dc63d83c899fb78d5acc06dd2c2184a0ea9.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># collocation points - to compute analytical solutionm for width and then estimate stress &amp; displacement at observations points</span>
+<span class="n">colpts</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">getCollocationPoints</span><span class="p">()</span>
+<span class="n">r_col</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">colpts</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">colpts</span><span class="p">[::,</span><span class="mi">1</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<span class="c1"># Crack opening displacement discontinuity from analytical solution </span>
+<span class="n">a</span><span class="o">=</span><span class="mi">1</span>
+<span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="mi">4</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">nu</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="n">G</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="o">-</span><span class="n">r_col</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>   
+
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r_col</span><span class="p">,</span><span class="n">w</span><span class="p">,</span><span class="s1">'.r'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r_col</span><span class="p">,</span><span class="n">d_global</span><span class="p">[</span><span class="mi">2</span><span class="p">::</span><span class="mi">3</span><span class="p">],</span><span class="s1">'.b'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'r (m)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'width(r) '</span><span class="p">)</span>
+
+<span class="n">abs_err</span> <span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span><span class="o">-</span><span class="n">d_global</span><span class="p">[</span><span class="mi">2</span><span class="p">::</span><span class="mi">3</span><span class="p">])</span> 
+<span class="n">rel_err</span> <span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span><span class="o">-</span><span class="n">d_global</span><span class="p">[</span><span class="mi">2</span><span class="p">::</span><span class="mi">3</span><span class="p">])</span><span class="o">/</span><span class="n">w</span>  
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/44ec9d841314cf677d0bccfdffe81d7c42c90ec449d08586d9dd973c54edc904.png" src="../_images/44ec9d841314cf677d0bccfdffe81d7c42c90ec449d08586d9dd973c54edc904.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">w</span><span class="o">-</span><span class="n">d_global</span><span class="p">[</span><span class="mi">2</span><span class="p">::</span><span class="mi">3</span><span class="p">])</span><span class="o">/</span><span class="n">w</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([-0.09687564, -0.13094878, -0.14763656, ..., -0.10063173,
+       -0.12409183, -0.11518033], shape=(7128,))
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r_col</span><span class="p">,</span><span class="n">abs_err</span><span class="p">,</span><span class="s1">'.b'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'r (m)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'$ | w_</span><span class="si">{num}</span><span class="s1">-w_</span><span class="si">{true}</span><span class="s1"> |$ '</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0, 0.5, '$ | w_{num}-w_{true} |$ ')
+</pre></div>
+</div>
+<img alt="../_images/facf76b2ba7fabc389554d8b8146ffb3078cf0eff2000215445d63f4d7ecbd26.png" src="../_images/facf76b2ba7fabc389554d8b8146ffb3078cf0eff2000215445d63f4d7ecbd26.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># L2 norm of the error     $\|| w_{true}(r_i)-w_{num}(r_i)\||_2  / \||  w_{true}(r_i)\|</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"relative L2 error on the opening: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">abs_err</span><span class="p">)</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>relative L2 error on the opening: 0.0962
+</pre></div>
+</div>
+</div>
+</div>
+<p>The relative <span class="math notranslate nohighlight">\(L_2\)</span> error on the opening is about 10 % (the same as with BigWham 1.x): the mesh is very coarse at the center of the crack (element size 0.4, against 0.01 at the front), where the numerical opening is about 10 % too large.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r_col</span><span class="p">,</span><span class="n">rel_err</span><span class="p">,</span><span class="s1">'.b'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'r (m)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'$| w_</span><span class="si">{num}</span><span class="s1">-w_</span><span class="si">{true}</span><span class="s1"> | / w_</span><span class="si">{true}</span><span class="s1">$ '</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0, 0.5, '$| w_{num}-w_{true} | / w_{true}$ ')
+</pre></div>
+</div>
+<img alt="../_images/4af540cc3896d77ee5774e6a3196895c8e773ca6b45131d59c760004dddd532c.png" src="../_images/4af540cc3896d77ee5774e6a3196895c8e773ca6b45131d59c760004dddd532c.png" />
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./performance"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="bigwham_hmat_computational_scaling_griffith.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Hierarchical matrix scaling</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../references.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">References</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effect-of-the-number-of-threads">Effect of the number of threads</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brice Lecampion
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+© Copyright 2025.
+</p>   
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

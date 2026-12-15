@@ -1,0 +1,908 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Conventions of BigWham &#8212; BigWham Tutorials</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'conventions';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="First steps with BigWham: the 2D Griffith crack" href="getting-started/bigwham_first_steps_griffith.html" />
+    <link rel="prev" title="Installing bigwham4py and running the tutorials" href="install.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="frontmatter.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BigWham Tutorials</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="frontmatter.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before starting</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installing bigwham4py and running the tutorials</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Conventions of BigWham</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting with BigWham</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="getting-started/bigwham_first_steps_griffith.html">First steps with BigWham: the 2D Griffith crack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting-started/solvers_and_preconditioners.html">Solving the boundary element system: <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and preconditioners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting-started/crack_tips_and_sif.html">Crack tips: tip correction and stress intensity factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting-started/bematrix_toolbox.html">The BEMatrix object: kernels, frames, fields at points, saving and loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting-started/displacements_stresses_griffith_crack_2DS0.html">Elastic fields around a Griffith crack</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="getting-started/meshing_with_gmsh.html">Meshes: gmsh and <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1.html">Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/2d/griffith_crack_problem_convergence_2DS0.html">Griffith crack: convergence of the piece-wise constant element (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/2d/griffith_crack_non_uniform_mesh_S0_vs_S1.html">Uniform vs non-uniform mesh size for a simple straigth crack : S0 vs S1 elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/2d/displacements_stresses_griffith_crack_2DS1.html">Elastic field around a Griffith crack - 2D Piece-wise linear element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/2d/griffith_crack_S3DS0.html">Blade-like crack of finite height: the simplified 3D kernel S3DS0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/2d/finite_dislocation_2d.html">Elastic fields around a finite dislocation segment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/2d/Arc_crack_isotropic_tension.html">Arc crack under remote uniform isotropic tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/2d/Dugdale_crack_2DS0.html">2d Bilby-Cottrell-Swinden-Dugdale Cohesive Crack example</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/2d/Dugdale_crack_2DS1.html">2D BCSD Crack example (2DS1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/2d/Dugdale_crack_force_bc_2DS0.html">2d BCSD Crack inverse problem (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/2d/Dugdale_crack_force_bc_2DS1.html">2D BCSD Crack inverse problem example (2DS1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 3D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/3d/penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/3d/displacements_stresses_penny_shaped_crack_tensile.html">Elastic field around a penny-shaped (radial) crack under uniform tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/3d/penny_shaped_crack_tensile_R0.html">Penny-shaped crack under uniform tension - solution on a cartesian mesh made of square elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/3d/blade_crack_tensile_T0.html">Blade (rectangular) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/3d/triangular_dislocation_T0_fs_checks.html">Checks of different solutions for a triangular dislocation</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - axisymmetric</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/axisymmetric/uniform_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/axisymmetric/PtLoad_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under point load tension (at origin) - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/axisymmetric/CentralRegionLoaded_tensile_penny_shaped_crack_axi.html">Penny-shaped crack tension over a finite region at its center - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infinite-medium/axisymmetric/CentralRegionLoaded_unidirectional_shear_penny_shaped_crack_axi.html">Penny-shaped crack under unidirectional shear over a finite region at its center - axisymmetric shear crack problem</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Half space</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="half-space/half_space_deep_penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="half-space/half_penny_surface_crack.html">Half-penny-shaped surface crack in a half space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Bodies with a boundary - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bounded-bodies/2d/uniaxial_pull_2d.html">Uniaxial pull of a rectangle</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="performance/bigwham_hmat_computational_scaling_griffith.html">Hierarchical matrix scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance/penny_shaped_crack_threading_timing.html">Effect of the number of threads: penny-shaped crack</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/conventions.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Conventions of BigWham</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#displacement-discontinuity-and-traction">Displacement discontinuity and traction</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#right-hand-side-of-a-crack-problem">Right-hand side of a crack problem</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-frames">Local frames</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segments-2ds0-2ds1-s3ds0-axi3ds0">Segments: 2DS0, 2DS1, S3DS0, Axi3DS0</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#triangles-and-rectangles-3dt0-3dr0-and-their-half-space-versions">Triangles and rectangles: 3DT0, 3DR0 (and their half-space versions)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#half-space-hs-3dt0-hs-3dr0">Half space: HS-3DT0, HS-3DR0</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#layout-of-the-vectors">Layout of the vectors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#global-and-local-components">Global and local components</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-of-a-body">Boundary of a body</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-names-and-types">Kernel names and types</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties-and-units">Properties and units</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-errors">Geometry errors</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="conventions-of-bigwham">
+<h1>Conventions of BigWham<a class="headerlink" href="#conventions-of-bigwham" title="Link to this heading">#</a></h1>
+<p>This page gathers what is needed to set up a problem with <code class="docutils literal notranslate"><span class="pre">bigwham4py</span></code> 2.0 and to read its results: the sign of the displacement discontinuity and of the tractions, the local frame of each element, the names and types of the kernels, the properties and the geometry errors. It is a summary for users of the following documents of the BigWham repository (<a class="reference external" href="https://github.com/GeoEnergyLab-EPFL/BigWham">GeoEnergyLab-EPFL/BigWham</a>, branch <code class="docutils literal notranslate"><span class="pre">dev</span></code> until the 2.0 release): <code class="docutils literal notranslate"><span class="pre">docs/kernel_conventions.md</span></code> (the reference), the section “Sign convention” of <code class="docutils literal notranslate"><span class="pre">README.md</span></code>, and the release notes at the end of <code class="docutils literal notranslate"><span class="pre">Status.md</span></code>. Every statement below was checked against those documents and, where marked “checked”, by a computation with <code class="docutils literal notranslate"><span class="pre">bigwham4py</span></code> 2.0.0.</p>
+<section id="displacement-discontinuity-and-traction">
+<h2>Displacement discontinuity and traction<a class="headerlink" href="#displacement-discontinuity-and-traction" title="Link to this heading">#</a></h2>
+<p>Every element carries a unit normal <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> pointing from its <span class="math notranslate nohighlight">\(-\)</span> face to its <span class="math notranslate nohighlight">\(+\)</span> face. With stresses positive in tension:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Definition</p></th>
+<th class="head"><p>Sign</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Displacement discontinuity (DD)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta\mathbf{u} = \mathbf{u}^+ - \mathbf{u}^-\)</span></p></td>
+<td><p>opening <span class="math notranslate nohighlight">\(\Delta u_n &gt; 0\)</span>, interpenetration <span class="math notranslate nohighlight">\(\Delta u_n &lt; 0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Traction</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathbf{t} = \boldsymbol{\sigma}\cdot\mathbf{n}\)</span> (the traction on the <span class="math notranslate nohighlight">\(-\)</span> face)</p></td>
+<td><p>tension positive</p></td>
+</tr>
+<tr class="row-even"><td><p>Local components</p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta u_s = \Delta\mathbf{u}\cdot\mathbf{s}\)</span>, <span class="math notranslate nohighlight">\(\Delta u_n = \Delta\mathbf{u}\cdot\mathbf{n}\)</span>; <span class="math notranslate nohighlight">\(t_s = \mathbf{s}\cdot\boldsymbol{\sigma}\cdot\mathbf{n}\)</span>, <span class="math notranslate nohighlight">\(t_n = \mathbf{n}\cdot\boldsymbol{\sigma}\cdot\mathbf{n}\)</span></p></td>
+<td><p>normal component last</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Checked: for a segment carrying a unit normal DD, <code class="docutils literal notranslate"><span class="pre">compute_displacements</span></code> at <span class="math notranslate nohighlight">\(\pm 10^{-7}\)</span> from the element gives <span class="math notranslate nohighlight">\(\mathbf{u}^+ - \mathbf{u}^- = \mathbf{n}\)</span>; for a unit shear DD it gives <span class="math notranslate nohighlight">\(\mathbf{s}\)</span> (same check in 3D on an inclined triangle).</p>
+<section id="right-hand-side-of-a-crack-problem">
+<h3>Right-hand side of a crack problem<a class="headerlink" href="#right-hand-side-of-a-crack-problem" title="Link to this heading">#</a></h3>
+<p>The hypersingular operator <span class="math notranslate nohighlight">\(\mathbb{H}\)</span> (kernel type <code class="docutils literal notranslate"><span class="pre">H</span></code>) gives the traction <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}\cdot\mathbf{n}\)</span> induced on the crack plane by the DD. By superposition, the DD must make up the difference between the traction the crack faces carry and the traction <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}^0\cdot\mathbf{n}\)</span> of the uncracked body under the same remote (or in-situ) stress <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}^0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{H}\,\Delta\mathbf{u} = \mathbf{t}^{\text{faces}} - \boldsymbol{\sigma}^0\cdot\mathbf{n},
+\]</div>
+<p>in the local components of each element. The usual cases:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Problem</p></th>
+<th class="head"><p>Right-hand side (local components)</p></th>
+<th class="head"><p>Solution</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Faces loaded by a fluid pressure <span class="math notranslate nohighlight">\(p\)</span> and a shear <span class="math notranslate nohighlight">\(\tau\)</span>, no remote stress</p></td>
+<td><p><span class="math notranslate nohighlight">\(-(\tau, p)\)</span> in 2D, <span class="math notranslate nohighlight">\(-(\tau_1, \tau_2, p)\)</span> in 3D</p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta u_n &gt; 0\)</span> for <span class="math notranslate nohighlight">\(p &gt; 0\)</span>; <span class="math notranslate nohighlight">\(\Delta u_s &gt; 0\)</span> for <span class="math notranslate nohighlight">\(\tau &gt; 0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Traction-free crack under a remote stress <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}^\infty\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-\boldsymbol{\sigma}^\infty\cdot\mathbf{n}\)</span></p></td>
+<td><p>opening where <span class="math notranslate nohighlight">\(\sigma^\infty_{nn} &gt; 0\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Crack with fluid pressure <span class="math notranslate nohighlight">\(p\)</span> under an in-situ stress <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}^0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-p\,\mathbf{n} - \boldsymbol{\sigma}^0\cdot\mathbf{n}\)</span></p></td>
+<td><p>normal component <span class="math notranslate nohighlight">\(-(p + \sigma^0_{nn})\)</span>: minus the net pressure when <span class="math notranslate nohighlight">\(\sigma^0_{nn}\)</span> is compressive</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The shear <span class="math notranslate nohighlight">\(\tau\)</span> of the first line is the shear stress resolved on the crack plane that drives a positive slip (the <span class="math notranslate nohighlight">\(s\)</span> component of <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}^\infty\cdot\mathbf{n}\)</span> in the second line). For piece-wise constant elements, the right-hand side of a remote stress is formed in global axes and rotated to the element frames:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dim</span> <span class="o">=</span> <span class="mi">2</span>                                             <span class="c1"># 3 in 3D</span>
+<span class="n">n</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">get_element_normals</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>        <span class="c1"># unit normals, global axes, one per element</span>
+<span class="n">t_global</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">n</span> <span class="o">@</span> <span class="n">sigma_inf</span><span class="p">)</span>                         <span class="c1"># -sigma_inf . n (sigma symmetric)</span>
+<span class="n">rhs</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">convert_to_local</span><span class="p">(</span><span class="n">t_global</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>          <span class="c1"># (shear, normal) of each element</span>
+<span class="n">dd</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">rhs</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="s2">"ilu"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Checked: a 2DS0 crack inclined at 0.6 rad, 200 elements, under a remote stress with <span class="math notranslate nohighlight">\(\sigma^\infty_{nn} = 0.59\)</span> and <span class="math notranslate nohighlight">\(\sigma^\infty_{sn} = 0.40\)</span>: opening and slip both positive and within 2.5 % (maximum error, at the tip elements) of the Griffith solution <span class="math notranslate nohighlight">\(4(1-\nu^2)\sigma\sqrt{a^2-x^2}/E\)</span>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Change from BigWham 1.x.</strong> Versions up to 1.x used <span class="math notranslate nohighlight">\(\Delta\mathbf{u} = \mathbf{u}^- - \mathbf{u}^+\)</span> (opening negative). From 2.0 every kernel uses <span class="math notranslate nohighlight">\(\mathbf{u}^+ - \mathbf{u}^-\)</span>: the right-hand sides above are unchanged, but every DD, displacement and stress computed by a 1.x script changes sign. Other changes for 1.x users: the kernels <code class="docutils literal notranslate"><span class="pre">2DP0-H</span></code>, <code class="docutils literal notranslate"><span class="pre">S3DP0-H</span></code> and <code class="docutils literal notranslate"><span class="pre">Axi3DP0-H</span></code> are now <code class="docutils literal notranslate"><span class="pre">2DS0-H</span></code>, <code class="docutils literal notranslate"><span class="pre">S3DS0-H</span></code> and <code class="docutils literal notranslate"><span class="pre">Axi3DS0-H</span></code> (the former names raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>); the elements of <code class="docutils literal notranslate"><span class="pre">HS-3DT0</span></code> use the frame of <code class="docutils literal notranslate"><span class="pre">3DT0</span></code> below, no longer a strike / dip / normal frame; <code class="docutils literal notranslate"><span class="pre">H_ILU_prec</span></code> and <code class="docutils literal notranslate"><span class="pre">H_jacobi_prec</span></code> are deprecated in favour of <code class="docutils literal notranslate"><span class="pre">bw.solve(H,</span> <span class="pre">b,</span> <span class="pre">M=...)</span></code>. Full list: release notes at the end of <code class="docutils literal notranslate"><span class="pre">Status.md</span></code> of BigWham.</p>
+</div>
+</section>
+</section>
+<section id="local-frames">
+<h2>Local frames<a class="headerlink" href="#local-frames" title="Link to this heading">#</a></h2>
+<p>Element-to-element blocks are <strong>local–local</strong>: the rows are in the frame of the receiver element, the columns in the frame of the source element. The unknowns and the right-hand side are therefore in local components. Results at points (<code class="docutils literal notranslate"><span class="pre">compute_displacements</span></code>, <code class="docutils literal notranslate"><span class="pre">compute_stresses</span></code>, <code class="docutils literal notranslate"><span class="pre">compute_displacement_gradients</span></code>, and the point kernels <code class="docutils literal notranslate"><span class="pre">-2DP-*</span></code>, <code class="docutils literal notranslate"><span class="pre">-3DP-*</span></code>) are in <strong>global axes</strong>; their input, the solution, stays in local components.</p>
+<section id="segments-2ds0-2ds1-s3ds0-axi3ds0">
+<h3>Segments: 2DS0, 2DS1, S3DS0, Axi3DS0<a class="headerlink" href="#segments-2ds0-2ds1-s3ds0-axi3ds0" title="Link to this heading">#</a></h3>
+<p>A segment drawn from node A to node B has</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{s} = \frac{B - A}{|B - A|}, \qquad \mathbf{n} = \mathbf{e}_3 \times \mathbf{s} = (-s_y,\ s_x),
+\]</div>
+<p>so the normal is on the left of A → B (the tangent turned by +90°), and the rotation matrix of the element has rows <span class="math notranslate nohighlight">\((\mathbf{s}, \mathbf{n})\)</span>. Checked with <code class="docutils literal notranslate"><span class="pre">get_element_normals</span></code> and <code class="docutils literal notranslate"><span class="pre">get_rotation_matrix</span></code>: the segment <span class="math notranslate nohighlight">\((0,0) \to (1,0)\)</span> has <span class="math notranslate nohighlight">\(\mathbf{n} = (0, 1)\)</span>, the segment <span class="math notranslate nohighlight">\((1,0) \to (1,1)\)</span> has <span class="math notranslate nohighlight">\(\mathbf{n} = (-1, 0)\)</span>. A crack drawn from left to right along <span class="math notranslate nohighlight">\(x\)</span> thus has its <span class="math notranslate nohighlight">\(+\)</span> face on top. To reverse a normal, reverse the order of the two nodes (<code class="docutils literal notranslate"><span class="pre">bw.mesh.flip</span></code>).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Unknowns of one element</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">2DS0</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\((\Delta u_s, \Delta u_n)\)</span>, constant; collocation at the midpoint</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">2DS1</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\((\Delta u_s, \Delta u_n)\)</span> at its two nodes (linear DD, not shared with the neighbours): 4 unknowns</p></td>
+<td><p>two collocation points, at <span class="math notranslate nohighlight">\(\pm a/\sqrt{2}\)</span> from the midpoint (<span class="math notranslate nohighlight">\(a\)</span> the half length; checked)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">S3DS0</span></code></p></td>
+<td><p>as <code class="docutils literal notranslate"><span class="pre">2DS0</span></code></p></td>
+<td><p>blade-like crack of constant height (simplified 3D, <span class="bibtex-citation" id="id1">[<a class="reference internal" href="references.html#id7" title="K. Wu and J. E. Olson. A simplified three-dimensional displacement discontinuity method for multiple fracture simulations. International Journal of Fracture, 193(2):191–204, 2015.">Wu and Olson, 2015</a>]</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Axi3DS0</span></code></p></td>
+<td><p>(shear, normal) of a ring, constant</p></td>
+<td><p>the mesh lies along the first coordinate (<span class="math notranslate nohighlight">\(r \geq 0\)</span>), the radius of a node being its distance to the origin; a ring drawn with increasing <span class="math notranslate nohighlight">\(r\)</span> has <span class="math notranslate nohighlight">\(\mathbf{n} = \mathbf{e}_z\)</span> (the second coordinate; checked); the shear is a slip of one direction (unidirectional shear)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="triangles-and-rectangles-3dt0-3dr0-and-their-half-space-versions">
+<h3>Triangles and rectangles: 3DT0, 3DR0 (and their half-space versions)<a class="headerlink" href="#triangles-and-rectangles-3dt0-3dr0-and-their-half-space-versions" title="Link to this heading">#</a></h3>
+<p>The vertices <span class="math notranslate nohighlight">\(v_1, v_2, \dots\)</span> of a flat facet are counterclockwise seen from its <span class="math notranslate nohighlight">\(+\)</span> side:</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{s}_1 = \frac{v_2 - v_1}{|v_2 - v_1|}, \qquad
+\mathbf{n} \propto (v_2 - v_1)\times(v_{\text{last}} - v_1), \qquad
+\mathbf{s}_2 = \mathbf{n}\times\mathbf{s}_1,
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(v_{\text{last}} = v_3\)</span> for a triangle and <span class="math notranslate nohighlight">\(v_4\)</span> for a rectangle (for a convex facet listed counterclockwise, <span class="math notranslate nohighlight">\((v_2 - v_1)\times(v_3 - v_1)\)</span> has the same direction). The rotation matrix has rows <span class="math notranslate nohighlight">\((\mathbf{s}_1, \mathbf{s}_2, \mathbf{n})\)</span>; the local origin is <span class="math notranslate nohighlight">\(v_1\)</span>. The unknowns are <span class="math notranslate nohighlight">\((\Delta u_{s_1}, \Delta u_{s_2}, \Delta u_n)\)</span>. Checked on an inclined triangle: <code class="docutils literal notranslate"><span class="pre">get_rotation_matrix</span></code> equals these rows to round-off, and <code class="docutils literal notranslate"><span class="pre">bw.mesh.element_frames(coor,</span> <span class="pre">conn)</span></code> returns the same frames without building an operator. A rectangle in the plane <span class="math notranslate nohighlight">\(x_2 = 0\)</span> with vertices <span class="math notranslate nohighlight">\((0,0,0), (2,0,0), (2,0,1), (0,0,1)\)</span> has <span class="math notranslate nohighlight">\(\mathbf{s}_1 = \mathbf{e}_1\)</span>, <span class="math notranslate nohighlight">\(\mathbf{s}_2 = \mathbf{e}_3\)</span>, <span class="math notranslate nohighlight">\(\mathbf{n} = -\mathbf{e}_2\)</span>.</p>
+<p>Other 3D elements:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">3DR0-H-mode1</span></code>: planar tensile crack, one unknown per rectangle (<span class="math notranslate nohighlight">\(\Delta u_n\)</span>) and one equation (<span class="math notranslate nohighlight">\(t_n\)</span>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">3DT6-H</span></code> (quadratic triangle): the connectivity lists the 3 vertices of each triangle; each element has 6 collocation points and 18 unknowns (checked). This element has not been reworked (it follows the 2.0 sign only) and a possible coordinate-change bug is noted in <code class="docutils literal notranslate"><span class="pre">Roadmap.md</span></code> (item 3.4) of BigWham: check it against a reference before use.</p></li>
+</ul>
+</section>
+<section id="half-space-hs-3dt0-hs-3dr0">
+<h3>Half space: HS-3DT0, HS-3DR0<a class="headerlink" href="#half-space-hs-3dt0-hs-3dr0" title="Link to this heading">#</a></h3>
+<p>The body is <span class="math notranslate nohighlight">\(x_3 \leq 0\)</span> with a traction-free surface <span class="math notranslate nohighlight">\(x_3 = 0\)</span> (<span class="math notranslate nohighlight">\(\mathbf{e}_3\)</span> points up). The elements are the triangles and rectangles above, with the same frames (checked: same rotation matrices as <code class="docutils literal notranslate"><span class="pre">3DT0</span></code> for a buried triangle). Vertices and edges may lie on the surface (faults reaching it), and so may observation points. A mesh vertex or an observation point above the surface by less than <span class="math notranslate nohighlight">\(10^{-9}L\)</span> (<span class="math notranslate nohighlight">\(L\)</span> the diagonal of the bounding box of the source mesh) is moved onto it; farther above, <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (checked). Known limitation: facets parallel and close to the surface lose about <span class="math notranslate nohighlight">\(\varepsilon\,(a/d)^2\)</span> of accuracy in the hypersingular operators (<span class="math notranslate nohighlight">\(a\)</span> the size of the facet, <span class="math notranslate nohighlight">\(d\)</span> its depth, <span class="math notranslate nohighlight">\(\varepsilon\)</span> the machine precision; <code class="docutils literal notranslate"><span class="pre">docs/kernel_conventions.md</span></code> §10).</p>
+</section>
+<section id="layout-of-the-vectors">
+<h3>Layout of the vectors<a class="headerlink" href="#layout-of-the-vectors" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Solution and right-hand side</strong>: element by element (collocation point by collocation point for <code class="docutils literal notranslate"><span class="pre">2DS1</span></code> and <code class="docutils literal notranslate"><span class="pre">3DT6</span></code>), components in the local order (shear(s), normal): <span class="math notranslate nohighlight">\([\Delta u_s^{(0)}, \Delta u_n^{(0)}, \Delta u_s^{(1)}, \dots]\)</span>, so <code class="docutils literal notranslate"><span class="pre">dd.reshape(-1,</span> <span class="pre">dim)[:,</span> <span class="pre">-1]</span></code> is the normal DD. The order is that of the connectivity (the internal permutation of the hierarchical matrix is hidden).</p></li>
+<li><p><strong>Tractions</strong> (<code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">&#64;</span> <span class="pre">dd</span></code>): same layout, <span class="math notranslate nohighlight">\((t_s, t_n)\)</span> or <span class="math notranslate nohighlight">\((t_{s_1}, t_{s_2}, t_n)\)</span>.</p></li>
+<li><p><strong>Displacements at points</strong>: <span class="math notranslate nohighlight">\((n_{\text{points}}, \text{dim})\)</span>, global axes.</p></li>
+<li><p><strong>Stresses at points</strong>: <span class="math notranslate nohighlight">\((\sigma_{11}, \sigma_{22}, \sigma_{12})\)</span> in 2D, <span class="math notranslate nohighlight">\((\sigma_{11}, \sigma_{22}, \sigma_{33}, \sigma_{12}, \sigma_{13}, \sigma_{23})\)</span> in 3D, global axes.</p></li>
+<li><p><strong>Displacement gradients at points</strong> (3DT0, 3DR0 and their half-space versions): array <span class="math notranslate nohighlight">\((n_{\text{points}}, 3, 3)\)</span>, entry <span class="math notranslate nohighlight">\([p, i, l] = \partial u_i/\partial x_l\)</span>, global axes.</p></li>
+</ul>
+</section>
+<section id="global-and-local-components">
+<h3>Global and local components<a class="headerlink" href="#global-and-local-components" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">H.convert_to_local(v_global)</span></code> rotates a vector of global components, laid out element by element, to the local frames of the source mesh; <code class="docutils literal notranslate"><span class="pre">H.convert_to_global(v_local)</span></code> rotates local components back, with the frames of the receiver mesh (the same mesh for a square matrix). Checked: on the segment <span class="math notranslate nohighlight">\((1,0) \to (1,1)\)</span>, the global vector <span class="math notranslate nohighlight">\((1, 0)\)</span> becomes <span class="math notranslate nohighlight">\((\mathbf{s}\cdot\mathbf{v}, \mathbf{n}\cdot\mathbf{v}) = (0, -1)\)</span>; on a mesh of two inclined triangles, <code class="docutils literal notranslate"><span class="pre">convert_to_local</span></code> equals <span class="math notranslate nohighlight">\(R_e\,\mathbf{v}\)</span> exactly and <code class="docutils literal notranslate"><span class="pre">convert_to_global</span></code> inverts it to <span class="math notranslate nohighlight">\(2\times10^{-16}\)</span>.</p>
+</section>
+<section id="boundary-of-a-body">
+<h3>Boundary of a body<a class="headerlink" href="#boundary-of-a-body" title="Link to this heading">#</a></h3>
+<p>On the boundary of a body (<code class="docutils literal notranslate"><span class="pre">ElasticSystem</span></code>), the normal points <strong>out of the body</strong>: the body lies on the <span class="math notranslate nohighlight">\(-\)</span> side (the self-effects of boundary elements are taken from that side). In 2D, the body is on the right of each segment A → B: outer boundaries run clockwise, holes counterclockwise. In 3D, the vertices of each facet are counterclockwise seen from outside the body. Holes and cavities therefore have normals pointing into them. <code class="docutils literal notranslate"><span class="pre">bw.mesh.orientation(coor,</span> <span class="pre">conn)</span></code> reports whether each closed component is consistent and whether its normals point out of or into the region it encloses; <code class="docutils literal notranslate"><span class="pre">bw.mesh.orient(coor,</span> <span class="pre">conn,</span> <span class="pre">normals=&quot;outward&quot;</span> <span class="pre">|</span> <span class="pre">&quot;inward&quot;)</span></code> fixes it (“inward” for a cavity). The normal of a crack is chosen by its node order and is never changed by these functions.</p>
+</section>
+</section>
+<section id="kernel-names-and-types">
+<h2>Kernel names and types<a class="headerlink" href="#kernel-names-and-types" title="Link to this heading">#</a></h2>
+<p>A kernel name is <code class="docutils literal notranslate"><span class="pre">&lt;family&gt;-&lt;type&gt;</span></code> for a matrix between elements, and <code class="docutils literal notranslate"><span class="pre">&lt;family&gt;-&lt;point&gt;-&lt;type&gt;</span></code> for a matrix from elements to points (<code class="docutils literal notranslate"><span class="pre">2DP</span></code>, <code class="docutils literal notranslate"><span class="pre">3DP</span></code>).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Family</p></th>
+<th class="head"><p>Problem</p></th>
+<th class="head"><p>Element</p></th>
+<th class="head"><p>Kernels in 2.0.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">2DS0</span></code></p></td>
+<td><p>2D plane strain</p></td>
+<td><p>segment, constant DD</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-H</span></code>, <code class="docutils literal notranslate"><span class="pre">-T</span></code>, <code class="docutils literal notranslate"><span class="pre">-U</span></code>, <code class="docutils literal notranslate"><span class="pre">-Tadj</span></code>, <code class="docutils literal notranslate"><span class="pre">-2DP-T</span></code>, <code class="docutils literal notranslate"><span class="pre">-2DP-U</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">2DS1</span></code></p></td>
+<td><p>2D plane strain</p></td>
+<td><p>segment, linear DD</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-H</span></code> (stresses at points, no displacements)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">S3DS0</span></code></p></td>
+<td><p>simplified 3D, blade-like crack of constant height</p></td>
+<td><p>segment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-H</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Axi3DS0</span></code></p></td>
+<td><p>axisymmetric, flat crack</p></td>
+<td><p>ring</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-H</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">3DT0</span></code></p></td>
+<td><p>3D full space</p></td>
+<td><p>triangle, constant</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-H</span></code>, <code class="docutils literal notranslate"><span class="pre">-T</span></code>, <code class="docutils literal notranslate"><span class="pre">-U</span></code>, <code class="docutils literal notranslate"><span class="pre">-Tadj</span></code>, <code class="docutils literal notranslate"><span class="pre">-3DP-T</span></code>, <code class="docutils literal notranslate"><span class="pre">-3DP-U</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">3DR0</span></code></p></td>
+<td><p>3D full space</p></td>
+<td><p>rectangle, constant</p></td>
+<td><p>as <code class="docutils literal notranslate"><span class="pre">3DT0</span></code>, and <code class="docutils literal notranslate"><span class="pre">3DR0-H-mode1</span></code> (normal DD only)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HS-3DT0</span></code>, <code class="docutils literal notranslate"><span class="pre">HS-3DR0</span></code></p></td>
+<td><p>3D half space <span class="math notranslate nohighlight">\(x_3 \leq 0\)</span>, traction-free surface</p></td>
+<td><p>triangle, rectangle</p></td>
+<td><p>as <code class="docutils literal notranslate"><span class="pre">3DT0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">3DT6</span></code></p></td>
+<td><p>3D full space</p></td>
+<td><p>triangle, quadratic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-H</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Effect at the receiver</p></th>
+<th class="head"><p>Source</p></th>
+<th class="head"><p>Receiver</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">H</span></code></p></td>
+<td><p>traction <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}\cdot\mathbf{n}\)</span> (hypersingular)</p></td>
+<td><p>DD</p></td>
+<td><p>element</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
+<td><p>displacement (double layer)</p></td>
+<td><p>DD</p></td>
+<td><p>element</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">U</span></code></p></td>
+<td><p>displacement (single layer)</p></td>
+<td><p>traction</p></td>
+<td><p>element</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Tadj</span></code></p></td>
+<td><p>traction <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}\cdot\mathbf{n}\)</span> (adjoint double layer)</p></td>
+<td><p>traction</p></td>
+<td><p>element</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-2DP-T</span></code>, <code class="docutils literal notranslate"><span class="pre">-3DP-T</span></code></p></td>
+<td><p>displacement, global axes</p></td>
+<td><p>DD</p></td>
+<td><p>points</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-2DP-U</span></code>, <code class="docutils literal notranslate"><span class="pre">-3DP-U</span></code></p></td>
+<td><p>displacement, global axes</p></td>
+<td><p>traction</p></td>
+<td><p>points</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Tadj</span></code> is a kernel of its own, not the transpose of <code class="docutils literal notranslate"><span class="pre">T</span></code> (for collocation the two differ). Stresses and displacement gradients at points are not matrices: they are computed from a solution by <code class="docutils literal notranslate"><span class="pre">compute_stresses</span></code> and <code class="docutils literal notranslate"><span class="pre">compute_displacement_gradients</span></code> of an operator whose kernel provides them. A point kernel is built as a rectangular <code class="docutils literal notranslate"><span class="pre">BEMatrix</span></code> with the points as <code class="docutils literal notranslate"><span class="pre">coor_rec</span></code>; checked: <code class="docutils literal notranslate"><span class="pre">BEMatrix(&quot;2DS0-2DP-T&quot;,</span> <span class="pre">coor,</span> <span class="pre">conn,</span> <span class="pre">[E,</span> <span class="pre">nu],</span> <span class="pre">coor_rec=pts)</span> <span class="pre">&#64;</span> <span class="pre">dd</span></code> equals <code class="docutils literal notranslate"><span class="pre">compute_displacements(pts,</span> <span class="pre">dd)</span></code> of <code class="docutils literal notranslate"><span class="pre">2DS0-H</span></code>. Only the families <code class="docutils literal notranslate"><span class="pre">2DS0</span></code>, <code class="docutils literal notranslate"><span class="pre">3DT0</span></code>, <code class="docutils literal notranslate"><span class="pre">3DR0</span></code>, <code class="docutils literal notranslate"><span class="pre">HS-3DT0</span></code> and <code class="docutils literal notranslate"><span class="pre">HS-3DR0</span></code> follow every rule of <code class="docutils literal notranslate"><span class="pre">docs/kernel_conventions.md</span></code>; <code class="docutils literal notranslate"><span class="pre">2DS1</span></code>, <code class="docutils literal notranslate"><span class="pre">S3DS0</span></code>, <code class="docutils literal notranslate"><span class="pre">Axi3DS0</span></code> and <code class="docutils literal notranslate"><span class="pre">3DT6</span></code> follow its sign but have not been reworked (tracker in <code class="docutils literal notranslate"><span class="pre">Status.md</span></code>). <code class="docutils literal notranslate"><span class="pre">ElasticSystem</span></code> takes the families <code class="docutils literal notranslate"><span class="pre">2DS0</span></code>, <code class="docutils literal notranslate"><span class="pre">3DT0</span></code>, <code class="docutils literal notranslate"><span class="pre">3DR0</span></code>, <code class="docutils literal notranslate"><span class="pre">HS-3DT0</span></code>, <code class="docutils literal notranslate"><span class="pre">HS-3DR0</span></code>.</p>
+<p>The table of a build, with the canonical names, their aliases (e.g. <code class="docutils literal notranslate"><span class="pre">2DS0-2DS0-H</span></code> for <code class="docutils literal notranslate"><span class="pre">2DS0-H</span></code>) and what each kernel provides:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">bigwham4py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">bw</span>
+<span class="n">kernels</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">list_kernels</span><span class="p">()</span>          <span class="c1"># one dict per kernel</span>
+<span class="p">[</span><span class="n">k</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kernels</span> <span class="k">if</span> <span class="n">k</span><span class="p">[</span><span class="s2">"half_space"</span><span class="p">]]</span>
+</pre></div>
+</div>
+<p>Each dict has the keys (checked):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">aliases</span></code></p></td>
+<td><p>canonical name and the other accepted names</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">properties</span></code></p></td>
+<td><p>names of the properties, in order, e.g. <code class="docutils literal notranslate"><span class="pre">['E',</span> <span class="pre">'nu']</span></code>, <code class="docutils literal notranslate"><span class="pre">['E',</span> <span class="pre">'nu',</span> <span class="pre">'height']</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dimension</span></code></p></td>
+<td><p>2 or 3 (coordinates of the mesh)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">square</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if one mesh gives a square matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">point_receivers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> for the point kernels (<code class="docutils literal notranslate"><span class="pre">coor_rec</span></code> only)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">displacement</span></code>, <code class="docutils literal notranslate"><span class="pre">stress</span></code>, <code class="docutils literal notranslate"><span class="pre">displacement_gradient</span></code></p></td>
+<td><p>whether <code class="docutils literal notranslate"><span class="pre">compute_displacements</span></code>, <code class="docutils literal notranslate"><span class="pre">compute_stresses</span></code>, <code class="docutils literal notranslate"><span class="pre">compute_displacement_gradients</span></code> are available</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">source</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;displacement</span> <span class="pre">discontinuity&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;traction&quot;</span></code>: what the solution vector holds</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">half_space</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> for the half-space kernels</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">description</span></code></p></td>
+<td><p>one line</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="properties-and-units">
+<h2>Properties and units<a class="headerlink" href="#properties-and-units" title="Link to this heading">#</a></h2>
+<p>The properties are a list: Young’s modulus <span class="math notranslate nohighlight">\(E\)</span> and Poisson’s ratio <span class="math notranslate nohighlight">\(\nu\)</span>, then the element’s own. <code class="docutils literal notranslate"><span class="pre">S3DS0-H</span></code> takes <code class="docutils literal notranslate"><span class="pre">[E,</span> <span class="pre">nu,</span> <span class="pre">height]</span></code>, the height being the constant extent of the crack normal to the plane of the mesh. They are checked when the operator is built: the number of properties, <span class="math notranslate nohighlight">\(E &gt; 0\)</span>, <span class="math notranslate nohighlight">\(-1 &lt; \nu &lt; 0.5\)</span> and (S3DS0) height <span class="math notranslate nohighlight">\(&gt; 0\)</span>, else <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (checked). <code class="docutils literal notranslate"><span class="pre">Axi3DS0-H</span></code> is coded for <span class="math notranslate nohighlight">\(\nu = 0\)</span>: the kernel uses <span class="math notranslate nohighlight">\(2G\)</span> where the opening mode needs <span class="math notranslate nohighlight">\(E/(1-\nu^2)\)</span>, the two being equal only for <span class="math notranslate nohighlight">\(\nu = 0\)</span> (source comment “Poisson’s ratio is taken as zero”); pass <span class="math notranslate nohighlight">\(\nu = 0\)</span>.</p>
+<p>BigWham has no unit system: coordinates, moduli, DDs and tractions are in any consistent set of units, and every integral is evaluated in physical units (no reference element). Checked: multiplying the coordinates by <span class="math notranslate nohighlight">\(10^3\)</span> and <span class="math notranslate nohighlight">\(E\)</span> by <span class="math notranslate nohighlight">\(3\times10^{10}\)</span> multiplies <span class="math notranslate nohighlight">\(\mathbb{H}\)</span> by <span class="math notranslate nohighlight">\(3\times10^{7}\)</span>, to <span class="math notranslate nohighlight">\(5\times10^{-16}\)</span>.</p>
+</section>
+<section id="geometry-errors">
+<h2>Geometry errors<a class="headerlink" href="#geometry-errors" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>A receiver on another element, on an edge or at a vertex</strong> is a geometry error. It does not raise (no exception can leave the parallel assembly): the block or the value is NaN, so that the error shows in the results. Checked: a point on a segment or at its end node, a point inside a triangle (in its plane) or on its edge or vertex; two crossing segments, the collocation point of one lying on the other (their coupling blocks are NaN). Test the results with <code class="docutils literal notranslate"><span class="pre">np.isnan</span></code>.</p></li>
+<li><p>A receiver on the <strong>line or plane of an element, outside it</strong>, is not an error (checked: finite values).</p></li>
+<li><p>NaN appears when the point lies <em>exactly</em> on the element. A point placed on an inclined element by floating-point arithmetic may lie a round-off away from its plane and get a finite one-sided value instead (checked: the vertex average of an inclined triangle).</p></li>
+<li><p><strong>Degenerate elements</strong>: triangles and rectangles with coincident or aligned vertices raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> when the operator is built (checked). In 2.0.0, a zero-length <code class="docutils literal notranslate"><span class="pre">2DS0</span></code> segment is <em>not</em> rejected (its rows and columns are NaN), and <code class="docutils literal notranslate"><span class="pre">3DR0</span></code> does not check that a quadrilateral is a rectangle (a trapezoid is accepted; checked). <code class="docutils literal notranslate"><span class="pre">bw.mesh.read</span></code> and <code class="docutils literal notranslate"><span class="pre">bw.mesh.from_meshio</span></code> check that quadrilaterals are rectangles, and <code class="docutils literal notranslate"><span class="pre">bw.mesh.mesh_report</span></code> reports sizes and aspect ratios.</p></li>
+<li><p><strong>Half space</strong>: points or vertices above the surface raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (above). A receiver on the surface on the trace of a facet that reaches it gets NaN.</p></li>
+<li><p>Other input errors (unknown kernel name, wrong array shapes or vector sizes) raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>; a method that needs the built H-matrix raises <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="install.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Installing bigwham4py and running the tutorials</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="getting-started/bigwham_first_steps_griffith.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">First steps with BigWham: the 2D Griffith crack</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#displacement-discontinuity-and-traction">Displacement discontinuity and traction</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#right-hand-side-of-a-crack-problem">Right-hand side of a crack problem</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#local-frames">Local frames</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#segments-2ds0-2ds1-s3ds0-axi3ds0">Segments: 2DS0, 2DS1, S3DS0, Axi3DS0</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#triangles-and-rectangles-3dt0-3dr0-and-their-half-space-versions">Triangles and rectangles: 3DT0, 3DR0 (and their half-space versions)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#half-space-hs-3dt0-hs-3dr0">Half space: HS-3DT0, HS-3DR0</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#layout-of-the-vectors">Layout of the vectors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#global-and-local-components">Global and local components</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-of-a-body">Boundary of a body</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kernel-names-and-types">Kernel names and types</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#properties-and-units">Properties and units</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometry-errors">Geometry errors</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brice Lecampion
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+© Copyright 2025.
+</p>   
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

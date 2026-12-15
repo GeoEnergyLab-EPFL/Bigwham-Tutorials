@@ -1,0 +1,1038 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Meshes: gmsh and bw.mesh &#8212; BigWham Tutorials</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'getting-started/meshing_with_gmsh';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes" href="../infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1.html" />
+    <link rel="prev" title="Elastic fields around a Griffith crack" href="displacements_stresses_griffith_crack_2DS0.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../frontmatter.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BigWham Tutorials</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../frontmatter.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before starting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installing bigwham4py and running the tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">Conventions of BigWham</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting with BigWham</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bigwham_first_steps_griffith.html">First steps with BigWham: the 2D Griffith crack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers_and_preconditioners.html">Solving the boundary element system: <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and preconditioners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crack_tips_and_sif.html">Crack tips: tip correction and stress intensity factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bematrix_toolbox.html">The BEMatrix object: kernels, frames, fields at points, saving and loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displacements_stresses_griffith_crack_2DS0.html">Elastic fields around a Griffith crack</a></li>
+
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Meshes: gmsh and <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1.html">Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_problem_convergence_2DS0.html">Griffith crack: convergence of the piece-wise constant element (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_non_uniform_mesh_S0_vs_S1.html">Uniform vs non-uniform mesh size for a simple straigth crack : S0 vs S1 elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/displacements_stresses_griffith_crack_2DS1.html">Elastic field around a Griffith crack - 2D Piece-wise linear element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_S3DS0.html">Blade-like crack of finite height: the simplified 3D kernel S3DS0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/finite_dislocation_2d.html">Elastic fields around a finite dislocation segment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Arc_crack_isotropic_tension.html">Arc crack under remote uniform isotropic tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_2DS0.html">2d Bilby-Cottrell-Swinden-Dugdale Cohesive Crack example</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_2DS1.html">2D BCSD Crack example (2DS1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_force_bc_2DS0.html">2d BCSD Crack inverse problem (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_force_bc_2DS1.html">2D BCSD Crack inverse problem example (2DS1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 3D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/displacements_stresses_penny_shaped_crack_tensile.html">Elastic field around a penny-shaped (radial) crack under uniform tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/penny_shaped_crack_tensile_R0.html">Penny-shaped crack under uniform tension - solution on a cartesian mesh made of square elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/blade_crack_tensile_T0.html">Blade (rectangular) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/triangular_dislocation_T0_fs_checks.html">Checks of different solutions for a triangular dislocation</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - axisymmetric</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/uniform_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/PtLoad_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under point load tension (at origin) - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/CentralRegionLoaded_tensile_penny_shaped_crack_axi.html">Penny-shaped crack tension over a finite region at its center - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/CentralRegionLoaded_unidirectional_shear_penny_shaped_crack_axi.html">Penny-shaped crack under unidirectional shear over a finite region at its center - axisymmetric shear crack problem</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Half space</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../half-space/half_space_deep_penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../half-space/half_penny_surface_crack.html">Half-penny-shaped surface crack in a half space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Bodies with a boundary - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../bounded-bodies/2d/uniaxial_pull_2d.html">Uniaxial pull of a rectangle</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../performance/bigwham_hmat_computational_scaling_griffith.html">Hierarchical matrix scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/penny_shaped_crack_threading_timing.html">Effect of the number of threads: penny-shaped crack</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/getting-started/meshing_with_gmsh.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Meshes: gmsh and bw.mesh</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2d-body-a-square-plate-with-a-circular-hole">A 2D body: a square plate with a circular hole</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-orientation-reports">What <code class="docutils literal notranslate"><span class="pre">orientation</span></code> reports</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-3d-crack-and-a-closed-surface">A 3D crack and a closed surface</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-report"><code class="docutils literal notranslate"><span class="pre">mesh_report</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-orientation-of-a-crack">The orientation of a crack</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-pressurised-penny-shaped-crack-on-the-gmsh-mesh">A pressurised penny-shaped crack on the gmsh mesh</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="meshes-gmsh-and-bw-mesh">
+<h1>Meshes: gmsh and <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code><a class="headerlink" href="#meshes-gmsh-and-bw-mesh" title="Link to this heading">#</a></h1>
+<p>BigWham takes a mesh as two NumPy arrays: the coordinates of the nodes <code class="docutils literal notranslate"><span class="pre">coor</span></code> (one row per node) and the connectivity <code class="docutils literal notranslate"><span class="pre">conn</span></code> (one row per element, the node indices of its vertices). Simple geometries (a straight crack, a rectangle) can be meshed by hand; anything else is better meshed with <a class="reference external" href="https://gmsh.info">gmsh</a>, whose Python API (<code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">gmsh</span></code>) builds the geometry, assigns names to its parts (physical groups) and generates the mesh.</p>
+<p>The module <code class="docutils literal notranslate"><span class="pre">bigwham4py.mesh</span></code> (here <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code>) does the rest:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bw.mesh.read(file)</span></code> reads a mesh file with <a class="reference external" href="https://github.com/nschloe/meshio">meshio</a> and returns one <code class="docutils literal notranslate"><span class="pre">(coor,</span> <span class="pre">conn)</span></code> pair per physical group, each with its own compact node numbering (segments for 2D, triangles or rectangles for 3D);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bw.mesh.orientation</span></code>, <code class="docutils literal notranslate"><span class="pre">orient</span></code> and <code class="docutils literal notranslate"><span class="pre">flip</span></code> check and fix the direction of the element normals;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bw.mesh.mesh_report</span></code> and <code class="docutils literal notranslate"><span class="pre">bw.mesh.distance_ratio</span></code> give the numbers to judge a mesh (element sizes, size ratio of neighbours, triangle aspect, free edges, distance between parts).</p></li>
+</ul>
+<p>The orientation matters because the normal of each element fixes the sign of everything else (BigWham 2.0 conventions, <code class="docutils literal notranslate"><span class="pre">docs/kernel_conventions.md</span></code> of BigWham):</p>
+<ul class="simple">
+<li><p>the normal of a segment from node A to node B is <span class="math notranslate nohighlight">\(\mathbf{n} = \mathbf{e}_3 \times \mathbf{s}\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{s} = (B-A)/|B-A|\)</span>: it points to the left of A → B;</p></li>
+<li><p>the normal of a triangle (or rectangle) <span class="math notranslate nohighlight">\(v_1, v_2, v_3\)</span> is along <span class="math notranslate nohighlight">\((\mathbf{v}_2-\mathbf{v}_1)\times(\mathbf{v}_3-\mathbf{v}_1)\)</span>: the vertices are counterclockwise seen from the side the normal points to;</p></li>
+<li><p>on the boundary of a body, the normal must point out of the body (the outer boundary of a 2D body is clockwise, a hole counterclockwise);</p></li>
+<li><p>on a crack, the normal points from the <span class="math notranslate nohighlight">\(-\)</span> face to the <span class="math notranslate nohighlight">\(+\)</span> face, and the displacement discontinuity is <span class="math notranslate nohighlight">\(\Delta\mathbf{u} = \mathbf{u}^+ - \mathbf{u}^-\)</span>. Either choice is valid: it is set by the node order of the mesh.</p></li>
+</ul>
+<p>We mesh a 2D plate with a hole, then a 3D penny-shaped crack next to a spherical cavity, check and fix their orientation, and close with a pressurised penny-shaped crack solved on the gmsh mesh and compared with Sneddon’s solution. The mesh files are written to a temporary directory.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gmsh</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">bigwham4py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">bw</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bwtutorials.solutions.penny_shaped_crack_uniform</span><span class="w"> </span><span class="kn">import</span> <span class="n">width</span>
+
+<span class="n">tmpdir</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span>  <span class="c1"># the .msh files of this notebook go there</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="a-2d-body-a-square-plate-with-a-circular-hole">
+<h2>A 2D body: a square plate with a circular hole<a class="headerlink" href="#a-2d-body-a-square-plate-with-a-circular-hole" title="Link to this heading">#</a></h2>
+<p>The plate is the square <span class="math notranslate nohighlight">\([-2,2]^2\)</span> with a hole of radius <span class="math notranslate nohighlight">\(0.5\)</span> at its centre. We use the OpenCASCADE kernel of gmsh (<code class="docutils literal notranslate"><span class="pre">gmsh.model.occ</span></code>): a rectangle minus a disk. A 2D BEM needs the boundary curves only, so we generate the 1D mesh (<code class="docutils literal notranslate"><span class="pre">generate(1)</span></code>), with an element size of 0.2 on the outer boundary and 0.05 on the hole. The two physical groups, <code class="docutils literal notranslate"><span class="pre">outer</span></code> and <code class="docutils literal notranslate"><span class="pre">hole</span></code>, become the parts of the mesh read by <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code>.</p>
+<p>A gmsh session starts with <code class="docutils literal notranslate"><span class="pre">gmsh.initialize()</span></code> and ends with <code class="docutils literal notranslate"><span class="pre">gmsh.finalize()</span></code>; the option <code class="docutils literal notranslate"><span class="pre">General.Terminal</span> <span class="pre">=</span> <span class="pre">0</span></code> keeps it quiet.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">R_hole</span><span class="p">,</span> <span class="n">L_half</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">2.0</span>
+<span class="n">h_outer</span><span class="p">,</span> <span class="n">h_hole</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.05</span>
+
+<span class="n">gmsh</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">option</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="s2">"General.Terminal"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>   <span class="c1"># no gmsh messages</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"plate_with_hole"</span><span class="p">)</span>
+<span class="n">occ</span> <span class="o">=</span> <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">occ</span>
+<span class="n">square</span> <span class="o">=</span> <span class="n">occ</span><span class="o">.</span><span class="n">addRectangle</span><span class="p">(</span><span class="o">-</span><span class="n">L_half</span><span class="p">,</span> <span class="o">-</span><span class="n">L_half</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">L_half</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">L_half</span><span class="p">)</span>
+<span class="n">disk</span> <span class="o">=</span> <span class="n">occ</span><span class="o">.</span><span class="n">addDisk</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">R_hole</span><span class="p">,</span> <span class="n">R_hole</span><span class="p">)</span>
+<span class="n">plate</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">occ</span><span class="o">.</span><span class="n">cut</span><span class="p">([(</span><span class="mi">2</span><span class="p">,</span> <span class="n">square</span><span class="p">)],</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span> <span class="n">disk</span><span class="p">)])</span>   <span class="c1"># the square minus the disk</span>
+<span class="n">occ</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span>
+
+<span class="c1"># curves of the boundary: the hole is the one inside the box |x|, |y| &lt; 0.6</span>
+<span class="n">box</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+<span class="n">hole_curves</span> <span class="o">=</span> <span class="p">[</span><span class="n">tag</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">getEntitiesInBoundingBox</span><span class="p">(</span><span class="o">*</span><span class="n">box</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)]</span>
+<span class="n">outer_curves</span> <span class="o">=</span> <span class="p">[</span><span class="n">tag</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">getBoundary</span><span class="p">(</span><span class="n">plate</span><span class="p">,</span> <span class="n">oriented</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">hole_curves</span><span class="p">]</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">addPhysicalGroup</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">outer_curves</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"outer"</span><span class="p">)</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">addPhysicalGroup</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">hole_curves</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"hole"</span><span class="p">)</span>
+
+<span class="c1"># element sizes prescribed at the geometric points (corners, point of the circle)</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">setSize</span><span class="p">(</span><span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">getEntities</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">h_outer</span><span class="p">)</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">setSize</span><span class="p">(</span><span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">getEntitiesInBoundingBox</span><span class="p">(</span><span class="o">*</span><span class="n">box</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">h_hole</span><span class="p">)</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># curves only</span>
+<span class="n">plate_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tmpdir</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"plate_with_hole.msh"</span><span class="p">)</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">plate_file</span><span class="p">)</span>        <span class="c1"># only the elements of the physical groups are written</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">finalize</span><span class="p">()</span>
+
+<span class="n">parts</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">plate_file</span><span class="p">)</span>   <span class="c1"># {group name: (coor, conn)}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span> <span class="ow">in</span> <span class="n">parts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: coor </span><span class="si">{</span><span class="n">coor</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, conn </span><span class="si">{</span><span class="n">conn</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>outer: coor (80, 2), conn (80, 2)
+hole: coor (63, 2), conn (63, 2)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The segments are 2D: <code class="docutils literal notranslate"><span class="pre">coor</span></code> has two columns (<code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code> checks that the <span class="math notranslate nohighlight">\(z\)</span> coordinate of the file is zero).</p>
+<section id="what-orientation-reports">
+<h3>What <code class="docutils literal notranslate"><span class="pre">orientation</span></code> reports<a class="headerlink" href="#what-orientation-reports" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">bw.mesh.orientation(coor,</span> <span class="pre">conn)</span></code> splits a mesh into connected components and tells, for each, whether it is closed (a loop in 2D, a closed surface in 3D), whether its elements are consistently oriented, whether the normals point out of the region the component encloses (<code class="docutils literal notranslate"><span class="pre">&quot;outward&quot;</span></code>) or into it (<code class="docutils literal notranslate"><span class="pre">&quot;inward&quot;</span></code>), and the enclosed area (2D) or volume (3D).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_orientation</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">comp</span> <span class="ow">in</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">orientation</span><span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">7s</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">comp</span><span class="p">[</span><span class="s1">'elements'</span><span class="p">])</span><span class="si">}</span><span class="s2"> elements, closed </span><span class="si">{</span><span class="n">comp</span><span class="p">[</span><span class="s1">'closed'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+              <span class="sa">f</span><span class="s2">"consistent </span><span class="si">{</span><span class="n">comp</span><span class="p">[</span><span class="s1">'consistent'</span><span class="p">]</span><span class="si">}</span><span class="s2">, normals </span><span class="si">{</span><span class="n">comp</span><span class="p">[</span><span class="s1">'normals'</span><span class="p">]</span><span class="si">}</span><span class="s2">, measure </span><span class="si">{</span><span class="n">comp</span><span class="p">[</span><span class="s1">'measure'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span> <span class="ow">in</span> <span class="n">parts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">show_orientation</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>outer  : 80 elements, closed True, consistent True, normals inward, measure 16.0
+hole   : 63 elements, closed True, consistent True, normals inward, measure 0.7840967919420562
+</pre></div>
+</div>
+</div>
+</div>
+<p>gmsh orders the boundary of a surface counterclockwise: both loops have their normals pointing into the region they enclose. For the hole this is what BigWham needs (the normal points out of the plate, into the hole); for the outer boundary it is not: its normals point into the plate. <code class="docutils literal notranslate"><span class="pre">bw.mesh.orient</span></code> makes each closed component consistent and outward or inward, as asked; it keeps the order of the elements.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">coor_out</span><span class="p">,</span> <span class="n">conn_out</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="s2">"outer"</span><span class="p">]</span>
+<span class="n">coor_hole</span><span class="p">,</span> <span class="n">conn_hole</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="s2">"hole"</span><span class="p">]</span>
+<span class="n">conn_out</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">orient</span><span class="p">(</span><span class="n">coor_out</span><span class="p">,</span> <span class="n">conn_out</span><span class="p">,</span> <span class="s2">"outward"</span><span class="p">)</span>    <span class="c1"># outer boundary: normals out of the plate</span>
+<span class="n">conn_hole</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">orient</span><span class="p">(</span><span class="n">coor_hole</span><span class="p">,</span> <span class="n">conn_hole</span><span class="p">,</span> <span class="s2">"inward"</span><span class="p">)</span>  <span class="c1"># hole: normals into the hole (out of the plate)</span>
+<span class="n">show_orientation</span><span class="p">(</span><span class="s2">"outer"</span><span class="p">,</span> <span class="n">coor_out</span><span class="p">,</span> <span class="n">conn_out</span><span class="p">)</span>
+<span class="n">show_orientation</span><span class="p">(</span><span class="s2">"hole"</span><span class="p">,</span> <span class="n">coor_hole</span><span class="p">,</span> <span class="n">conn_hole</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>outer  : 80 elements, closed True, consistent True, normals outward, measure 16.0
+hole   : 63 elements, closed True, consistent True, normals inward, measure 0.7840967919420562
+</pre></div>
+</div>
+</div>
+</div>
+<p>We check the result against the geometry. The area enclosed by the outer loop is that of the square, 16. The hole is meshed by a polygon inscribed in the circle: with <span class="math notranslate nohighlight">\(n\)</span> equal segments, its area is <span class="math notranslate nohighlight">\(\tfrac{n}{2}R^2\sin(2\pi/n)\)</span>, slightly less than <span class="math notranslate nohighlight">\(\pi R^2\)</span>. The normal of each segment of the hole must point to the centre, <span class="math notranslate nohighlight">\(\mathbf{n} = -\mathbf{x}_c/|\mathbf{x}_c|\)</span> at its midpoint <span class="math notranslate nohighlight">\(\mathbf{x}_c\)</span>; the normal of each segment of the outer boundary must point away from the plate. <code class="docutils literal notranslate"><span class="pre">bw.mesh.element_frames</span></code> returns the normals as BigWham computes them.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">area_out</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">orientation</span><span class="p">(</span><span class="n">coor_out</span><span class="p">,</span> <span class="n">conn_out</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"measure"</span><span class="p">]</span>
+<span class="n">area_hole</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">orientation</span><span class="p">(</span><span class="n">coor_hole</span><span class="p">,</span> <span class="n">conn_hole</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"measure"</span><span class="p">]</span>
+<span class="n">n_seg</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">conn_hole</span><span class="p">)</span>
+<span class="n">polygon</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">n_seg</span> <span class="o">*</span> <span class="n">R_hole</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">n_seg</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"outer loop: area </span><span class="si">{</span><span class="n">area_out</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2"> (square: </span><span class="si">{</span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">L_half</span><span class="o">**</span><span class="mi">2</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"hole: </span><span class="si">{</span><span class="n">n_seg</span><span class="si">}</span><span class="s2"> segments, area </span><span class="si">{</span><span class="n">area_hole</span><span class="si">:</span><span class="s2">.10f</span><span class="si">}</span><span class="s2">, inscribed regular polygon </span><span class="si">{</span><span class="n">polygon</span><span class="si">:</span><span class="s2">.10f</span><span class="si">}</span><span class="s2">, "</span>
+      <span class="sa">f</span><span class="s2">"circle </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">R_hole</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s2">.10f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">fr_hole</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">element_frames</span><span class="p">(</span><span class="n">coor_hole</span><span class="p">,</span> <span class="n">conn_hole</span><span class="p">)</span>
+<span class="n">to_centre</span> <span class="o">=</span> <span class="o">-</span><span class="n">fr_hole</span><span class="o">.</span><span class="n">centroids</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">fr_hole</span><span class="o">.</span><span class="n">centroids</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"hole: min of n . (towards the centre) ="</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ij,ij-&gt;i"</span><span class="p">,</span> <span class="n">fr_hole</span><span class="o">.</span><span class="n">normals</span><span class="p">,</span> <span class="n">to_centre</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+
+<span class="n">fr_out</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">element_frames</span><span class="p">(</span><span class="n">coor_out</span><span class="p">,</span> <span class="n">conn_out</span><span class="p">)</span>
+<span class="n">side</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">fr_out</span><span class="o">.</span><span class="n">centroids</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>            <span class="c1"># the side x = ±2 or y = ±2 of each segment</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">side</span><span class="p">))</span>
+<span class="n">outward</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">fr_out</span><span class="o">.</span><span class="n">centroids</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">side</span><span class="p">])</span> <span class="o">*</span> <span class="n">fr_out</span><span class="o">.</span><span class="n">normals</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">side</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"outer: min of n . (outward normal of the square) ="</span><span class="p">,</span> <span class="n">outward</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>outer loop: area 16.000000000000 (square: 16.0)
+hole: 63 segments, area 0.7840967919, inscribed regular polygon 0.7840967919, circle 0.7853981634
+hole: min of n . (towards the centre) = 0.9999999999999998
+outer: min of n . (outward normal of the square) = 1.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>The enclosed areas are exact to round-off (the gmsh nodes of the circle are equally spaced) and every normal points the right way.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">coor_out</span><span class="p">,</span> <span class="n">conn_out</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">),</span> <span class="p">(</span><span class="n">coor_hole</span><span class="p">,</span> <span class="n">conn_hole</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)]:</span>
+    <span class="n">fr</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">element_frames</span><span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">conn</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">coor</span><span class="p">[</span><span class="n">e</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coor</span><span class="p">[</span><span class="n">e</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">color</span> <span class="o">+</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">quiver</span><span class="p">(</span><span class="n">fr</span><span class="o">.</span><span class="n">centroids</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">fr</span><span class="o">.</span><span class="n">centroids</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">fr</span><span class="o">.</span><span class="n">normals</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">fr</span><span class="o">.</span><span class="n">normals</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span>
+              <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.004</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"normals after orient: out of the plate"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/0aeaaee4cad280cf7d71cf184e0cc2023eaebffb02e5e3135d8451b724c89274.png" src="../_images/0aeaaee4cad280cf7d71cf184e0cc2023eaebffb02e5e3135d8451b724c89274.png" />
+</div>
+</div>
+<p>A mesh assembled by hand, or from curves of different orientations, can mix the two directions. <code class="docutils literal notranslate"><span class="pre">orientation</span></code> then reports <code class="docutils literal notranslate"><span class="pre">consistent</span> <span class="pre">False</span></code> (and no direction), and <code class="docutils literal notranslate"><span class="pre">orient</span></code> repairs it. Here we reverse every fifth segment of the oriented outer boundary with <code class="docutils literal notranslate"><span class="pre">bw.mesh.flip</span></code> and let <code class="docutils literal notranslate"><span class="pre">orient</span></code> restore it:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mixed</span> <span class="o">=</span> <span class="n">conn_out</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">mixed</span><span class="p">[::</span><span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">flip</span><span class="p">(</span><span class="n">mixed</span><span class="p">[::</span><span class="mi">5</span><span class="p">])</span>
+<span class="n">show_orientation</span><span class="p">(</span><span class="s2">"mixed"</span><span class="p">,</span> <span class="n">coor_out</span><span class="p">,</span> <span class="n">mixed</span><span class="p">)</span>
+<span class="n">repaired</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">orient</span><span class="p">(</span><span class="n">coor_out</span><span class="p">,</span> <span class="n">mixed</span><span class="p">,</span> <span class="s2">"outward"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"orient restores the outer boundary:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">repaired</span><span class="p">,</span> <span class="n">conn_out</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>mixed  : 80 elements, closed True, consistent False, normals None, measure None
+orient restores the outer boundary: True
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ElasticSystem</span></code> (the layer of <code class="docutils literal notranslate"><span class="pre">bigwham4py</span></code> for bodies with a boundary) refuses a boundary that is not made of closed, consistently oriented loops, and decides from the orientation whether the body is bounded (some loop with outward normals) or the infinite region outside cavities: orient the boundary before building it.</p>
+</section>
+</section>
+<section id="a-3d-crack-and-a-closed-surface">
+<h2>A 3D crack and a closed surface<a class="headerlink" href="#a-3d-crack-and-a-closed-surface" title="Link to this heading">#</a></h2>
+<p>We now mesh, in one gmsh model, a penny-shaped crack of radius <span class="math notranslate nohighlight">\(a=1\)</span> in the plane <span class="math notranslate nohighlight">\(z=0\)</span> (physical group <code class="docutils literal notranslate"><span class="pre">crack</span></code>) and a spherical cavity of radius 0.5 centred at <span class="math notranslate nohighlight">\((0, 0, 2)\)</span> (group <code class="docutils literal notranslate"><span class="pre">cavity</span></code>, the surface of a ball). The crack is refined towards its front with two mesh size fields: a <code class="docutils literal notranslate"><span class="pre">Distance</span></code> field (distance to the circle of the front) and a <code class="docutils literal notranslate"><span class="pre">Threshold</span></code> field, the size growing linearly from <code class="docutils literal notranslate"><span class="pre">h_front</span></code> on the front to <code class="docutils literal notranslate"><span class="pre">h_center</span></code> at a distance of <span class="math notranslate nohighlight">\(0.5a\)</span> and beyond. The cavity gets the size <code class="docutils literal notranslate"><span class="pre">h_center</span></code>. With a background size field, the sizes of the points and of the curvature are switched off; we use the frontal-Delaunay algorithm (<code class="docutils literal notranslate"><span class="pre">Mesh.Algorithm</span> <span class="pre">=</span> <span class="pre">6</span></code>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">h_front</span><span class="p">,</span> <span class="n">h_center</span> <span class="o">=</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.1</span>
+
+<span class="n">gmsh</span><span class="o">.</span><span class="n">initialize</span><span class="p">()</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">option</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="s2">"General.Terminal"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"penny_and_cavity"</span><span class="p">)</span>
+<span class="n">occ</span> <span class="o">=</span> <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">occ</span>
+<span class="n">crack</span> <span class="o">=</span> <span class="n">occ</span><span class="o">.</span><span class="n">addDisk</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>            <span class="c1"># disk in the plane z = 0</span>
+<span class="n">ball</span> <span class="o">=</span> <span class="n">occ</span><span class="o">.</span><span class="n">addSphere</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="n">occ</span><span class="o">.</span><span class="n">synchronize</span><span class="p">()</span>
+<span class="n">front</span> <span class="o">=</span> <span class="p">[</span><span class="n">tag</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">getBoundary</span><span class="p">([(</span><span class="mi">2</span><span class="p">,</span> <span class="n">crack</span><span class="p">)],</span> <span class="n">oriented</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+<span class="n">sphere</span> <span class="o">=</span> <span class="p">[</span><span class="n">tag</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">getBoundary</span><span class="p">([(</span><span class="mi">3</span><span class="p">,</span> <span class="n">ball</span><span class="p">)],</span> <span class="n">oriented</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">addPhysicalGroup</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="p">[</span><span class="n">crack</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"crack"</span><span class="p">)</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">addPhysicalGroup</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">sphere</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"cavity"</span><span class="p">)</span>
+
+<span class="n">field</span> <span class="o">=</span> <span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">field</span>
+<span class="n">dist</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Distance"</span><span class="p">)</span>
+<span class="n">field</span><span class="o">.</span><span class="n">setNumbers</span><span class="p">(</span><span class="n">dist</span><span class="p">,</span> <span class="s2">"CurvesList"</span><span class="p">,</span> <span class="n">front</span><span class="p">)</span>
+<span class="n">field</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="n">dist</span><span class="p">,</span> <span class="s2">"Sampling"</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">size</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"Threshold"</span><span class="p">)</span>
+<span class="n">field</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="s2">"InField"</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span>
+<span class="n">field</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="s2">"SizeMin"</span><span class="p">,</span> <span class="n">h_front</span><span class="p">)</span>
+<span class="n">field</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="s2">"SizeMax"</span><span class="p">,</span> <span class="n">h_center</span><span class="p">)</span>
+<span class="n">field</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="s2">"DistMin"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+<span class="n">field</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="s2">"DistMax"</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">a</span><span class="p">)</span>
+<span class="n">field</span><span class="o">.</span><span class="n">setAsBackgroundMesh</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">option</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Mesh.MeshSizeExtendFromBoundary"</span><span class="p">,</span> <span class="s2">"Mesh.MeshSizeFromPoints"</span><span class="p">,</span> <span class="s2">"Mesh.MeshSizeFromCurvature"</span><span class="p">):</span>
+    <span class="n">gmsh</span><span class="o">.</span><span class="n">option</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="n">option</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">option</span><span class="o">.</span><span class="n">setNumber</span><span class="p">(</span><span class="s2">"Mesh.Algorithm"</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>   <span class="c1"># surfaces</span>
+<span class="n">penny_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tmpdir</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"penny_and_cavity.msh"</span><span class="p">)</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">penny_file</span><span class="p">)</span>
+<span class="n">gmsh</span><span class="o">.</span><span class="n">finalize</span><span class="p">()</span>
+
+<span class="n">parts3d</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">penny_file</span><span class="p">)</span>
+<span class="n">coor_c</span><span class="p">,</span> <span class="n">conn_c</span> <span class="o">=</span> <span class="n">parts3d</span><span class="p">[</span><span class="s2">"crack"</span><span class="p">]</span>
+<span class="n">coor_s</span><span class="p">,</span> <span class="n">conn_s</span> <span class="o">=</span> <span class="n">parts3d</span><span class="p">[</span><span class="s2">"cavity"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"crack:"</span><span class="p">,</span> <span class="n">conn_c</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">" cavity:"</span><span class="p">,</span> <span class="n">conn_s</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>crack: (2393, 3)  cavity: (778, 3)
+</pre></div>
+</div>
+</div>
+</div>
+<section id="mesh-report">
+<h3><code class="docutils literal notranslate"><span class="pre">mesh_report</span></code><a class="headerlink" href="#mesh-report" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">bw.mesh.mesh_report</span></code> gives the element sizes (the longest edge of each triangle), the largest size ratio of two elements sharing a node, the largest triangle aspect ratio (1 for an equilateral triangle) and the number of free edges (edges used by one triangle only), with the orientation of each component.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span> <span class="ow">in</span> <span class="n">parts3d</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">rep</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">mesh_report</span><span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">rep</span><span class="p">[</span><span class="s1">'n_elements'</span><span class="p">]</span><span class="si">}</span><span class="s2"> triangles, </span><span class="si">{</span><span class="n">rep</span><span class="p">[</span><span class="s1">'n_nodes'</span><span class="p">]</span><span class="si">}</span><span class="s2"> nodes, "</span>
+          <span class="sa">f</span><span class="s2">"h in [</span><span class="si">{</span><span class="n">rep</span><span class="p">[</span><span class="s1">'h_min'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">rep</span><span class="p">[</span><span class="s1">'h_max'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">] (mean </span><span class="si">{</span><span class="n">rep</span><span class="p">[</span><span class="s1">'h_mean'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">), "</span>
+          <span class="sa">f</span><span class="s2">"neighbour size ratio &lt;= </span><span class="si">{</span><span class="n">rep</span><span class="p">[</span><span class="s1">'size_ratio_max'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, aspect &lt;= </span><span class="si">{</span><span class="n">rep</span><span class="p">[</span><span class="s1">'aspect_max'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"free edges </span><span class="si">{</span><span class="n">rep</span><span class="p">[</span><span class="s1">'free_edges'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">show_orientation</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>crack: 2393 triangles, 1299 nodes, h in [0.026, 0.116] (mean 0.055), neighbour size ratio &lt;= 1.70, aspect &lt;= 1.68, free edges 203
+crack  : 2393 elements, closed False, consistent False, normals None, measure None
+cavity: 778 triangles, 391 nodes, h in [0.085, 0.134] (mean 0.102), neighbour size ratio &lt;= 1.48, aspect &lt;= 2.30, free edges 0
+cavity : 778 elements, closed True, consistent True, normals outward, measure 0.5160793431463998
+</pre></div>
+</div>
+</div>
+</div>
+<p>The free edges of the crack are its front: we check that their nodes lie on the circle <span class="math notranslate nohighlight">\(r=a\)</span>. The cavity has none: it is a closed surface, consistently oriented, with normals pointing out of the ball. Its enclosed volume is that of a polyhedron inscribed in the sphere, a little smaller than <span class="math notranslate nohighlight">\(\tfrac{4}{3}\pi (0.5)^3\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">conn_c</span><span class="p">[:,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span> <span class="n">conn_c</span><span class="p">[:,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]],</span> <span class="n">conn_c</span><span class="p">[:,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]]),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">unique_edges</span><span class="p">,</span> <span class="n">count</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">front_nodes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">unique_edges</span><span class="p">[</span><span class="n">count</span> <span class="o">==</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">r_front</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">coor_c</span><span class="p">[</span><span class="n">front_nodes</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"crack: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2"> free edges, their nodes at r in [</span><span class="si">{</span><span class="n">r_front</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">r_front</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+
+<span class="n">vol</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">orientation</span><span class="p">(</span><span class="n">coor_s</span><span class="p">,</span> <span class="n">conn_s</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"measure"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cavity: enclosed volume </span><span class="si">{</span><span class="n">vol</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">, sphere </span><span class="si">{</span><span class="mi">4</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.5</span><span class="o">**</span><span class="mi">3</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> "</span>
+      <span class="sa">f</span><span class="s2">"(relative difference </span><span class="si">{</span><span class="n">vol</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">4</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.5</span><span class="o">**</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>crack: 203 free edges, their nodes at r in [1.000000000000, 1.000000000000]
+cavity: enclosed volume 0.51608, sphere 0.52360 (relative difference -1.44%)
+</pre></div>
+</div>
+</div>
+</div>
+<p>For a cavity, the normal must point out of the body, i.e. into the ball: <code class="docutils literal notranslate"><span class="pre">orient(...,</span> <span class="pre">&quot;inward&quot;)</span></code>. We check that every normal now points towards the centre of the sphere (the facets are flat, so <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> makes a small angle with the radius).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">conn_s</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">orient</span><span class="p">(</span><span class="n">coor_s</span><span class="p">,</span> <span class="n">conn_s</span><span class="p">,</span> <span class="s2">"inward"</span><span class="p">)</span>
+<span class="n">show_orientation</span><span class="p">(</span><span class="s2">"cavity"</span><span class="p">,</span> <span class="n">coor_s</span><span class="p">,</span> <span class="n">conn_s</span><span class="p">)</span>
+<span class="n">fr_s</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">element_frames</span><span class="p">(</span><span class="n">coor_s</span><span class="p">,</span> <span class="n">conn_s</span><span class="p">)</span>
+<span class="n">towards</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span> <span class="o">-</span> <span class="n">fr_s</span><span class="o">.</span><span class="n">centroids</span>
+<span class="n">towards</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">towards</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cavity: min of n . (towards the centre) ="</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ij,ij-&gt;i"</span><span class="p">,</span> <span class="n">fr_s</span><span class="o">.</span><span class="n">normals</span><span class="p">,</span> <span class="n">towards</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cavity : 778 elements, closed True, consistent True, normals inward, measure 0.5160793431463998
+cavity: min of n . (towards the centre) = 0.9971347202133372
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">bw.mesh.distance_ratio</span></code> estimates the smallest distance between two parts over the size of the elements concerned. Below about 4, the interaction of two parts (a crack and a boundary, two cracks) is not resolved by piece-wise constant elements; below 1 the results are meaningless.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"distance ratio crack - cavity: </span><span class="si">{</span><span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">distance_ratio</span><span class="p">(</span><span class="n">parts3d</span><span class="p">[</span><span class="s1">'crack'</span><span class="p">],</span><span class="w"> </span><span class="p">(</span><span class="n">coor_s</span><span class="p">,</span><span class="w"> </span><span class="n">conn_s</span><span class="p">))</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>distance ratio crack - cavity: 12.4
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="the-orientation-of-a-crack">
+<h2>The orientation of a crack<a class="headerlink" href="#the-orientation-of-a-crack" title="Link to this heading">#</a></h2>
+<p>For an open surface, <code class="docutils literal notranslate"><span class="pre">orientation</span></code> reports <code class="docutils literal notranslate"><span class="pre">closed</span> <span class="pre">False</span></code> and no direction: a crack encloses nothing, and both orientations are valid. (It also reports <code class="docutils literal notranslate"><span class="pre">consistent</span> <span class="pre">False</span></code>: <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code> checks the consistency of closed components only.) The normals of a crack are checked directly, from <code class="docutils literal notranslate"><span class="pre">element_frames</span></code> or, once the matrix is built, from <code class="docutils literal notranslate"><span class="pre">BEMatrix.get_element_normals</span></code>. The OpenCASCADE disk of gmsh has its normal along <span class="math notranslate nohighlight">\(+\mathbf{e}_3\)</span>, and so have all the triangles:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">show_orientation</span><span class="p">(</span><span class="s2">"crack"</span><span class="p">,</span> <span class="n">coor_c</span><span class="p">,</span> <span class="n">conn_c</span><span class="p">)</span>
+<span class="n">n_c</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">element_frames</span><span class="p">(</span><span class="n">coor_c</span><span class="p">,</span> <span class="n">conn_c</span><span class="p">)</span><span class="o">.</span><span class="n">normals</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"crack: n . e_3 in ["</span><span class="p">,</span> <span class="n">n_c</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">","</span><span class="p">,</span> <span class="n">n_c</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="s2">"]"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>crack  : 2393 elements, closed False, consistent False, normals None, measure None
+crack: n . e_3 in [ 1.0 , 1.0 ]
+</pre></div>
+</div>
+</div>
+</div>
+<p>What changes if the normals are <span class="math notranslate nohighlight">\(-\mathbf{e}_3\)</span> (as with a gmsh surface built from clockwise curve loops)? We solve the crack under a uniform internal pressure <span class="math notranslate nohighlight">\(p\)</span>, <span class="math notranslate nohighlight">\(\mathbb{E}_H\cdot\Delta\mathbf{u} = -(0, 0, p)\)</span> in the local components <span class="math notranslate nohighlight">\((s_1, s_2, n)\)</span> of each element, on the mesh and on the same mesh with every element reversed by <code class="docutils literal notranslate"><span class="pre">flip</span></code>. We compare the normal displacement discontinuity in local components, its <span class="math notranslate nohighlight">\(z\)</span> component in global axes (from <code class="docutils literal notranslate"><span class="pre">convert_to_global</span></code>), and the displacement at two points above and below the crack.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">1.0</span>
+<span class="n">E</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">G</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nu</span><span class="p">)</span>
+<span class="n">obs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4</span><span class="p">]])</span>
+
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">conn</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"normals +e3"</span><span class="p">,</span> <span class="n">conn_c</span><span class="p">),</span> <span class="p">(</span><span class="s2">"normals -e3 (flipped)"</span><span class="p">,</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">flip</span><span class="p">(</span><span class="n">conn_c</span><span class="p">))]:</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">BEMatrix</span><span class="p">(</span><span class="s2">"3DT0-H"</span><span class="p">,</span> <span class="n">coor_c</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">]),</span> <span class="n">max_leaf_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">eta</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>
+                    <span class="n">eps_aca</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">t</span><span class="p">[</span><span class="mi">2</span><span class="p">::</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">p</span>                               <span class="c1"># H.DD = -(tau_1, tau_2, p): local components</span>
+    <span class="n">dd</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>
+    <span class="n">dd_global</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">convert_to_global</span><span class="p">(</span><span class="n">dd</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: GMRES </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">iterations</span><span class="si">}</span><span class="s2"> it., local normal DD at the centre "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dd</span><span class="p">[</span><span class="mi">2</span><span class="p">::</span><span class="mi">3</span><span class="p">][</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">getCollocationPoints</span><span class="p">(),</span><span class="w"> </span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))]</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"global DD_z: mean </span><span class="si">{</span><span class="n">dd_global</span><span class="p">[</span><span class="mi">2</span><span class="p">::</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"    u at the two points:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">compute_displacements</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span> <span class="n">dd</span><span class="p">),</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>normals +e3: GMRES 10 it., local normal DD at the centre +0.9724, global DD_z: mean +0.4864
+    u at the two points: [[0.013847, 0.009254, 0.303571], [0.002611, 1.1e-05, -0.364073]]
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>normals -e3 (flipped): GMRES 10 it., local normal DD at the centre +0.9724, global DD_z: mean -0.4864
+    u at the two points: [[0.013847, 0.009254, 0.303571], [0.002611, 1.1e-05, -0.364073]]
+</pre></div>
+</div>
+</div>
+</div>
+<p>The physical solution is the same: the local opening is positive in both cases and the displacements around the crack are identical. What changes is which face is <span class="math notranslate nohighlight">\(+\)</span>: with the normals along <span class="math notranslate nohighlight">\(-\mathbf{e}_3\)</span>, <span class="math notranslate nohighlight">\(\Delta\mathbf{u} = \mathbf{u}(z=0^-) - \mathbf{u}(z=0^+)\)</span>, and the <span class="math notranslate nohighlight">\(z\)</span> component of the displacement discontinuity in global axes, the quantity plotted as “width” in several tutorials (<code class="docutils literal notranslate"><span class="pre">d_global[2::3]</span></code>), is negative. The orientation also matters as soon as data are given in global axes: a remote stress <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}^\infty\)</span> gives the traction <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}^\infty\cdot\mathbf{n}\)</span>, a shear load or a prescribed slip must be expressed in the frame <span class="math notranslate nohighlight">\((\mathbf{s}_1, \mathbf{s}_2, \mathbf{n})\)</span> of each element. The fix is <code class="docutils literal notranslate"><span class="pre">bw.mesh.flip(conn)</span></code>, which reverses the normals and keeps the first vertex of each element. (On a body boundary, a wrong orientation is not a matter of convention: it puts the body on the wrong side.)</p>
+</section>
+<section id="a-pressurised-penny-shaped-crack-on-the-gmsh-mesh">
+<h2>A pressurised penny-shaped crack on the gmsh mesh<a class="headerlink" href="#a-pressurised-penny-shaped-crack-on-the-gmsh-mesh" title="Link to this heading">#</a></h2>
+<p>We compare the opening of the crack under a uniform pressure <span class="math notranslate nohighlight">\(p\)</span> with Sneddon’s solution <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../references.html#id6" title="I. N. Sneddon. The distribution of stress in the neighbourhood of a crack in an elastic solid. Proceedings of the Royal Society of London A, 187(1009):229–260, 1946. doi:10.1098/rspa.1946.0077.">Sneddon, 1946</a>]</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+w(r) = \frac{8 (1-\nu^2)\, p}{\pi E}\sqrt{a^2-r^2} = \frac{4(1-\nu)\, p}{\pi G}\sqrt{a^2-r^2},
+\]</div>
+<p>at the collocation points (the area centroids of the triangles). On a graded mesh, a plain <span class="math notranslate nohighlight">\(L_2\)</span> norm over the collocation points gives the many small elements of the front a large weight; we measure the error with the norm weighted by the element areas <span class="math notranslate nohighlight">\(A_e\)</span>, <span class="math notranslate nohighlight">\(\|e\| = \big(\sum_e A_e (w_e - w(r_e))^2 / \sum_e A_e\, w(r_e)^2\big)^{1/2}\)</span>, and give the error at the centre.</p>
+<p>For comparison, we solve the same problem on two uniform meshes of the disk, made with <code class="docutils literal notranslate"><span class="pre">penny_mesh</span></code> of <code class="docutils literal notranslate"><span class="pre">bwtutorials.meshes</span></code> (the gmsh mesher of the 3D tutorials: four quarter disks, element size given at the centre and on the front, normals <span class="math notranslate nohighlight">\(+\mathbf{e}_3\)</span>): one with about the same number of elements as the graded mesh (<span class="math notranslate nohighlight">\(h=0.06\)</span>), one with the size of the graded mesh at the centre (<span class="math notranslate nohighlight">\(h=0.1\)</span>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">bwtutorials.meshes</span><span class="w"> </span><span class="kn">import</span> <span class="n">penny_mesh</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">solve_penny</span><span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">):</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">BEMatrix</span><span class="p">(</span><span class="s2">"3DT0-H"</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">]),</span> <span class="n">max_leaf_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">eta</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>
+                    <span class="n">eps_aca</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">t</span><span class="p">[</span><span class="mi">2</span><span class="p">::</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">p</span>
+    <span class="n">dd</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">getCollocationPoints</span><span class="p">()[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">w_num</span><span class="p">,</span> <span class="n">w_ref</span> <span class="o">=</span> <span class="n">dd</span><span class="p">[</span><span class="mi">2</span><span class="p">::</span><span class="mi">3</span><span class="p">],</span> <span class="n">width</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="n">a</span><span class="p">,</span> <span class="n">sig</span><span class="o">=</span><span class="n">p</span><span class="p">,</span> <span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="n">nu</span><span class="p">)</span>
+    <span class="n">area</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">element_frames</span><span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span><span class="o">.</span><span class="n">sizes</span>
+    <span class="n">err</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">area</span> <span class="o">*</span> <span class="p">(</span><span class="n">w_num</span> <span class="o">-</span> <span class="n">w_ref</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">area</span> <span class="o">*</span> <span class="n">w_ref</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">r</span><span class="p">,</span> <span class="n">w_num</span><span class="p">,</span> <span class="n">err</span><span class="p">,</span> <span class="n">w_num</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">/</span> <span class="n">w_ref</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">iterations</span>
+
+<span class="n">meshes</span> <span class="o">=</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"graded (gmsh fields, h = </span><span class="si">{</span><span class="n">h_front</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">h_center</span><span class="si">}</span><span class="s2">)"</span><span class="p">:</span> <span class="p">(</span><span class="n">coor_c</span><span class="p">,</span> <span class="n">conn_c</span><span class="p">),</span>
+          <span class="s2">"uniform (penny_mesh, h = 0.06)"</span><span class="p">:</span> <span class="n">penny_mesh</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">),</span>
+          <span class="s2">"uniform (penny_mesh, h = 0.1)"</span><span class="p">:</span> <span class="n">penny_mesh</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)}</span>
+<span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span> <span class="ow">in</span> <span class="n">meshes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">results</span><span class="p">[</span><span class="n">label</span><span class="p">]</span> <span class="o">=</span> <span class="n">solve_penny</span><span class="p">(</span><span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">)</span>
+    <span class="n">r</span><span class="p">,</span> <span class="n">w_num</span><span class="p">,</span> <span class="n">err</span><span class="p">,</span> <span class="n">err_c</span><span class="p">,</span> <span class="n">its</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="n">label</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">conn</span><span class="p">)</span><span class="si">}</span><span class="s2"> triangles, GMRES </span><span class="si">{</span><span class="n">its</span><span class="si">}</span><span class="s2"> it., "</span>
+          <span class="sa">f</span><span class="s2">"relative error (area-weighted L2) </span><span class="si">{</span><span class="n">err</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">, at the centre </span><span class="si">{</span><span class="n">err_c</span><span class="si">:</span><span class="s2">+.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>graded (gmsh fields, h = 0.03 to 0.1): 2393 triangles, GMRES 10 it., relative error (area-weighted L2) 4.03%, at the centre +1.84%
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>uniform (penny_mesh, h = 0.06): 2404 triangles, GMRES 10 it., relative error (area-weighted L2) 2.73%, at the centre +0.88%
+uniform (penny_mesh, h = 0.1): 832 triangles, GMRES 8 it., relative error (area-weighted L2) 4.44%, at the centre +1.50%
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">w_num</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span><span class="p">)),</span> <span class="n">mark</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="p">[</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="s2">"+"</span><span class="p">]):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">w_num</span><span class="p">,</span> <span class="n">mark</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+<span class="n">rr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rr</span><span class="p">,</span> <span class="n">width</span><span class="p">(</span><span class="n">rr</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="n">a</span><span class="p">,</span> <span class="n">sig</span><span class="o">=</span><span class="n">p</span><span class="p">,</span> <span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="n">nu</span><span class="p">),</span> <span class="s2">"k-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Sneddon"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"$r/a$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"opening $w\, G/p$"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/c424d41413b6aa777f53f1ad95074d3245f8a9f3f66044727be4b2d9dda77f10.png" src="../_images/c424d41413b6aa777f53f1ad95074d3245f8a9f3f66044727be4b2d9dda77f10.png" />
+</div>
+</div>
+<p>On the gmsh mesh refined towards the front (2393 triangles), the relative error of the opening is 4.0 % (area-weighted <span class="math notranslate nohighlight">\(L_2\)</span>), the numerical opening being 1.8 % too large at the centre. The uniform mesh with the same number of elements (<span class="math notranslate nohighlight">\(h=0.06\)</span>, 2404 triangles) does better, 2.7 % and 0.9 %, and the uniform mesh with the size of the graded mesh at its centre (<span class="math notranslate nohighlight">\(h=0.1\)</span>, 832 triangles) does almost as well as the graded mesh, 4.4 % and 1.5 %, with three times fewer elements. For this problem and these sizes, the error on the opening of the whole crack is set by the largest elements, not by those at the front: with piece-wise constant elements, refining towards the front alone does not pay for the opening. It pays when the quantity of interest is local to the front, such as the stress intensity factor (see the tip correction of <code class="docutils literal notranslate"><span class="pre">bw.fracture</span></code>). All three errors are discretisation errors, consistent with the other penny-shaped crack tutorials (3.2 % with 7652 triangles of sizes 0.1 to 0.02 in the point <span class="math notranslate nohighlight">\(L_2\)</span> norm).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tmpdir</span><span class="o">.</span><span class="n">cleanup</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./getting-started"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="displacements_stresses_griffith_crack_2DS0.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Elastic fields around a Griffith crack</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-2d-body-a-square-plate-with-a-circular-hole">A 2D body: a square plate with a circular hole</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-orientation-reports">What <code class="docutils literal notranslate"><span class="pre">orientation</span></code> reports</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-3d-crack-and-a-closed-surface">A 3D crack and a closed surface</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-report"><code class="docutils literal notranslate"><span class="pre">mesh_report</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-orientation-of-a-crack">The orientation of a crack</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-pressurised-penny-shaped-crack-on-the-gmsh-mesh">A pressurised penny-shaped crack on the gmsh mesh</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brice Lecampion
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+© Copyright 2025.
+</p>   
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

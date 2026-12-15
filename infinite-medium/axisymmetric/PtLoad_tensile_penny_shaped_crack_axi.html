@@ -1,0 +1,891 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Penny-shaped crack under point load tension (at origin) - axisymmetric mode I crack problem &#8212; BigWham Tutorials</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'infinite-medium/axisymmetric/PtLoad_tensile_penny_shaped_crack_axi';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Penny-shaped crack tension over a finite region at its center - axisymmetric mode I crack problem" href="CentralRegionLoaded_tensile_penny_shaped_crack_axi.html" />
+    <link rel="prev" title="Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem" href="uniform_tensile_penny_shaped_crack_axi.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../frontmatter.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BigWham Tutorials</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../frontmatter.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before starting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installing bigwham4py and running the tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conventions.html">Conventions of BigWham</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting with BigWham</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/bigwham_first_steps_griffith.html">First steps with BigWham: the 2D Griffith crack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/solvers_and_preconditioners.html">Solving the boundary element system: <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and preconditioners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/crack_tips_and_sif.html">Crack tips: tip correction and stress intensity factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/bematrix_toolbox.html">The BEMatrix object: kernels, frames, fields at points, saving and loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/displacements_stresses_griffith_crack_2DS0.html">Elastic fields around a Griffith crack</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/meshing_with_gmsh.html">Meshes: gmsh and <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../2d/griffith_crack_problem_convergence_S0_vs_S1.html">Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/griffith_crack_problem_convergence_2DS0.html">Griffith crack: convergence of the piece-wise constant element (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/griffith_crack_non_uniform_mesh_S0_vs_S1.html">Uniform vs non-uniform mesh size for a simple straigth crack : S0 vs S1 elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../2d/displacements_stresses_griffith_crack_2DS1.html">Elastic field around a Griffith crack - 2D Piece-wise linear element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/griffith_crack_S3DS0.html">Blade-like crack of finite height: the simplified 3D kernel S3DS0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/finite_dislocation_2d.html">Elastic fields around a finite dislocation segment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/Arc_crack_isotropic_tension.html">Arc crack under remote uniform isotropic tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/Dugdale_crack_2DS0.html">2d Bilby-Cottrell-Swinden-Dugdale Cohesive Crack example</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../2d/Dugdale_crack_2DS1.html">2D BCSD Crack example (2DS1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/Dugdale_crack_force_bc_2DS0.html">2d BCSD Crack inverse problem (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/Dugdale_crack_force_bc_2DS1.html">2D BCSD Crack inverse problem example (2DS1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 3D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../3d/penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3d/displacements_stresses_penny_shaped_crack_tensile.html">Elastic field around a penny-shaped (radial) crack under uniform tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3d/penny_shaped_crack_tensile_R0.html">Penny-shaped crack under uniform tension - solution on a cartesian mesh made of square elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../3d/blade_crack_tensile_T0.html">Blade (rectangular) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../3d/triangular_dislocation_T0_fs_checks.html">Checks of different solutions for a triangular dislocation</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - axisymmetric</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="uniform_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Penny-shaped crack under point load tension (at origin) - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CentralRegionLoaded_tensile_penny_shaped_crack_axi.html">Penny-shaped crack tension over a finite region at its center - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CentralRegionLoaded_unidirectional_shear_penny_shaped_crack_axi.html">Penny-shaped crack under unidirectional shear over a finite region at its center - axisymmetric shear crack problem</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Half space</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../half-space/half_space_deep_penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../half-space/half_penny_surface_crack.html">Half-penny-shaped surface crack in a half space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Bodies with a boundary - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../bounded-bodies/2d/uniaxial_pull_2d.html">Uniaxial pull of a rectangle</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/bigwham_hmat_computational_scaling_griffith.html">Hierarchical matrix scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/penny_shaped_crack_threading_timing.html">Effect of the number of threads: penny-shaped crack</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/infinite-medium/axisymmetric/PtLoad_tensile_penny_shaped_crack_axi.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Penny-shaped crack under point load tension (at origin) - axisymmetric mode I crack problem</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-closed-form-solutions">Two closed-form solutions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-model">Numerical model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-convergence">Mesh convergence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-on-a-single-ring">Load on a single ring</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#point-load-limit">Point-load limit</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="penny-shaped-crack-under-point-load-tension-at-origin-axisymmetric-mode-i-crack-problem">
+<h1>Penny-shaped crack under point load tension (at origin) - axisymmetric mode I crack problem<a class="headerlink" href="#penny-shaped-crack-under-point-load-tension-at-origin-axisymmetric-mode-i-crack-problem" title="Link to this heading">#</a></h1>
+<p>Axisymmetric problem
+Straight penny-shaped fracture of radius <span class="math notranslate nohighlight">\(R\)</span> in an infinite isotropic elastic medium under a point load <span class="math notranslate nohighlight">\(P\)</span> (opening the crack) at its center <span class="math notranslate nohighlight">\(r=0\)</span>.</p>
+<p>Note - the axisymmetric kernel <code class="docutils literal notranslate"><span class="pre">Axi3DS0-H</span></code> (formerly <code class="docutils literal notranslate"><span class="pre">Axi3DP0-H</span></code>) assumes a zero Poisson’s ratio, as it is coded up also for circular shear ruptures with a unique slip direction (Salamon &amp; Dundurs, 1971, 1977).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># imports etc.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">bigwham4py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">bw</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bigwham4py</span><span class="w"> </span><span class="kn">import</span> <span class="n">BEMatrix</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">bwtutorials.solutions.penny_shaped_crack_non_uniform</span><span class="w"> </span><span class="kn">import</span> <span class="n">width_ptload</span><span class="p">,</span> <span class="n">width_finite_region</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We set the elastic properties of the medium. Note that bigwham’s input are the Young’s modulus <span class="math notranslate nohighlight">\(E\)</span> and Poisson’s ratio <span class="math notranslate nohighlight">\(\nu\)</span>. We use a unit crack radius <span class="math notranslate nohighlight">\(R=1\)</span> and a unit load <span class="math notranslate nohighlight">\(P=1\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">nu</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="n">E</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">G</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nu</span><span class="p">)</span>
+<span class="n">R</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">P</span> <span class="o">=</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="two-closed-form-solutions">
+<h2>Two closed-form solutions<a class="headerlink" href="#two-closed-form-solutions" title="Link to this heading">#</a></h2>
+<p>For an axisymmetric pressure on the faces of a penny-shaped crack, the opening follows from Sneddon’s integral solution <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../references.html#id6" title="I. N. Sneddon. The distribution of stress in the neighbourhood of a crack in an elastic solid. Proceedings of the Royal Society of London A, 187(1009):229–260, 1946. doi:10.1098/rspa.1946.0077.">Sneddon, 1946</a>]</span>. For a point load <span class="math notranslate nohighlight">\(P\)</span> at the center, it reads
+$<span class="math notranslate nohighlight">\(
+w_P(r) = \frac{2(1-\nu)P}{\pi^2 G}\,\frac{\arccos(r/R)}{r},
+\)</span><span class="math notranslate nohighlight">\(
+which is singular as \)</span>1/r<span class="math notranslate nohighlight">\( at the center (`width_ptload`). A point load cannot be represented exactly by piece-wise constant elements: numerically, the load must be spread over a small central disk \)</span>r&lt;a_w<span class="math notranslate nohighlight">\(. For a uniform pressure \)</span>\sigma=P/(\pi a_w^2)<span class="math notranslate nohighlight">\( on \)</span>r&lt;a_w<span class="math notranslate nohighlight">\( (same resultant force \)</span>P<span class="math notranslate nohighlight">\(), the opening has a closed form in terms of incomplete elliptic integrals (`width_finite_region`), finite at the center. This solution is the exact reference for the numerical problem; it tends to the point-load solution away from the center as \)</span>a_w\rightarrow 0$.</p>
+<p>We quantify this limit by the maximum relative difference between the two solutions for <span class="math notranslate nohighlight">\(0.1\leq r\leq 0.9\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">width_disk</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">a_w</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Opening for a uniform pressure P/(pi a_w^2) on r &lt; a_w (resultant force P)"""</span>
+    <span class="k">return</span> <span class="n">width_finite_region</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">R_w</span><span class="o">=</span><span class="n">a_w</span><span class="p">,</span> <span class="n">sig</span><span class="o">=</span><span class="n">P</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">a_w</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span> <span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="n">nu</span><span class="p">)</span>
+
+<span class="n">r_far</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mi">801</span><span class="p">)</span>
+<span class="n">w_P_far</span> <span class="o">=</span> <span class="n">width_ptload</span><span class="p">(</span><span class="n">r_far</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="n">P</span><span class="p">,</span> <span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="n">nu</span><span class="p">)</span>
+<span class="n">list_aw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">,</span> <span class="mf">0.002</span><span class="p">])</span>
+<span class="n">diff_aw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">width_disk</span><span class="p">(</span><span class="n">r_far</span><span class="p">,</span> <span class="n">a_w</span><span class="p">)</span> <span class="o">-</span> <span class="n">w_P_far</span><span class="p">)</span> <span class="o">/</span> <span class="n">w_P_far</span><span class="p">)</span> <span class="k">for</span> <span class="n">a_w</span> <span class="ow">in</span> <span class="n">list_aw</span><span class="p">])</span>
+<span class="n">rate_aw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">diff_aw</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">diff_aw</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">list_aw</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">list_aw</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">a_w</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">list_aw</span><span class="p">,</span> <span class="n">diff_aw</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a_w = </span><span class="si">{</span><span class="n">a_w</span><span class="si">:</span><span class="s2">6.3f</span><span class="si">}</span><span class="s2">: max relative difference for 0.1 &lt;= r &lt;= 0.9: </span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rate in a_w:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">rate_aw</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>a_w =  0.050: max relative difference for 0.1 &lt;= r &lt;= 0.9: 3.70e-02
+a_w =  0.020: max relative difference for 0.1 &lt;= r &lt;= 0.9: 5.42e-03
+a_w =  0.010: max relative difference for 0.1 &lt;= r &lt;= 0.9: 1.34e-03
+a_w =  0.005: max relative difference for 0.1 &lt;= r &lt;= 0.9: 3.34e-04
+a_w =  0.002: max relative difference for 0.1 &lt;= r &lt;= 0.9: 5.34e-05
+rate in a_w: [2.1  2.02 2.   2.  ]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">r_plot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mf">0.999</span><span class="p">),</span> <span class="mi">400</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">a_w</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">]:</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">r_plot</span><span class="p">,</span> <span class="n">width_disk</span><span class="p">(</span><span class="n">r_plot</span><span class="p">,</span> <span class="n">a_w</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"uniform pressure on $r&lt;</span><span class="si">{</span><span class="n">a_w</span><span class="si">}</span><span class="s2">$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">r_plot</span><span class="p">,</span> <span class="n">width_ptload</span><span class="p">(</span><span class="n">r_plot</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="n">P</span><span class="p">,</span> <span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="n">nu</span><span class="p">),</span> <span class="s2">"--k"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"point load"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"width"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"closed-form solutions"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'closed-form solutions')
+</pre></div>
+</div>
+<img alt="../../_images/ebee2b3a0a03b134fef6f4216988f713cd613349703b15773a582ea188b5ae5b.png" src="../../_images/ebee2b3a0a03b134fef6f4216988f713cd613349703b15773a582ea188b5ae5b.png" />
+</div>
+</div>
+<p>The opening under a load spread on <span class="math notranslate nohighlight">\(r&lt;a_w\)</span> departs from the point-load solution only for <span class="math notranslate nohighlight">\(r\lesssim a_w\)</span>, where it saturates to a finite value. For <span class="math notranslate nohighlight">\(0.1\leq r\leq 0.9\)</span>, the relative difference is 3.7 % for <span class="math notranslate nohighlight">\(a_w=0.05\)</span>, 0.54 % for <span class="math notranslate nohighlight">\(a_w=0.02\)</span>, 0.13 % for <span class="math notranslate nohighlight">\(a_w=0.01\)</span> and 0.033 % for <span class="math notranslate nohighlight">\(a_w=0.005\)</span>: it decreases as <span class="math notranslate nohighlight">\(a_w^2\)</span> (rates of 2.0 to 2.1), and is largest at <span class="math notranslate nohighlight">\(r=0.1\)</span> (it is about <span class="math notranslate nohighlight">\(0.13\,(a_w/r)^2\)</span> there).</p>
+</section>
+<section id="numerical-model">
+<h2>Numerical model<a class="headerlink" href="#numerical-model" title="Link to this heading">#</a></h2>
+<p>The mesh is a set of <span class="math notranslate nohighlight">\(N\)</span> rings of equal size <span class="math notranslate nohighlight">\(h=R/N\)</span> along the radial coordinate <span class="math notranslate nohighlight">\(r\in[0,R]\)</span> (the first coordinate of the mesh), each carrying a piece-wise constant displacement discontinuity with two components ordered as (shear, normal). From version 2.0, BigWham defines the displacement discontinuity as <span class="math notranslate nohighlight">\(\Delta u_i = u_i^+ - u_i^-\)</span>, the normal of the elements (<span class="math notranslate nohighlight">\(\mathbf{n}=\mathbf{e}_z\)</span>, along the second coordinate of the mesh) pointing from the <span class="math notranslate nohighlight">\(-\)</span> face to the <span class="math notranslate nohighlight">\(+\)</span> face: an opening crack has a positive normal displacement discontinuity. The BEM matrix <span class="math notranslate nohighlight">\(\mathbb{E}_H\)</span> gives the traction <span class="math notranslate nohighlight">\(\boldsymbol{\sigma}\cdot\mathbf{n}\)</span> (positive in tension) induced by the displacement discontinuities. A pressure <span class="math notranslate nohighlight">\(p\)</span> on the crack faces gives a traction <span class="math notranslate nohighlight">\(-p\)</span>, so that we solve
+$<span class="math notranslate nohighlight">\(
+\mathbb{E}_H \cdot \Delta\mathbf{u} = [0,-p_1,\ldots,0,-p_N],
+\)</span><span class="math notranslate nohighlight">\(
+where \)</span>p_i<span class="math notranslate nohighlight">\( is the pressure on ring \)</span>i<span class="math notranslate nohighlight">\(. (In BigWham 1.x, the blocks of this kernel had the opposite sign, and the right-hand side was \)</span>+p_i$.)</p>
+<p>The load is a uniform pressure <span class="math notranslate nohighlight">\(\sigma=P/(\pi a_w^2)\)</span> on <span class="math notranslate nohighlight">\(r&lt;a_w\)</span>. Ring <span class="math notranslate nohighlight">\(i\)</span>, <span class="math notranslate nohighlight">\(r\in[r_i,r_{i+1}]\)</span>, carries the pressure <span class="math notranslate nohighlight">\(\sigma\)</span> times the fraction of its area inside <span class="math notranslate nohighlight">\(r&lt;a_w\)</span>:
+$<span class="math notranslate nohighlight">\(
+p_i = \sigma\,\frac{\max\left(0,\min(r_{i+1},a_w)^2-r_i^2\right)}{r_{i+1}^2-r_i^2},
+\)</span><span class="math notranslate nohighlight">\(
+so that the resultant force is exactly \)</span>P<span class="math notranslate nohighlight">\( for any mesh. When \)</span>a_w<span class="math notranslate nohighlight">\( is a node of the mesh, the rings inside \)</span>a_w<span class="math notranslate nohighlight">\( carry \)</span>\sigma<span class="math notranslate nohighlight">\( and the others nothing. When \)</span>h\geq a_w<span class="math notranslate nohighlight">\(, the whole load is on the first ring, with the pressure \)</span>P/(\pi h^2)<span class="math notranslate nohighlight">\(. (Loading only the rings whose collocation point lies in \)</span>r&lt;a_w<span class="math notranslate nohighlight">\( does not conserve the force: with \)</span>a_w=0.01<span class="math notranslate nohighlight">\( and 50 rings or fewer, no collocation point lies in \)</span>r&lt;a_w$ and the load vector vanishes.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">solvePennyShaped_disk_load</span><span class="p">(</span><span class="n">nelts</span><span class="p">,</span> <span class="n">a_w</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">kernel</span><span class="o">=</span><span class="s2">"Axi3DS0-H"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Penny-shaped crack, N rings of equal size, uniform pressure P/(pi a_w^2) on r &lt; a_w"""</span>
+    <span class="n">coor1D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">nelts</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">coor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">coor1D</span><span class="p">,</span> <span class="n">coor1D</span> <span class="o">*</span> <span class="mf">0.0</span><span class="p">]))</span>
+    <span class="n">conn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfunction</span><span class="p">(</span><span class="k">lambda</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">nelts</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int_</span><span class="p">)</span>
+    <span class="c1"># H-matrix parameters - choosen here to have an accurate solution</span>
+    <span class="n">max_leaf_size</span> <span class="o">=</span> <span class="mi">100</span>
+    <span class="n">eta</span> <span class="o">=</span> <span class="mf">2.</span>
+    <span class="n">eps_aca</span> <span class="o">=</span> <span class="mf">1.e-5</span>
+    <span class="n">elas_prop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">])</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">BEMatrix</span><span class="p">(</span><span class="n">kernel</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="n">elas_prop</span><span class="p">,</span> <span class="n">max_leaf_size</span><span class="p">,</span> <span class="n">eta</span><span class="p">,</span> <span class="n">eps_aca</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">r_coor_</span> <span class="o">=</span> <span class="n">h</span><span class="o">.</span><span class="n">getMeshCollocationPoints</span><span class="p">()[:,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="c1"># fraction of the area of each ring inside r &lt; a_w</span>
+    <span class="n">r_in</span><span class="p">,</span> <span class="n">r_out</span> <span class="o">=</span> <span class="n">coor1D</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">coor1D</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="n">frac</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">r_out</span><span class="p">,</span> <span class="n">a_w</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">r_in</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">r_out</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">r_in</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">P</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">a_w</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">frac</span>  <span class="c1"># -p on each ring</span>
+    <span class="n">d</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"gmres"</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>  <span class="c1"># GMRES with an ILU preconditioner</span>
+    <span class="k">assert</span> <span class="n">info</span><span class="o">.</span><span class="n">converged</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"GMRES did not converge (</span><span class="si">{</span><span class="n">nelts</span><span class="si">}</span><span class="s2"> elements)"</span>
+    <span class="n">dd</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>  <span class="c1"># (shear, normal) displacement discontinuity of each ring</span>
+    <span class="k">return</span> <span class="n">r_coor_</span><span class="p">,</span> <span class="n">dd</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">errors</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">a_w</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""relative L2 error w.r.t. the uniform-pressure solution, and maximum relative errors</span>
+<span class="sd">    for 0.1 &lt; r &lt; 0.9 w.r.t. the uniform-pressure and the point-load solutions"""</span>
+    <span class="n">w_disk</span> <span class="o">=</span> <span class="n">width_disk</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">a_w</span><span class="p">)</span>
+    <span class="n">w_P</span> <span class="o">=</span> <span class="n">width_ptload</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="n">P</span><span class="p">,</span> <span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="n">nu</span><span class="p">)</span>
+    <span class="n">far</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span> <span class="o">&gt;</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">r</span> <span class="o">&lt;</span> <span class="mf">0.9</span><span class="p">)</span>
+    <span class="n">l2rel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w</span> <span class="o">-</span> <span class="n">w_disk</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w_disk</span><span class="p">)</span>
+    <span class="n">far_disk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">far</span><span class="p">]</span> <span class="o">-</span> <span class="n">w_disk</span><span class="p">[</span><span class="n">far</span><span class="p">])</span> <span class="o">/</span> <span class="n">w_disk</span><span class="p">[</span><span class="n">far</span><span class="p">])</span>
+    <span class="n">far_P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="n">far</span><span class="p">]</span> <span class="o">-</span> <span class="n">w_P</span><span class="p">[</span><span class="n">far</span><span class="p">])</span> <span class="o">/</span> <span class="n">w_P</span><span class="p">[</span><span class="n">far</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">l2rel</span><span class="p">,</span> <span class="n">far_disk</span><span class="p">,</span> <span class="n">far_P</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We solve with <span class="math notranslate nohighlight">\(N=1000\)</span> rings and <span class="math notranslate nohighlight">\(a_w=0.01\)</span> (10 rings across the loaded disk).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">a_w</span> <span class="o">=</span> <span class="mf">0.01</span>
+<span class="n">xcorr</span><span class="p">,</span> <span class="n">w_bem</span> <span class="o">=</span> <span class="n">solvePennyShaped_disk_load</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="n">a_w</span><span class="o">=</span><span class="n">a_w</span><span class="p">)</span>
+<span class="n">l2rel</span><span class="p">,</span> <span class="n">far_disk</span><span class="p">,</span> <span class="n">far_P</span> <span class="o">=</span> <span class="n">errors</span><span class="p">(</span><span class="n">xcorr</span><span class="p">,</span> <span class="n">w_bem</span><span class="p">,</span> <span class="n">a_w</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">xcorr</span><span class="p">,</span> <span class="n">w_bem</span><span class="p">,</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"BEM"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">xcorr</span><span class="p">,</span> <span class="n">width_disk</span><span class="p">(</span><span class="n">xcorr</span><span class="p">,</span> <span class="n">a_w</span><span class="p">),</span> <span class="s2">"-r"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"uniform pressure on $r&lt;</span><span class="si">{</span><span class="n">a_w</span><span class="si">}</span><span class="s2">$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">xcorr</span><span class="p">,</span> <span class="n">width_ptload</span><span class="p">(</span><span class="n">xcorr</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="n">P</span><span class="p">,</span> <span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="n">nu</span><span class="p">),</span> <span class="s2">"--k"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"point load"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"width"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"width(r), N = 1000"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"relative L2 error w.r.t. the uniform-pressure solution: </span><span class="si">{</span><span class="n">l2rel</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max relative error for 0.1 &lt; r &lt; 0.9, w.r.t. the uniform-pressure solution: </span><span class="si">{</span><span class="n">far_disk</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max relative error for 0.1 &lt; r &lt; 0.9, w.r.t. the point-load solution: </span><span class="si">{</span><span class="n">far_P</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>relative L2 error w.r.t. the uniform-pressure solution: 1.48e-02
+max relative error for 0.1 &lt; r &lt; 0.9, w.r.t. the uniform-pressure solution: 2.27e-02
+max relative error for 0.1 &lt; r &lt; 0.9, w.r.t. the point-load solution: 2.28e-02
+</pre></div>
+</div>
+<img alt="../../_images/1d9ec570200028aed7939d3a841305492c8d4702ee20281ec8780521d6a82129.png" src="../../_images/1d9ec570200028aed7939d3a841305492c8d4702ee20281ec8780521d6a82129.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">w_disk</span> <span class="o">=</span> <span class="n">width_disk</span><span class="p">(</span><span class="n">xcorr</span><span class="p">,</span> <span class="n">a_w</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">semilogx</span><span class="p">(</span><span class="n">xcorr</span><span class="p">,</span> <span class="p">(</span><span class="n">w_bem</span> <span class="o">-</span> <span class="n">w_disk</span><span class="p">)</span> <span class="o">/</span> <span class="n">w_disk</span><span class="p">,</span> <span class="s2">"."</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"relative error w.r.t. the uniform-pressure solution"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'relative error w.r.t. the uniform-pressure solution')
+</pre></div>
+</div>
+<img alt="../../_images/f860292ce997e4cf81c9655d66525f490c290b701a918c04d40c93b1cc59aa2d.png" src="../../_images/f860292ce997e4cf81c9655d66525f490c290b701a918c04d40c93b1cc59aa2d.png" />
+</div>
+</div>
+<p>With 1000 rings, the relative <span class="math notranslate nohighlight">\(L_2\)</span> error with respect to the exact solution of the numerical problem (uniform pressure on <span class="math notranslate nohighlight">\(r&lt;a_w\)</span>) is 1.5 %, and the relative error for <span class="math notranslate nohighlight">\(0.1&lt;r&lt;0.9\)</span> is at most 2.3 %. With respect to the point-load solution, the error for <span class="math notranslate nohighlight">\(0.1&lt;r&lt;0.9\)</span> is also 2.3 %: at this resolution it is the discretisation error, the difference between the two closed-form solutions there being only 0.13 %. Near the center, the point-load solution is singular and cannot be compared with the numerical one.</p>
+</section>
+<section id="mesh-convergence">
+<h2>Mesh convergence<a class="headerlink" href="#mesh-convergence" title="Link to this heading">#</a></h2>
+<p>We now refine the mesh from 10 to 10’000 rings, with <span class="math notranslate nohighlight">\(a_w=0.01\)</span>, and compare with the uniform-pressure solution. The relative <span class="math notranslate nohighlight">\(L_2\)</span> norm is defined as
+$<span class="math notranslate nohighlight">\(L_{2 rel} = \frac{\||  \mathbf{num} - \mathbf{true} \||_2}{\|| \mathbf{true} \||_2}\)</span><span class="math notranslate nohighlight">\(
+over the collocation points. (The relative \)</span>L_2$ error with respect to the point-load solution has no meaning: that solution is not square integrable at the center, and its norm over the collocation points grows without bound under refinement.)</p>
+<p>To estimate the rate of convergence of an error metric <span class="math notranslate nohighlight">\(e\)</span>, we compute:
+$<span class="math notranslate nohighlight">\( \beta = \log{(e_2/e_1)}/\log{(N_1/N_2)} \)</span>$</p>
+<p>where <span class="math notranslate nohighlight">\(e_1\)</span> is the error for <span class="math notranslate nohighlight">\(N_1\)</span> unknowns, respectively for <span class="math notranslate nohighlight">\(e_2\)</span> (with <span class="math notranslate nohighlight">\(N_2&lt;N_1\)</span>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">list_nelts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">])</span>
+<span class="n">l2_rel</span><span class="p">,</span> <span class="n">far_rel</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">list_nelts</span><span class="p">:</span>
+    <span class="n">r_n</span><span class="p">,</span> <span class="n">w_n</span> <span class="o">=</span> <span class="n">solvePennyShaped_disk_load</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">a_w</span><span class="o">=</span><span class="n">a_w</span><span class="p">)</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="n">errors</span><span class="p">(</span><span class="n">r_n</span><span class="p">,</span> <span class="n">w_n</span><span class="p">,</span> <span class="n">a_w</span><span class="p">)</span>
+    <span class="n">l2_rel</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">far_rel</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">e</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">l2_rel</span><span class="p">,</span> <span class="n">far_rel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">l2_rel</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">far_rel</span><span class="p">)</span>
+
+<span class="c1"># rate of convergence once the loaded disk spans several rings (N &gt;= 200)</span>
+<span class="n">fine</span> <span class="o">=</span> <span class="n">list_nelts</span> <span class="o">&gt;=</span> <span class="mi">200</span>
+<span class="n">beta_l2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">l2_rel</span><span class="p">[</span><span class="n">fine</span><span class="p">][</span><span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">l2_rel</span><span class="p">[</span><span class="n">fine</span><span class="p">][:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">list_nelts</span><span class="p">[</span><span class="n">fine</span><span class="p">][:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">list_nelts</span><span class="p">[</span><span class="n">fine</span><span class="p">][</span><span class="mi">1</span><span class="p">:])</span>
+<span class="n">beta_far</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">far_rel</span><span class="p">[</span><span class="n">fine</span><span class="p">][</span><span class="mi">1</span><span class="p">:]</span> <span class="o">/</span> <span class="n">far_rel</span><span class="p">[</span><span class="n">fine</span><span class="p">][:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">list_nelts</span><span class="p">[</span><span class="n">fine</span><span class="p">][:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">list_nelts</span><span class="p">[</span><span class="n">fine</span><span class="p">][</span><span class="mi">1</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rings across the loaded disk:"</span><span class="p">,</span> <span class="n">a_w</span> <span class="o">*</span> <span class="n">list_nelts</span><span class="p">)</span>
+<span class="n">fmt</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"float_kind"</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"relative L2 error:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array2string</span><span class="p">(</span><span class="n">l2_rel</span><span class="p">,</span> <span class="n">formatter</span><span class="o">=</span><span class="n">fmt</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"max relative error for 0.1 &lt; r &lt; 0.9:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array2string</span><span class="p">(</span><span class="n">far_rel</span><span class="p">,</span> <span class="n">formatter</span><span class="o">=</span><span class="n">fmt</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rates (L2, N &gt;= 200):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">beta_l2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rates (0.1 &lt; r &lt; 0.9, N &gt;= 200):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">beta_far</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"max relative error for 0.1 &lt; r &lt; 0.9 x (rings across the disk):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">far_rel</span><span class="p">[</span><span class="n">fine</span><span class="p">]</span> <span class="o">*</span> <span class="n">a_w</span> <span class="o">*</span> <span class="n">list_nelts</span><span class="p">[</span><span class="n">fine</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>rings across the loaded disk: [  0.1   0.2   0.5   1.    2.    5.   10.   20.   50.  100. ]
+relative L2 error: [9.77e-02 8.76e-02 1.48e-01 1.58e-01 7.60e-02 2.97e-02 1.48e-02 7.37e-03
+ 2.94e-03 1.47e-03]
+max relative error for 0.1 &lt; r &lt; 0.9: [2.70e-01 2.35e-01 2.05e-01 1.93e-01 1.04e-01 4.44e-02 2.27e-02 1.15e-02
+ 4.62e-03 2.32e-03]
+rates (L2, N &gt;= 200): [1.02 1.01 1.   1.   1.  ]
+rates (0.1 &lt; r &lt; 0.9, N &gt;= 200): [0.93 0.97 0.98 0.99 1.  ]
+max relative error for 0.1 &lt; r &lt; 0.9 x (rings across the disk): [0.209 0.222 0.227 0.23  0.231 0.232]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts</span><span class="p">,</span> <span class="n">l2_rel</span><span class="p">,</span> <span class="s2">"-*"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"relative $L_2$ error"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts</span><span class="p">,</span> <span class="n">far_rel</span><span class="p">,</span> <span class="s2">"-o"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"max relative error, $0.1&lt;r&lt;0.9$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">list_nelts</span><span class="p">[</span><span class="n">fine</span><span class="p">],</span> <span class="mi">15</span> <span class="o">/</span> <span class="n">list_nelts</span><span class="p">[</span><span class="n">fine</span><span class="p">],</span> <span class="s2">"--k"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"$</span><span class="se">\\</span><span class="s2">propto 1/N$"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">a_w</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"N"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"error w.r.t. the uniform-pressure solution ($a_w=0.01$)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'error w.r.t. the uniform-pressure solution ($a_w=0.01$)')
+</pre></div>
+</div>
+<img alt="../../_images/6b39120a72455d50588416769f72c9edefd9a2127f3cdc613a9b68f5d2b444cd.png" src="../../_images/6b39120a72455d50588416769f72c9edefd9a2127f3cdc613a9b68f5d2b444cd.png" />
+</div>
+</div>
+<p>Two regimes appear. As long as the rings are larger than the loaded disk (<span class="math notranslate nohighlight">\(N\leq 100\)</span>, left of the vertical line), the whole load is on the first ring and the error does not decrease: the relative <span class="math notranslate nohighlight">\(L_2\)</span> error stays between 9 % and 16 %, and the error for <span class="math notranslate nohighlight">\(0.1&lt;r&lt;0.9\)</span> between 19 % and 27 %. Once the loaded disk spans several rings, both errors converge linearly (rates of 1.0 for the relative <span class="math notranslate nohighlight">\(L_2\)</span> error, 0.93 to 1.0 for the error for <span class="math notranslate nohighlight">\(0.1&lt;r&lt;0.9\)</span>): the relative <span class="math notranslate nohighlight">\(L_2\)</span> error decreases from 7.6 % with 200 rings to <span class="math notranslate nohighlight">\(1.5\times10^{-3}\)</span> with 10’000 rings, and the error for <span class="math notranslate nohighlight">\(0.1&lt;r&lt;0.9\)</span> from 10 % to <span class="math notranslate nohighlight">\(2.3\times10^{-3}\)</span>. Away from the center, the error is set by the number of rings across the loaded disk, <span class="math notranslate nohighlight">\(a_w/h\)</span>: it is about <span class="math notranslate nohighlight">\(0.2\,h/a_w\)</span> (19 %, 10 %, 4.4 %, 2.3 % and 1.1 % for 1, 2, 5, 10 and 20 rings across the disk; the product of the error and <span class="math notranslate nohighlight">\(a_w/h\)</span> goes from 0.19 to 0.23). An accurate opening far from the load thus requires to resolve the loaded region, not only the far field.</p>
+</section>
+<section id="load-on-a-single-ring">
+<h2>Load on a single ring<a class="headerlink" href="#load-on-a-single-ring" title="Link to this heading">#</a></h2>
+<p>A simple way to approximate a point load is to apply it on the first ring only, with the pressure <span class="math notranslate nohighlight">\(P/(\pi h^2)\)</span>: this is the case <span class="math notranslate nohighlight">\(a_w=h\)</span> above, with one ring across the loaded disk. We compare with the point-load solution for <span class="math notranslate nohighlight">\(0.1&lt;r&lt;0.9\)</span> as the rings get smaller.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">5000</span><span class="p">]:</span>
+    <span class="n">r_n</span><span class="p">,</span> <span class="n">w_n</span> <span class="o">=</span> <span class="n">solvePennyShaped_disk_load</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">a_w</span><span class="o">=</span><span class="n">R</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">l2rel_n</span><span class="p">,</span> <span class="n">far_disk_n</span><span class="p">,</span> <span class="n">far_P_n</span> <span class="o">=</span> <span class="n">errors</span><span class="p">(</span><span class="n">r_n</span><span class="p">,</span> <span class="n">w_n</span><span class="p">,</span> <span class="n">R</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"N = </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">5d</span><span class="si">}</span><span class="s2">: max relative error for 0.1 &lt; r &lt; 0.9 w.r.t. the point load: </span><span class="si">{</span><span class="n">far_P_n</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> "</span>
+          <span class="sa">f</span><span class="s2">"(w.r.t. the uniform pressure on r &lt; h: </span><span class="si">{</span><span class="n">far_disk_n</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">far</span> <span class="o">=</span> <span class="p">(</span><span class="n">r_n</span> <span class="o">&gt;</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">r_n</span> <span class="o">&lt;</span> <span class="mf">0.9</span><span class="p">)</span>
+    <span class="n">w_P</span> <span class="o">=</span> <span class="n">width_ptload</span><span class="p">(</span><span class="n">r_n</span><span class="p">,</span> <span class="n">R</span><span class="o">=</span><span class="n">R</span><span class="p">,</span> <span class="n">P</span><span class="o">=</span><span class="n">P</span><span class="p">,</span> <span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="o">=</span><span class="n">nu</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">r_n</span><span class="p">[</span><span class="n">far</span><span class="p">],</span> <span class="p">(</span><span class="n">w_n</span><span class="p">[</span><span class="n">far</span><span class="p">]</span> <span class="o">-</span> <span class="n">w_P</span><span class="p">[</span><span class="n">far</span><span class="p">])</span> <span class="o">/</span> <span class="n">w_P</span><span class="p">[</span><span class="n">far</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"N = </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"relative error w.r.t. the point load, load on the first ring"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N =   100: max relative error for 0.1 &lt; r &lt; 0.9 w.r.t. the point load: 0.193 (w.r.t. the uniform pressure on r &lt; h: 0.193)
+N =  1000: max relative error for 0.1 &lt; r &lt; 0.9 w.r.t. the point load: 0.180 (w.r.t. the uniform pressure on r &lt; h: 0.180)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N =  5000: max relative error for 0.1 &lt; r &lt; 0.9 w.r.t. the point load: 0.179 (w.r.t. the uniform pressure on r &lt; h: 0.179)
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Text(0.5, 1.0, 'relative error w.r.t. the point load, load on the first ring')
+</pre></div>
+</div>
+<img alt="../../_images/55e6762d1ed147cae8bfd8e5562939a733783e11327e028ad14c9a0bb1147bb7.png" src="../../_images/55e6762d1ed147cae8bfd8e5562939a733783e11327e028ad14c9a0bb1147bb7.png" />
+</div>
+</div>
+<p>With the load on the first ring only, the opening away from the center is overestimated by about 18 % (19 %, 18 % and 18 % for 100, 1000 and 5000 rings), whatever the size of the rings: refining the mesh makes the loaded disk smaller as well, and the number of rings across it stays equal to one. This is a resolution effect of the loaded region (the first entry of the table above), not a lack of convergence of the far field. The single-ring loading is therefore not a consistent approximation of a point load.</p>
+</section>
+<section id="point-load-limit">
+<h2>Point-load limit<a class="headerlink" href="#point-load-limit" title="Link to this heading">#</a></h2>
+<p>The error with respect to the point-load solution, away from the center, is the sum of the discretisation error (about <span class="math notranslate nohighlight">\(0.2\,h/a_w\)</span>) and of the difference between the two closed-form solutions (about <span class="math notranslate nohighlight">\(0.13\,(a_w/0.1)^2\)</span> at <span class="math notranslate nohighlight">\(r=0.1\)</span>). For a given mesh, decreasing <span class="math notranslate nohighlight">\(a_w\)</span> reduces the second and increases the first. We illustrate this trade-off with <span class="math notranslate nohighlight">\(N=5000\)</span> rings.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="mi">5000</span>
+<span class="k">for</span> <span class="n">a_w_k</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">]:</span>
+    <span class="n">r_n</span><span class="p">,</span> <span class="n">w_n</span> <span class="o">=</span> <span class="n">solvePennyShaped_disk_load</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">a_w</span><span class="o">=</span><span class="n">a_w_k</span><span class="p">)</span>
+    <span class="n">l2rel_n</span><span class="p">,</span> <span class="n">far_disk_n</span><span class="p">,</span> <span class="n">far_P_n</span> <span class="o">=</span> <span class="n">errors</span><span class="p">(</span><span class="n">r_n</span><span class="p">,</span> <span class="n">w_n</span><span class="p">,</span> <span class="n">a_w_k</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a_w = </span><span class="si">{</span><span class="n">a_w_k</span><span class="si">:</span><span class="s2">5.3f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">a_w_k</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="si">:</span><span class="s2">4.0f</span><span class="si">}</span><span class="s2"> rings): max relative error for 0.1 &lt; r &lt; 0.9 "</span>
+          <span class="sa">f</span><span class="s2">"w.r.t. the point load: </span><span class="si">{</span><span class="n">far_P_n</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">, w.r.t. the uniform pressure: </span><span class="si">{</span><span class="n">far_disk_n</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>a_w = 0.050 ( 250 rings): max relative error for 0.1 &lt; r &lt; 0.9 w.r.t. the point load: 3.78e-02, w.r.t. the uniform pressure: 1.12e-03
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>a_w = 0.020 ( 100 rings): max relative error for 0.1 &lt; r &lt; 0.9 w.r.t. the point load: 7.61e-03, w.r.t. the uniform pressure: 2.44e-03
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>a_w = 0.010 (  50 rings): max relative error for 0.1 &lt; r &lt; 0.9 w.r.t. the point load: 5.73e-03, w.r.t. the uniform pressure: 4.62e-03
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>a_w = 0.005 (  25 rings): max relative error for 0.1 &lt; r &lt; 0.9 w.r.t. the point load: 9.07e-03, w.r.t. the uniform pressure: 8.96e-03
+</pre></div>
+</div>
+</div>
+</div>
+<p>With 5000 rings, the error with respect to the point-load solution for <span class="math notranslate nohighlight">\(0.1&lt;r&lt;0.9\)</span> is 3.8 % for <span class="math notranslate nohighlight">\(a_w=0.05\)</span> (dominated by the finite size of the loaded disk), 0.76 % for <span class="math notranslate nohighlight">\(a_w=0.02\)</span>, 0.57 % for <span class="math notranslate nohighlight">\(a_w=0.01\)</span> and 0.91 % for <span class="math notranslate nohighlight">\(a_w=0.005\)</span> (dominated by the discretisation of the loaded disk). The BEM converges to the point-load solution away from the center when both <span class="math notranslate nohighlight">\(a_w\rightarrow0\)</span> and <span class="math notranslate nohighlight">\(h/a_w\rightarrow0\)</span>; minimising the sum of the two estimates above gives <span class="math notranslate nohighlight">\(a_w\approx(0.008\,h)^{1/3}\)</span>, about 0.012 for <span class="math notranslate nohighlight">\(N=5000\)</span>, close to the best value of the table.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./infinite-medium/axisymmetric"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="uniform_tensile_penny_shaped_crack_axi.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="CentralRegionLoaded_tensile_penny_shaped_crack_axi.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Penny-shaped crack tension over a finite region at its center - axisymmetric mode I crack problem</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-closed-form-solutions">Two closed-form solutions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-model">Numerical model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-convergence">Mesh convergence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-on-a-single-ring">Load on a single ring</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#point-load-limit">Point-load limit</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brice Lecampion
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+© Copyright 2025.
+</p>   
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

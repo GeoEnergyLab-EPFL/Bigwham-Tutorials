@@ -1,0 +1,1117 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Checks of different solutions for a triangular dislocation &#8212; BigWham Tutorials</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'infinite-medium/3d/triangular_dislocation_T0_fs_checks';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem" href="../axisymmetric/uniform_tensile_penny_shaped_crack_axi.html" />
+    <link rel="prev" title="Blade (rectangular) crack under uniform tension - displacement discontinuity solution" href="blade_crack_tensile_T0.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../frontmatter.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BigWham Tutorials</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../frontmatter.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before starting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installing bigwham4py and running the tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../conventions.html">Conventions of BigWham</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting with BigWham</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/bigwham_first_steps_griffith.html">First steps with BigWham: the 2D Griffith crack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/solvers_and_preconditioners.html">Solving the boundary element system: <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and preconditioners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/crack_tips_and_sif.html">Crack tips: tip correction and stress intensity factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/bematrix_toolbox.html">The BEMatrix object: kernels, frames, fields at points, saving and loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/displacements_stresses_griffith_crack_2DS0.html">Elastic fields around a Griffith crack</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/meshing_with_gmsh.html">Meshes: gmsh and <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../2d/griffith_crack_problem_convergence_S0_vs_S1.html">Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/griffith_crack_problem_convergence_2DS0.html">Griffith crack: convergence of the piece-wise constant element (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/griffith_crack_non_uniform_mesh_S0_vs_S1.html">Uniform vs non-uniform mesh size for a simple straigth crack : S0 vs S1 elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../2d/displacements_stresses_griffith_crack_2DS1.html">Elastic field around a Griffith crack - 2D Piece-wise linear element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/griffith_crack_S3DS0.html">Blade-like crack of finite height: the simplified 3D kernel S3DS0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/finite_dislocation_2d.html">Elastic fields around a finite dislocation segment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/Arc_crack_isotropic_tension.html">Arc crack under remote uniform isotropic tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/Dugdale_crack_2DS0.html">2d Bilby-Cottrell-Swinden-Dugdale Cohesive Crack example</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../2d/Dugdale_crack_2DS1.html">2D BCSD Crack example (2DS1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/Dugdale_crack_force_bc_2DS0.html">2d BCSD Crack inverse problem (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../2d/Dugdale_crack_force_bc_2DS1.html">2D BCSD Crack inverse problem example (2DS1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 3D</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displacements_stresses_penny_shaped_crack_tensile.html">Elastic field around a penny-shaped (radial) crack under uniform tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="penny_shaped_crack_tensile_R0.html">Penny-shaped crack under uniform tension - solution on a cartesian mesh made of square elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="blade_crack_tensile_T0.html">Blade (rectangular) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Checks of different solutions for a triangular dislocation</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - axisymmetric</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../axisymmetric/uniform_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../axisymmetric/PtLoad_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under point load tension (at origin) - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../axisymmetric/CentralRegionLoaded_tensile_penny_shaped_crack_axi.html">Penny-shaped crack tension over a finite region at its center - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../axisymmetric/CentralRegionLoaded_unidirectional_shear_penny_shaped_crack_axi.html">Penny-shaped crack under unidirectional shear over a finite region at its center - axisymmetric shear crack problem</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Half space</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../half-space/half_space_deep_penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../half-space/half_penny_surface_crack.html">Half-penny-shaped surface crack in a half space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Bodies with a boundary - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../bounded-bodies/2d/uniaxial_pull_2d.html">Uniaxial pull of a rectangle</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../performance/bigwham_hmat_computational_scaling_griffith.html">Hierarchical matrix scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../performance/penny_shaped_crack_threading_timing.html">Effect of the number of threads: penny-shaped crack</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/infinite-medium/3d/triangular_dislocation_T0_fs_checks.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Checks of different solutions for a triangular dislocation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Checks of different solutions for a triangular dislocation</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simple-triangle-to-the-plane-e-1-e-2">Simple triangle  // to the plane <span class="math notranslate nohighlight">\(e_1,\,e_2\)</span></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-with-results-from-diret-integration-of-fs-mma-kernels">Compare with results from diret integration of FS mma kernels</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-with-nikkhoo-walter">Comparison with Nikkhoo &amp; Walter</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-with-pan-et-al-2014">Comparison with Pan et al (2014)</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="checks-of-different-solutions-for-a-triangular-dislocation">
+<h1>Checks of different solutions for a triangular dislocation<a class="headerlink" href="#checks-of-different-solutions-for-a-triangular-dislocation" title="Link to this heading">#</a></h1>
+<p>in full-space and half-space</p>
+<section id="simple-triangle-to-the-plane-e-1-e-2">
+<h2>Simple triangle  // to the plane <span class="math notranslate nohighlight">\(e_1,\,e_2\)</span><a class="headerlink" href="#simple-triangle-to-the-plane-e-1-e-2" title="Link to this heading">#</a></h2>
+<p>We compare the outputs of Bigwham for displacement and stresses at a set of observation ploints
+with:</p>
+<p>1 - direct integration of the full-space fundamental kernels (results from mathematica)</p>
+<p>2 - integration of the full-space regularized kernels of Li&amp;Mear (results from mathematica)</p>
+<p>3 - Matlab code of Nikkhoo and Walter <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../references.html#id8" title="M. Nikkhoo and T. R. Walter. Triangular dislocation: an analytical, artefact-free solution. Geophysical Journal International, 201(2):1119–1141, 2015. doi:10.1093/gji/ggv035.">Nikkhoo and Walter, 2015</a>]</span> (corrected version, see the note below)</p>
+<p>4 - Matlab code for a TI material of Pan et al</p>
+<p>The results from bigwham are with _bm , the others are copy/paste from the other codes with _1_fs, _2_reg, _3_nw, _4_pan</p>
+<p>The displacement discontinuity is <span class="math notranslate nohighlight">\(\Delta \mathbf{u} = \mathbf{u}^+ - \mathbf{u}^-\)</span>, the normal <span class="math notranslate nohighlight">\(\mathbf{n}\)</span> of the element pointing from its <span class="math notranslate nohighlight">\(-\)</span> face to its <span class="math notranslate nohighlight">\(+\)</span> face (the sign convention of BigWham from version 2.0 on; versions 1.x used <span class="math notranslate nohighlight">\(\mathbf{u}^- - \mathbf{u}^+\)</span>). For this triangle, the local axes <span class="math notranslate nohighlight">\((\mathbf{s}_1, \mathbf{s}_2, \mathbf{n})\)</span> of the element (the rows of <code class="docutils literal notranslate"><span class="pre">h.get_rotation_matrix()</span></code>) are <span class="math notranslate nohighlight">\((\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3)\)</span>: <span class="math notranslate nohighlight">\(\mathbf{s}_1\)</span> along the first edge, <span class="math notranslate nohighlight">\(\mathbf{n} \propto (\mathbf{v}_2-\mathbf{v}_1)\times(\mathbf{v}_3-\mathbf{v}_1)\)</span>. We compute the displacements and stresses due to a unit displacement discontinuity along each of these axes.</p>
+<p>The first observation point lies inside the element. BigWham (from version 2.0 on) returns NaN for a point lying on an element (a geometry error: the displacement is discontinuous there): we place this point at <span class="math notranslate nohighlight">\(x_3=10^{-9}\)</span>, just above the element, on its <span class="math notranslate nohighlight">\(+\)</span> side, which gives the limit <span class="math notranslate nohighlight">\(x_3 \to 0^+\)</span>. (Versions 1.x shifted the observation points internally by a small distance.)</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bigwham4py</span><span class="w"> </span><span class="kn">import</span> <span class="n">BEMatrix</span>
+
+<span class="n">coor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">2.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">],[</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>  <span class="c1"># vertex coordinates</span>
+<span class="n">conn</span> <span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]])</span>  <span class="c1"># connectivity of the triangular dislocation</span>
+
+<span class="n">G</span><span class="o">=</span><span class="mf">1.</span>
+<span class="n">nu</span><span class="o">=</span><span class="mf">0.35</span>
+<span class="n">kernel</span> <span class="o">=</span> <span class="s2">"3DT0-H"</span>
+<span class="n">elas_prop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">2</span><span class="o">*</span><span class="n">G</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">nu</span><span class="p">),</span> <span class="n">nu</span><span class="p">])</span>
+
+<span class="c1"># 4 distincts observations point (inside elemt -just above it, on its + side-, above, below and away on plane)</span>
+<span class="n">obs_points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">([[</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">1e-9</span><span class="p">],[</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">0.3</span><span class="p">,</span><span class="mf">0.3</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">],[</span><span class="mf">1.3</span><span class="p">,</span><span class="mf">2.3</span><span class="p">,</span><span class="mf">0.</span><span class="p">]])</span>
+
+<span class="n">h</span> <span class="o">=</span> <span class="n">BEMatrix</span><span class="p">(</span><span class="n">kernel</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="n">elas_prop</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">,</span><span class="n">n_openMP_threads</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">h</span><span class="o">.</span><span class="n">get_rotation_matrix</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>   <span class="c1"># rows: s1, s2, n</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]--------------------
+Creation of a square BigWhamIO object with verbose on
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Available OpenMP threads: 14
+Forcing the number of OpenMP threads to 8
+Kernel = 3DT0-H, number of physical properties = 2
+--------------------
+Hierarchical representation creation ...
+Binary cluster tree depth =0
+Number of blocks =1
+Number of full blocks =1
+Number of low rank blocks =0
+Hierarchical representation complete.
+--------------------
+Populating Hierarchical matrix ...
+Loop on full blocks construction  
+Loop on low rank blocks construction
+HMAT num openMP threads = 8
+Creation of hmat done in 6.8292e-05 s
+Compression ratio - 1
+Hmat object - built 
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># e_1 d</span>
+<span class="n">d</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
+
+<span class="n">stress_bm_e1</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">compute_stresses</span><span class="p">(</span><span class="n">obs_points</span><span class="p">,</span><span class="n">d</span><span class="p">)</span>
+<span class="n">displ_bm_e1</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">compute_displacements</span><span class="p">(</span><span class="n">obs_points</span><span class="p">,</span><span class="n">d</span><span class="p">)</span>
+<span class="c1"># e_2 d</span>
+<span class="n">d</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">0.</span><span class="p">])</span>
+
+<span class="n">stress_bm_e2</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">compute_stresses</span><span class="p">(</span><span class="n">obs_points</span><span class="p">,</span><span class="n">d</span><span class="p">)</span>
+<span class="n">displ_bm_e2</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">compute_displacements</span><span class="p">(</span><span class="n">obs_points</span><span class="p">,</span><span class="n">d</span><span class="p">)</span>
+<span class="c1"># e_3 d</span>
+<span class="n">d</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.</span><span class="p">,</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">])</span>
+
+<span class="n">stress_bm_e3</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">compute_stresses</span><span class="p">(</span><span class="n">obs_points</span><span class="p">,</span><span class="n">d</span><span class="p">)</span>
+<span class="n">displ_bm_e3</span><span class="o">=</span><span class="n">h</span><span class="o">.</span><span class="n">compute_displacements</span><span class="p">(</span><span class="n">obs_points</span><span class="p">,</span><span class="n">d</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="compare-with-results-from-diret-integration-of-fs-mma-kernels">
+<h3>Compare with results from diret integration of FS mma kernels<a class="headerlink" href="#compare-with-results-from-diret-integration-of-fs-mma-kernels" title="Link to this heading">#</a></h3>
+<p>(notebook )</p>
+<p>for the first obs point for direct integration we offset the z by 1e-5</p>
+<p>First displacement</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># first obs_point (needs to be perturbed for direct numerical intg-&gt; so results are not good)</span>
+
+<span class="n">displ_1_fs_</span><span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.501044</span><span class="p">,</span> <span class="mf">0.000798025</span><span class="p">,</span> <span class="mf">0.0104277</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.000798025</span><span class="p">,</span> <span class="mf">0.500757</span><span class="p">,</span> 
+  <span class="mf">0.0137058</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.0175464</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0138553</span><span class="p">,</span> <span class="mf">0.500786</span><span class="p">]])</span>
+
+<span class="n">displ_bm_point_1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">displ_bm_e1</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">displ_bm_e2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">displ_bm_e3</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
+<span class="n">displ_1_fs_</span><span class="o">-</span><span class="n">displ_bm_point_1</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[ 0.001044  ,  0.00079803, -0.01075888],
+       [ 0.00079803,  0.000757  ,  0.00095212],
+       [ 0.00364018, -0.00110162,  0.000786  ]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># second obs_point   [0.3, 0.3, 1. ]</span>
+<span class="n">displ_1_fs_</span><span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0278836</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00127375</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0154156</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.00127375</span><span class="p">,</span> 
+  <span class="mf">0.0185273</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00570123</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.0212</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00712306</span><span class="p">,</span> <span class="mf">0.119758</span><span class="p">]])</span>
+<span class="n">displ_bm_point_2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">displ_bm_e1</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">displ_bm_e2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">displ_bm_e3</span><span class="p">[</span><span class="mi">1</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
+<span class="n">displ_1_fs_</span><span class="o">-</span><span class="n">displ_bm_point_2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[ 2.65351136e-08,  1.98906280e-09,  2.46164353e-08],
+       [ 1.98906279e-09,  3.91366976e-09,  2.13038065e-09],
+       [-3.46445379e-09,  2.51917199e-09, -1.49536539e-07]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># third obs_point   [0.3, 0.3, -1. ]</span>
+<span class="n">displ_1_fs_</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mf">0.0278836</span><span class="p">,</span> 
+  <span class="mf">0.00127375</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0154156</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.00127375</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0185273</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00570123</span><span class="p">],</span> 
+<span class="p">[</span><span class="o">-</span><span class="mf">0.0212</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00712306</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.119758</span><span class="p">]])</span>
+<span class="n">displ_bm_point_3</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">displ_bm_e1</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="n">displ_bm_e2</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="n">displ_bm_e3</span><span class="p">[</span><span class="mi">2</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
+<span class="n">displ_1_fs_</span><span class="o">-</span><span class="n">displ_bm_point_3</span>
+<span class="c1">#displ_bm_point_3</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[-2.65351136e-08, -1.98906280e-09,  2.46164353e-08],
+       [-1.98906279e-09, -3.91366976e-09,  2.13038065e-09],
+       [-3.46445379e-09,  2.51917199e-09,  1.49536539e-07]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># fourth obs_point   [1.3, 2.3, 0. ]</span>
+<span class="n">displ_1_fs_</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00128824</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00385178</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.00128824</span><span class="p">,</span> 
+  <span class="mf">0.00385178</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]])</span>
+<span class="n">displ_bm_point_4</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">displ_bm_e1</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="n">displ_bm_e2</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="n">displ_bm_e3</span><span class="p">[</span><span class="mi">3</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
+<span class="n">displ_1_fs_</span><span class="o">-</span><span class="n">displ_bm_point_4</span>
+<span class="n">displ_bm_point_4</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[ 0.        ,  0.        , -0.00128824],
+       [ 0.        ,  0.        , -0.00385178],
+       [ 0.00128824,  0.00385178,  0.        ]])
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now stresses</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">from_vect_to_stress</span><span class="p">(</span><span class="n">st</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">st</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">st</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="n">st</span><span class="p">[</span><span class="mi">4</span><span class="p">]],[</span><span class="n">st</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="n">st</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">st</span><span class="p">[</span><span class="mi">5</span><span class="p">]],[</span><span class="n">st</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span><span class="n">st</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span><span class="n">st</span><span class="p">[</span><span class="mi">2</span><span class="p">]]])</span>
+
+<span class="c1"># fourth obs_point   [1.3, 2.3, 0. ]  - along e_1</span>
+<span class="n">stress_1_fs_e1</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.00608067</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> 
+  <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.00387974</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.00608067</span><span class="p">,</span> <span class="mf">0.00387974</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]])</span>
+<span class="n">stress_bm_point_4_e1</span> <span class="o">=</span> <span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e1</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+<span class="n">stress_bm_point_4_e1</span><span class="o">-</span><span class="n">stress_1_fs_e1</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[ 0.00000000e+00,  0.00000000e+00,  4.17274835e-09],
+       [ 0.00000000e+00,  0.00000000e+00, -2.74359216e-09],
+       [ 4.17274835e-09, -2.74359216e-09,  0.00000000e+00]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># fourth obs_point   [1.3, 2.3, 0. ]  - along e_2</span>
+<span class="n">stress_1_fs_e2</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.00387974</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="mf">0.0160709</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.00387974</span><span class="p">,</span> <span class="mf">0.0160709</span><span class="p">,</span> 
+  <span class="mf">0.</span><span class="p">]])</span>
+<span class="n">stress_bm_point_4_e2</span> <span class="o">=</span> <span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e2</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+<span class="n">stress_bm_point_4_e2</span><span class="o">-</span><span class="n">stress_1_fs_e2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[ 0.00000000e+00,  0.00000000e+00, -2.74359216e-09],
+       [ 0.00000000e+00,  0.00000000e+00, -3.93091855e-08],
+       [-2.74359216e-09, -3.93091855e-08,  0.00000000e+00]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># fourth obs_point   [1.3, 2.3, 0. ]  - along e_3</span>
+<span class="n">stress_1_fs_e3</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.00712989</span><span class="p">,</span> <span class="mf">0.00332549</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.00332549</span><span class="p">,</span> <span class="mf">0.0156929</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> 
+  <span class="mf">0.0134252</span><span class="p">]])</span>
+<span class="n">stress_bm_point_4_e3</span> <span class="o">=</span> <span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e3</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+<span class="n">stress_bm_point_4_e3</span><span class="o">-</span><span class="n">stress_1_fs_e3</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[-1.75984662e-09, -9.23078993e-10,  0.00000000e+00],
+       [-9.23078993e-10,  5.25563866e-09,  0.00000000e+00],
+       [ 0.00000000e+00,  0.00000000e+00, -2.73554164e-08]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># third obs_point   [0.3, 0.3, -1. ]  - along e_1</span>
+<span class="n">stress_1_fs_e1</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mf">0.0207403</span><span class="p">,</span> <span class="mf">0.00713607</span><span class="p">,</span> <span class="mf">0.0118613</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.00713607</span><span class="p">,</span> <span class="mf">0.00902023</span><span class="p">,</span> 
+  <span class="mf">0.00606929</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0118613</span><span class="p">,</span> <span class="mf">0.00606929</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0871421</span><span class="p">]])</span>
+<span class="n">stress_bm_point_3_e1</span> <span class="o">=</span> <span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e1</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">stress_bm_point_3_e1</span><span class="o">-</span><span class="n">stress_1_fs_e1</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[ 8.96602907e-09, -1.89229991e-09, -2.52328335e-08],
+       [-1.89229991e-09,  1.34339999e-09, -3.00760078e-09],
+       [-2.52328335e-08, -3.00760078e-09, -1.74197790e-08]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># third obs_point   [0.3, 0.3, -1. ]  - along e_2</span>
+<span class="n">stress_1_fs_e2</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.00649485</span><span class="p">,</span> <span class="mf">0.010851</span><span class="p">,</span> <span class="mf">0.00606929</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.010851</span><span class="p">,</span> <span class="mf">0.00131676</span><span class="p">,</span> 
+  <span class="mf">0.057033</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.00606929</span><span class="p">,</span> <span class="mf">0.057033</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0424372</span><span class="p">]])</span>
+<span class="n">stress_bm_point_3_e2</span> <span class="o">=</span> <span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e2</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">stress_bm_point_3_e2</span><span class="o">-</span><span class="n">stress_1_fs_e2</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[ 3.37522244e-09,  1.24009991e-08, -3.00760075e-09],
+       [ 1.24009991e-08,  3.59694321e-10,  9.64714258e-09],
+       [-3.00760075e-09,  9.64714258e-09, -9.28870888e-09]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># third obs_point   [0.3, 0.3, -1. ]  - along e_3</span>
+<span class="n">stress_1_fs_e3</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.00817504</span><span class="p">,</span> <span class="mf">0.00619666</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0871421</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.00619666</span><span class="p">,</span> 
+  <span class="mf">0.0542824</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0424372</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.0871421</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0424372</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.410047</span><span class="p">]])</span>
+<span class="n">stress_bm_point_3_e3</span> <span class="o">=</span> <span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e3</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">stress_bm_point_3_e3</span><span class="o">-</span><span class="n">stress_1_fs_e3</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[-2.92712566e-09,  2.19130550e-09, -1.74197790e-08],
+       [ 2.19130550e-09, -3.09293945e-10, -9.28870888e-09],
+       [-1.74197790e-08, -9.28870888e-09, -2.09902929e-07]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># first obs_point   [0.3, 0.3, 0. ]  - along e_3</span>
+<span class="n">stress_1_fs_e3</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mf">1.4834</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.00766945</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.000324635</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.00766945</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.5359</span><span class="p">,</span> \
+<span class="o">-</span><span class="mf">0.0050124</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.000324635</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0050124</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.78277</span><span class="p">]])</span>  <span class="c1"># computed for x_3 = 0.0001 (not strictly 0) - so not correct for off diag terms</span>
+<span class="n">stress_bm_point_1_e3</span> <span class="o">=</span> <span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e3</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">stress_bm_point_1_e3</span><span class="o">-</span><span class="n">stress_1_fs_e3</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[-3.04932301e-05, -2.16988631e-05,  3.24633177e-04],
+       [-2.16988631e-05, -1.11418288e-02,  5.01239848e-03],
+       [ 3.24633177e-04,  5.01239848e-03,  1.39222333e-04]])
+</pre></div>
+</div>
+</div>
+</div>
+<p>At the points away from the element (points 2 to 4), BigWham and the direct integration agree to the digits given: the differences are at most about <span class="math notranslate nohighlight">\(2\times10^{-7}\)</span>, for the displacements and the stresses. At the first point, the direct integration was done at a small distance above the element (<span class="math notranslate nohighlight">\(x_3=10^{-5}\)</span> for the displacements, <span class="math notranslate nohighlight">\(10^{-4}\)</span> for the stresses), with a lower accuracy: the differences are of order <span class="math notranslate nohighlight">\(10^{-2}\)</span>.</p>
+</section>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="comparison-with-nikkhoo-walter">
+<h1>Comparison with Nikkhoo &amp; Walter<a class="headerlink" href="#comparison-with-nikkhoo-walter" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p>we offset the half-space kernel to -1000 to mimick full-space conditions</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The code of Nikkhoo &amp; Walter takes the Lamé constants as inputs: here <span class="math notranslate nohighlight">\(\mu=1\)</span> and <span class="math notranslate nohighlight">\(\lambda=7/3\)</span>, i.e. <span class="math notranslate nohighlight">\(\nu=\lambda/(2(\lambda+\mu))=0.35\)</span> and <span class="math notranslate nohighlight">\(E=2\mu(1+\nu)=2.7\)</span>, the same medium as above. The stresses below are computed with the corrected version of their code (update of 2016-10-18; here with its Python port <code class="docutils literal notranslate"><span class="pre">cutde</span></code>, which gives the same values).</p>
+<p>The first release of their code (<code class="docutils literal notranslate"><span class="pre">TDstressHS.m</span></code> / <code class="docutils literal notranslate"><span class="pre">TDstressFS.m</span></code> of 2014-07-30, supplementary data of <span class="bibtex-citation" id="id2">[<a class="reference internal" href="../../references.html#id8" title="M. Nikkhoo and T. R. Walter. Triangular dislocation: an analytical, artefact-free solution. Geophysical Journal International, 201(2):1119–1141, 2015. doi:10.1093/gji/ggv035.">Nikkhoo and Walter, 2015</a>]</span>) computed the Poisson’s ratio from the Lamé constants as <span class="math notranslate nohighlight">\(\nu=\mu/(2(\lambda+\mu))\)</span> instead of <span class="math notranslate nohighlight">\(\lambda/(2(\lambda+\mu))\)</span>, a formula valid only for <span class="math notranslate nohighlight">\(\lambda=\mu\)</span>: its strains were thus computed with <span class="math notranslate nohighlight">\(\nu=0.15\)</span>, while the stresses were formed with <span class="math notranslate nohighlight">\(\lambda=7/3\)</span>. The stresses obtained with that release, used in earlier versions of this notebook, differed from those of BigWham, of Pan et al. and of the direct integration (e.g. <span class="math notranslate nohighlight">\(\sigma_{13}=-1.249\)</span> instead of <span class="math notranslate nohighlight">\(-1.434\)</span> at point 1 for a unit displacement discontinuity along <span class="math notranslate nohighlight">\(\mathbf{e}_1\)</span>). The displacements, computed directly with <span class="math notranslate nohighlight">\(\nu\)</span>, were not affected.</p>
+<p>For this horizontal triangle, the axes of Nikkhoo &amp; Walter are strike <span class="math notranslate nohighlight">\(\mathbf{e}_2\)</span>, dip <span class="math notranslate nohighlight">\(-\mathbf{e}_1\)</span> and normal <span class="math notranslate nohighlight">\(\mathbf{e}_3\)</span>: a unit displacement discontinuity along <span class="math notranslate nohighlight">\(\mathbf{e}_1\)</span> is a dip slip of <span class="math notranslate nohighlight">\(-1\)</span>. Their Burgers vector is <span class="math notranslate nohighlight">\(\mathbf{u}^+ - \mathbf{u}^-\)</span>, as in BigWham.</p>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># point 1  All Displacement</span>
+<span class="n">disp_all_pt1_nw_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="p">[</span><span class="mf">0.5000</span> <span class="p">,</span>  <span class="o">-</span><span class="mf">0.0000</span>  <span class="p">,</span>  <span class="mf">0.0212</span><span class="p">],</span>
+  <span class="p">[</span> <span class="o">-</span><span class="mf">0.0000</span> <span class="p">,</span>   <span class="mf">0.5000</span>  <span class="p">,</span>  <span class="mf">0.0128</span><span class="p">],</span>
+   <span class="p">[</span><span class="o">-</span><span class="mf">0.0212</span> <span class="p">,</span>  <span class="o">-</span><span class="mf">0.0128</span>   <span class="p">,</span> <span class="mf">0.5000</span><span class="p">]])</span>
+<span class="n">displ_bm_point_1</span><span class="o">-</span><span class="n">disp_all_pt1_nw_</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([[-1.55135821e-09, -1.28185814e-11, -1.34192770e-05],
+       [-1.28185814e-11, -1.65737712e-09, -4.63192113e-05],
+       [ 1.34192770e-05,  4.63192113e-05, -2.67394606e-10]])
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># point 1   stress along e_1 in vector format</span>
+<span class="n">stress_pt1_e1_nw_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0000</span><span class="p">,</span> <span class="mf">0.0000</span><span class="p">,</span> <span class="mf">0.0000</span><span class="p">,</span> <span class="mf">0.0000</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.4336</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0090</span><span class="p">])</span>
+
+<span class="n">stress_bm_e1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"N&amp;W"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_pt1_e1_nw_</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bigwham"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e1</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N&amp;W
+[[ 0.      0.     -1.4336]
+ [ 0.      0.     -0.009 ]
+ [-1.4336 -0.009   0.    ]]
+Bigwham
+[[ 6.46366552e-09  3.30711486e-10 -1.43356378e+00]
+ [ 3.30711486e-10  2.80006592e-10 -8.97300701e-03]
+ [-1.43356378e+00 -8.97300701e-03 -1.82261408e-09]]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># point 1   stress along e_2 in vector format</span>
+<span class="n">stress_pt1_e2_nw_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0000</span><span class="p">,</span> <span class="mf">0.0000</span><span class="p">,</span> <span class="mf">0.0000</span><span class="p">,</span> <span class="mf">0.0000</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0090</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.5078</span><span class="p">])</span>
+<span class="n">stress_bm_e2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"N&amp;W"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_pt1_e2_nw_</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bigwham"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e2</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N&amp;W
+[[ 0.      0.     -0.009 ]
+ [ 0.      0.     -1.5078]
+ [-0.009  -1.5078  0.    ]]
+Bigwham
+[[ 4.06827886e-10  1.88875888e-10 -8.97300701e-03]
+ [ 1.88875888e-10  5.22578576e-09 -1.50777700e+00]
+ [-8.97300701e-03 -1.50777700e+00 -1.52232801e-09]]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># point 1   stress along e_3 in vector format</span>
+<span class="n">stress_pt1_e3_nw_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mf">1.4834</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.5470</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.7826</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0077</span><span class="p">,</span> <span class="mf">0.0000</span><span class="p">,</span> <span class="mf">0.0000</span><span class="p">])</span>
+<span class="n">stress_bm_e3</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"N&amp;W"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_pt1_e3_nw_</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bigwham"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e3</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N&amp;W
+[[-1.4834 -0.0077  0.    ]
+ [-0.0077 -1.547   0.    ]
+ [ 0.      0.     -1.7826]]
+Bigwham
+[[-1.48343049e+00 -7.69114886e-03 -1.82261408e-09]
+ [-7.69114886e-03 -1.54704183e+00 -1.52232801e-09]
+ [-1.82261408e-09 -1.52232801e-09 -1.78263078e+00]]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># point 2 </span>
+<span class="nb">print</span><span class="p">(</span><span class="n">obs_points</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">disp_all_pt2_nw_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="p">[</span><span class="mf">0.0279</span> <span class="p">,</span>  <span class="o">-</span><span class="mf">0.0013</span>  <span class="p">,</span> <span class="o">-</span><span class="mf">0.0154</span><span class="p">],</span>
+  <span class="p">[</span><span class="o">-</span><span class="mf">0.0013</span>  <span class="p">,</span>  <span class="mf">0.0185</span>  <span class="p">,</span> <span class="o">-</span><span class="mf">0.0057</span><span class="p">],</span>
+   <span class="p">[</span><span class="o">-</span><span class="mf">0.0212</span> <span class="p">,</span>  <span class="o">-</span><span class="mf">0.0071</span> <span class="p">,</span>   <span class="mf">0.1198</span><span class="p">]])</span>
+<span class="n">displ_bm_point_2</span><span class="o">-</span><span class="n">disp_all_pt2_nw_</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"N&amp;W disp"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">disp_all_pt2_nw_</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Biwgham disp"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">displ_bm_point_2</span><span class="p">)</span>
+
+<span class="c1"># point 2   stress along e_3 in vector format</span>
+<span class="n">stress_pt2_e3_nw_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0082</span><span class="p">,</span> <span class="mf">0.0543</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.4100</span><span class="p">,</span> <span class="mf">0.0062</span><span class="p">,</span> <span class="mf">0.0871</span><span class="p">,</span> <span class="mf">0.0424</span><span class="p">])</span>
+<span class="n">stress_bm_e3</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"N&amp;W - stress for tensile"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_pt2_e3_nw_</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bigwham - stress for tensile"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e3</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+
+<span class="c1"># point 2   stress along e_1 in vector format</span>
+<span class="n">stress_pt2_e1_nw_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0207</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0090</span><span class="p">,</span> <span class="mf">0.0871</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.0071</span><span class="p">,</span> <span class="mf">0.0119</span><span class="p">,</span> <span class="mf">0.0061</span><span class="p">])</span>
+<span class="n">stress_bm_e1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"N&amp;W - stress shear e_1"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_pt2_e1_nw_</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bigwham - stress for shear e_1"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e1</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0.3 0.3 1. ]
+N&amp;W disp
+[[ 0.0279 -0.0013 -0.0154]
+ [-0.0013  0.0185 -0.0057]
+ [-0.0212 -0.0071  0.1198]]
+Biwgham disp
+[[ 0.02788357 -0.00127375 -0.01541562]
+ [-0.00127375  0.0185273  -0.00570123]
+ [-0.0212     -0.00712306  0.11975815]]
+N&amp;W - stress for tensile
+[[ 0.0082  0.0062  0.0871]
+ [ 0.0062  0.0543  0.0424]
+ [ 0.0871  0.0424 -0.41  ]]
+Bigwham - stress for tensile
+[[ 0.00817504  0.00619666  0.08714212]
+ [ 0.00619666  0.0542824   0.04243721]
+ [ 0.08714212  0.04243721 -0.41004721]]
+N&amp;W - stress shear e_1
+[[ 0.0207 -0.0071  0.0119]
+ [-0.0071 -0.009   0.0061]
+ [ 0.0119  0.0061  0.0871]]
+Bigwham - stress for shear e_1
+[[ 0.02074029 -0.00713607  0.01186127]
+ [-0.00713607 -0.00902023  0.00606929]
+ [ 0.01186127  0.00606929  0.08714212]]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># largest difference between the stresses of Nikkhoo &amp; Walter (4 digits) and of BigWham</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="n">stress_pt1_e1_nw_</span><span class="p">,</span> <span class="n">stress_bm_e1</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="p">(</span><span class="n">stress_pt1_e2_nw_</span><span class="p">,</span> <span class="n">stress_bm_e2</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="p">(</span><span class="n">stress_pt1_e3_nw_</span><span class="p">,</span> <span class="n">stress_bm_e3</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+         <span class="p">(</span><span class="n">stress_pt2_e3_nw_</span><span class="p">,</span> <span class="n">stress_bm_e3</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="p">(</span><span class="n">stress_pt2_e1_nw_</span><span class="p">,</span> <span class="n">stress_bm_e1</span><span class="p">[</span><span class="mi">1</span><span class="p">])]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max |sigma_NW - sigma_BigWham|: </span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">pairs</span><span class="p">)</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>max |sigma_NW - sigma_BigWham|: 4.7e-05
+</pre></div>
+</div>
+</div>
+</div>
+<section id="comparison-with-pan-et-al-2014">
+<h2>Comparison with Pan et al (2014)<a class="headerlink" href="#comparison-with-pan-et-al-2014" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>mimicking the fullspace config by offsetting things down to -1000.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># point 2   stress along e_1 in vector format</span>
+<span class="n">stress_pan_e1_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0207</span> <span class="p">,</span>  <span class="o">-</span><span class="mf">0.0071</span>  <span class="p">,</span>  <span class="mf">0.0119</span> <span class="p">],[</span>
+    <span class="o">-</span><span class="mf">0.0071</span>  <span class="p">,</span> <span class="o">-</span><span class="mf">0.0090</span>  <span class="p">,</span>  <span class="mf">0.0061</span><span class="p">],[</span> <span class="mf">0.0119</span>  <span class="p">,</span>  <span class="mf">0.0061</span>   <span class="p">,</span> <span class="mf">0.0871</span><span class="p">]])</span>  
+
+<span class="n">stress_bm_e1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Pan - stress shear e_1"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">stress_pan_e1_</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Bigwham - stress for shear e_1"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_bm_e1</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Nikkhoo &amp; Walter - stress shear e_1"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">from_vect_to_stress</span><span class="p">(</span><span class="n">stress_pt2_e1_nw_</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Pan - stress shear e_1
+[[ 0.0207 -0.0071  0.0119]
+ [-0.0071 -0.009   0.0061]
+ [ 0.0119  0.0061  0.0871]]
+Bigwham - stress for shear e_1
+[[ 0.02074029 -0.00713607  0.01186127]
+ [-0.00713607 -0.00902023  0.00606929]
+ [ 0.01186127  0.00606929  0.08714212]]
+Nikkhoo &amp; Walter - stress shear e_1
+[[ 0.0207 -0.0071  0.0119]
+ [-0.0071 -0.009   0.0061]
+ [ 0.0119  0.0061  0.0871]]
+</pre></div>
+</div>
+</div>
+</div>
+<p>The displacements and the stresses of Nikkhoo &amp; Walter (corrected code) agree with BigWham to the 4 digits given, at points 1 and 2, as do the stresses of Pan et al. at point 2 and those of the direct integration above.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./infinite-medium/3d"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="blade_crack_tensile_T0.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Blade (rectangular) crack under uniform tension - displacement discontinuity solution</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../axisymmetric/uniform_tensile_penny_shaped_crack_axi.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Checks of different solutions for a triangular dislocation</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simple-triangle-to-the-plane-e-1-e-2">Simple triangle  // to the plane <span class="math notranslate nohighlight">\(e_1,\,e_2\)</span></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-with-results-from-diret-integration-of-fs-mma-kernels">Compare with results from diret integration of FS mma kernels</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-with-nikkhoo-walter">Comparison with Nikkhoo &amp; Walter</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-with-pan-et-al-2014">Comparison with Pan et al (2014)</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brice Lecampion
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+© Copyright 2025.
+</p>   
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1211 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Solving the boundary element system: bw.solve and preconditioners &#8212; BigWham Tutorials</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'getting-started/solvers_and_preconditioners';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Crack tips: tip correction and stress intensity factors" href="crack_tips_and_sif.html" />
+    <link rel="prev" title="First steps with BigWham: the 2D Griffith crack" href="bigwham_first_steps_griffith.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../frontmatter.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">BigWham Tutorials</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../frontmatter.html">
+                    Welcome
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Before starting</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installing bigwham4py and running the tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../conventions.html">Conventions of BigWham</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Starting with BigWham</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="bigwham_first_steps_griffith.html">First steps with BigWham: the 2D Griffith crack</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Solving the boundary element system: <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and preconditioners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crack_tips_and_sif.html">Crack tips: tip correction and stress intensity factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bematrix_toolbox.html">The BEMatrix object: kernels, frames, fields at points, saving and loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displacements_stresses_griffith_crack_2DS0.html">Elastic fields around a Griffith crack</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="meshing_with_gmsh.html">Meshes: gmsh and <code class="docutils literal notranslate"><span class="pre">bw.mesh</span></code></a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_problem_convergence_S0_vs_S1.html">Piece-wise constant versus piece-wise linear discretization - accuracy for uniform meshes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_problem_convergence_2DS0.html">Griffith crack: convergence of the piece-wise constant element (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_non_uniform_mesh_S0_vs_S1.html">Uniform vs non-uniform mesh size for a simple straigth crack : S0 vs S1 elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/displacements_stresses_griffith_crack_2DS1.html">Elastic field around a Griffith crack - 2D Piece-wise linear element</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/griffith_crack_S3DS0.html">Blade-like crack of finite height: the simplified 3D kernel S3DS0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/finite_dislocation_2d.html">Elastic fields around a finite dislocation segment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Arc_crack_isotropic_tension.html">Arc crack under remote uniform isotropic tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_2DS0.html">2d Bilby-Cottrell-Swinden-Dugdale Cohesive Crack example</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_2DS1.html">2D BCSD Crack example (2DS1)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_force_bc_2DS0.html">2d BCSD Crack inverse problem (2DS0)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/2d/Dugdale_crack_force_bc_2DS1.html">2D BCSD Crack inverse problem example (2DS1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - 3D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/displacements_stresses_penny_shaped_crack_tensile.html">Elastic field around a penny-shaped (radial) crack under uniform tension</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/penny_shaped_crack_tensile_R0.html">Penny-shaped crack under uniform tension - solution on a cartesian mesh made of square elements</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/blade_crack_tensile_T0.html">Blade (rectangular) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/3d/triangular_dislocation_T0_fs_checks.html">Checks of different solutions for a triangular dislocation</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Infinite medium - axisymmetric</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/uniform_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under remote uniform tension - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/PtLoad_tensile_penny_shaped_crack_axi.html">Penny-shaped crack under point load tension (at origin) - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/CentralRegionLoaded_tensile_penny_shaped_crack_axi.html">Penny-shaped crack tension over a finite region at its center - axisymmetric mode I crack problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../infinite-medium/axisymmetric/CentralRegionLoaded_unidirectional_shear_penny_shaped_crack_axi.html">Penny-shaped crack under unidirectional shear over a finite region at its center - axisymmetric shear crack problem</a></li>
+
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Half space</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../half-space/half_space_deep_penny_shaped_crack_tensile_T0.html">Penny-shaped (radial) crack under uniform tension - displacement discontinuity solution</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../half-space/half_penny_surface_crack.html">Half-penny-shaped surface crack in a half space</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Bodies with a boundary - 2D</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../bounded-bodies/2d/uniaxial_pull_2d.html">Uniaxial pull of a rectangle</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Performance</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../performance/bigwham_hmat_computational_scaling_griffith.html">Hierarchical matrix scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance/penny_shaped_crack_threading_timing.html">Effect of the number of threads: penny-shaped crack</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/getting-started/solvers_and_preconditioners.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Solving the boundary element system: bw.solve and preconditioners</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bw-solve-and-solveinfo"><code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and <code class="docutils literal notranslate"><span class="pre">SolveInfo</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preconditioners-from-the-near-field">Preconditioners from the near field</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-a-griffith-crack">2D: a Griffith crack</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uniform-meshes-100-1-000-and-10-000-elements">Uniform meshes: 100, 1’000 and 10’000 elements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-gmres-restart-length">The GMRES restart length</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-graded-mesh-when-jacobi-helps">A graded mesh: when Jacobi helps</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-a-penny-shaped-crack">3D: a penny-shaped crack</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-bigwham-documentation-says-beyond-cracks-alone">What the BigWham documentation says beyond cracks alone</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-choosing-a-solver-and-a-preconditioner">Summary: choosing a solver and a preconditioner</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="solving-the-boundary-element-system-bw-solve-and-preconditioners">
+<h1>Solving the boundary element system: <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and preconditioners<a class="headerlink" href="#solving-the-boundary-element-system-bw-solve-and-preconditioners" title="Link to this heading">#</a></h1>
+<p>A <code class="docutils literal notranslate"><span class="pre">BEMatrix</span></code> is a hierarchical matrix (H-matrix): its far field is stored as low-rank blocks, and the dense matrix is never formed. What it provides is the product <span class="math notranslate nohighlight">\(\mathbb{E}_H \cdot \mathbf{x}\)</span> (it is a SciPy <code class="docutils literal notranslate"><span class="pre">LinearOperator</span></code>). The system <span class="math notranslate nohighlight">\(\mathbb{E}_H \cdot \Delta\mathbf{u} = \mathbf{b}\)</span> is therefore solved with an iterative (Krylov) method, which needs only matrix-vector products, and the number of iterations depends on a preconditioner.</p>
+<p>In this notebook we:</p>
+<ul class="simple">
+<li><p>describe <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and the record it returns (<code class="docutils literal notranslate"><span class="pre">SolveInfo</span></code>);</p></li>
+<li><p>describe the three preconditioners that bigwham4py builds from the near field of the H-matrix: Jacobi, block-Jacobi and an incomplete LU (ILU);</p></li>
+<li><p>measure iterations, time and accuracy for a 2D Griffith crack (100 to 10’000 elements, uniform and graded meshes) and for a 3D penny-shaped crack (triangles), with GMRES and BiCGStab.</p></li>
+</ul>
+<p>The measurements below are for cracks alone (the hypersingular operator <span class="math notranslate nohighlight">\(\mathbb{E}_H\)</span>). Systems with a finite boundary (<code class="docutils literal notranslate"><span class="pre">ElasticSystem</span></code>) behave differently; what the BigWham documentation reports for them is summarised at the end.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial</span><span class="w"> </span><span class="kn">import</span> <span class="n">Delaunay</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">bigwham4py</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">bw</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bwtutorials.solutions.griffith_crack</span><span class="w"> </span><span class="kn">import</span> <span class="n">width_griffith</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bwtutorials.solutions.penny_shaped_crack_uniform</span><span class="w"> </span><span class="kn">import</span> <span class="n">width</span> <span class="k">as</span> <span class="n">width_penny</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="bw-solve-and-solveinfo">
+<h2><code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and <code class="docutils literal notranslate"><span class="pre">SolveInfo</span></code><a class="headerlink" href="#bw-solve-and-solveinfo" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"gmres"</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">x0</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">restart</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A</span></code> is any square operator: a <code class="docutils literal notranslate"><span class="pre">BEMatrix</span></code>, the operator returned by <code class="docutils literal notranslate"><span class="pre">H.with_tip_correction()</span></code>, an <code class="docutils literal notranslate"><span class="pre">ElasticSystem</span></code>, or any SciPy <code class="docutils literal notranslate"><span class="pre">LinearOperator</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">method</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;gmres&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;bicgstab&quot;</span></code> (the SciPy implementations).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">M</span></code> is the preconditioner: <code class="docutils literal notranslate"><span class="pre">None</span></code>, a <code class="docutils literal notranslate"><span class="pre">LinearOperator</span></code> approximating <span class="math notranslate nohighlight">\(A^{-1}\)</span>, or one of the strings <code class="docutils literal notranslate"><span class="pre">&quot;jacobi&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;block-jacobi&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ilu&quot;</span></code>, in which case <code class="docutils literal notranslate"><span class="pre">A.preconditioner(M)</span></code> is built with its default options.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rtol</span></code> is the relative tolerance on the residual; <code class="docutils literal notranslate"><span class="pre">maxiter</span></code> the maximum number of iterations (for GMRES, of restart cycles); <code class="docutils literal notranslate"><span class="pre">restart</span></code> the GMRES restart length (SciPy’s default, 20, if <code class="docutils literal notranslate"><span class="pre">None</span></code>).</p></li>
+</ul>
+<p>The second output, <code class="docutils literal notranslate"><span class="pre">SolveInfo</span></code>, records what the solve did:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>field</p></th>
+<th class="head"><p>meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> if the tolerance was reached</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">iterations</span></code></p></td>
+<td><p>Krylov iterations (GMRES: inner iterations, summed over the restart cycles)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_products</span></code></p></td>
+<td><p>products by the operator during the solve</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">residual</span></code></p></td>
+<td><p>true relative residual <span class="math notranslate nohighlight">\(\lVert \mathbf{b} - A\mathbf{x}\rVert / \lVert \mathbf{b} \rVert\)</span>, recomputed after the solve</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">time</span></code></p></td>
+<td><p>wall time of the solve (the preconditioner is built before, and is not included)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">history</span></code></p></td>
+<td><p>GMRES only: the preconditioned relative residual at each iteration (empty for BiCGStab)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A BiCGStab iteration costs two products by the operator, a GMRES iteration one: <code class="docutils literal notranslate"><span class="pre">n_products</span></code> (and <code class="docutils literal notranslate"><span class="pre">time</span></code>) are the fair comparison between the two methods, not <code class="docutils literal notranslate"><span class="pre">iterations</span></code>.</p>
+</section>
+<section id="preconditioners-from-the-near-field">
+<h2>Preconditioners from the near field<a class="headerlink" href="#preconditioners-from-the-near-field" title="Link to this heading">#</a></h2>
+<p>The H-matrix keeps the interactions of nearby elements as full-rank blocks: its near field, returned as a sparse matrix by <code class="docutils literal notranslate"><span class="pre">H.full_blocks()</span></code> (computed once, then cached). The preconditioners are built from it, as methods of the operator:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">H.jacobi_preconditioner()</span></code>: the inverse of the diagonal of the near field;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">H.jacobi_preconditioner(block=True)</span></code>: block-Jacobi, the inverse of the <span class="math notranslate nohighlight">\(d \times d\)</span> diagonal blocks (<span class="math notranslate nohighlight">\(d\)</span> = <code class="docutils literal notranslate"><span class="pre">H.block_size</span></code>, the number of DD components per element), which couples the components of each element;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">H.ilu_preconditioner(radius=&quot;auto&quot;,</span> <span class="pre">row_drop=None,</span> <span class="pre">drop_tol=1e-4,</span> <span class="pre">fill_factor=10.0)</span></code>: an incomplete LU factorisation (SciPy <code class="docutils literal notranslate"><span class="pre">spilu</span></code>) of the near field, after two optional truncations:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">radius</span></code>: a distance cut, which keeps the entry between elements <span class="math notranslate nohighlight">\(i\)</span> and <span class="math notranslate nohighlight">\(j\)</span> only if <span class="math notranslate nohighlight">\(|\mathbf{x}_i - \mathbf{x}_j| &lt; \text{radius}\,(h_i+h_j)/2\)</span> (<span class="math notranslate nohighlight">\(h\)</span>: element length, <span class="math notranslate nohighlight">\(\sqrt{\text{area}}\)</span> in 3D). <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> means 4 element sizes in 3D and no cut in 2D;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">row_drop</span></code>: the entries smaller than <code class="docutils literal notranslate"><span class="pre">row_drop</span></code> times the largest entry of their row are removed (the diagonal is kept). <code class="docutils literal notranslate"><span class="pre">None</span></code> means 0.01 without a distance cut (2D) and 0 with one (3D);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">drop_tol</span></code>, <code class="docutils literal notranslate"><span class="pre">fill_factor</span></code>: the options of <code class="docutils literal notranslate"><span class="pre">spilu</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">H.preconditioner(kind,</span> <span class="pre">**options)</span></code> builds any of them by name (<code class="docutils literal notranslate"><span class="pre">&quot;jacobi&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;block-jacobi&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ilu&quot;</span></code>).</p></li>
+</ul>
+<p>The reasons for these defaults are in the BigWham documentation (<code class="docutils literal notranslate"><span class="pre">docs/near_field_preconditioners.md</span></code>). In 3D, the near field of an H-matrix ends where its full-rank blocks end, at distances that vary from one pair of clusters to the next. For the single-layer operator this irregular cut makes the near field indefinite and its ILU fails; a cut at a fixed radius keeps it definite. In 2D the <span class="math notranslate nohighlight">\(\ln r\)</span> kernel is not definite under such a cut, so the whole near field is kept, with the 1 % magnitude drop.</p>
+<p>Passing <code class="docutils literal notranslate"><span class="pre">M=&quot;ilu&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> builds the preconditioner at each call. When several right-hand sides are solved with the same operator, it is cheaper to build it once, <code class="docutils literal notranslate"><span class="pre">M</span> <span class="pre">=</span> <span class="pre">H.preconditioner(&quot;ilu&quot;)</span></code>, and to pass the <code class="docutils literal notranslate"><span class="pre">LinearOperator</span></code>. We do so below, and time the construction separately.</p>
+<p>We use one helper that builds each preconditioner once, solves with both methods, and prints one row per solve.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">HEADER</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'preconditioner'</span><span class="si">:</span><span class="s2">24s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'method'</span><span class="si">:</span><span class="s2">9s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'conv.'</span><span class="si">:</span><span class="s2">6s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'iter.'</span><span class="si">:</span><span class="s2">&gt;6s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'products'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2">"</span>
+          <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="s1">'solve(s)'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'prec.(s)'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'error'</span><span class="si">:</span><span class="s2">&gt;10s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">cases</span><span class="p">,</span> <span class="n">error</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""For each case (label, kind, options): build the preconditioner (kind None: none),</span>
+<span class="sd">    solve A x = b with GMRES and BiCGStab (rtol 1e-8), print a row per solve with the</span>
+<span class="sd">    error(x) on the solution. maxiter: {(kind, method): cap}. Returns {(label, method): info}."""</span>
+    <span class="n">maxiter</span> <span class="o">=</span> <span class="n">maxiter</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">infos</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">HEADER</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">options</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">:</span>
+        <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">M</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">preconditioner</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">options</span> <span class="ow">or</span> <span class="p">{}))</span> <span class="k">if</span> <span class="n">kind</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">t_prec</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
+        <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"gmres"</span><span class="p">,</span> <span class="s2">"bicgstab"</span><span class="p">):</span>
+            <span class="n">cap</span> <span class="o">=</span> <span class="n">maxiter</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">kind</span><span class="p">,</span> <span class="n">method</span><span class="p">),</span> <span class="mi">300</span> <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"gmres"</span> <span class="k">else</span> <span class="mi">3000</span><span class="p">)</span>
+            <span class="n">x</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="n">M</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="n">cap</span><span class="p">)</span>
+            <span class="n">infos</span><span class="p">[</span><span class="n">label</span><span class="p">,</span> <span class="n">method</span><span class="p">]</span> <span class="o">=</span> <span class="n">info</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">24s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">method</span><span class="si">:</span><span class="s2">9s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">converged</span><span class="p">)</span><span class="si">:</span><span class="s2">6s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">iterations</span><span class="si">:</span><span class="s2">6d</span><span class="si">}</span><span class="s2">"</span>
+                  <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">n_products</span><span class="si">:</span><span class="s2">8d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">time</span><span class="si">:</span><span class="s2">8.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">t_prec</span><span class="si">:</span><span class="s2">8.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">error</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="si">:</span><span class="s2">10.3e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">infos</span>
+
+
+<span class="n">CASES</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"none"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"jacobi"</span><span class="p">,</span> <span class="s2">"jacobi"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+         <span class="p">(</span><span class="s2">"block-jacobi"</span><span class="p">,</span> <span class="s2">"block-jacobi"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="s2">"ilu"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="d-a-griffith-crack">
+<h2>2D: a Griffith crack<a class="headerlink" href="#d-a-griffith-crack" title="Link to this heading">#</a></h2>
+<p>A straight crack <span class="math notranslate nohighlight">\(|x_1| &lt; a\)</span> in plane strain, loaded by a uniform pressure <span class="math notranslate nohighlight">\(p\)</span> on its faces, discretised with piece-wise constant elements (<code class="docutils literal notranslate"><span class="pre">2DS0-H</span></code>). With the sign convention of BigWham 2.0 (DD <span class="math notranslate nohighlight">\(= \mathbf{u}^+ - \mathbf{u}^-\)</span>, <span class="math notranslate nohighlight">\(\mathbb{E}_H \cdot \Delta\mathbf{u} = \boldsymbol{\sigma}\cdot\mathbf{n}\)</span>), the system is <span class="math notranslate nohighlight">\(\mathbb{E}_H \cdot \Delta\mathbf{u} = -(0, p)\)</span> in the local frame (shear, normal) of each element. The opening is</p>
+<div class="math notranslate nohighlight">
+\[
+w(x_1) = \frac{4(1-\nu^2)\,p}{E}\sqrt{a^2 - x_1^2},
+\]</div>
+<p>(<code class="docutils literal notranslate"><span class="pre">width_griffith</span></code>), against which we measure the relative <span class="math notranslate nohighlight">\(L_2\)</span> error at the collocation points.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">G</span><span class="p">,</span> <span class="n">nu</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.25</span>
+<span class="n">E</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">G</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">nu</span><span class="p">)</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">straight_crack</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Segments joining the nodes x (increasing) on the x1 axis."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">)],</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">griffith</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""BEMatrix, right-hand side and exact opening at the collocation points."""</span>
+    <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span> <span class="o">=</span> <span class="n">straight_crack</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">BEMatrix</span><span class="p">(</span><span class="s2">"2DS0-H"</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="p">[</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">],</span> <span class="n">max_leaf_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">eta</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">eps_aca</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span>
+                    <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">conn</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="n">b</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">p</span>  <span class="c1"># local (shear, normal): H . DD = -(0, p)</span>
+    <span class="n">xc</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">getCollocationPoints</span><span class="p">()[:,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">width_griffith</span><span class="p">(</span><span class="n">xc</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">opening_error</span><span class="p">(</span><span class="n">dd</span><span class="p">,</span> <span class="n">w_exact</span><span class="p">):</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">dd</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w</span> <span class="o">-</span> <span class="n">w_exact</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w_exact</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="uniform-meshes-100-1-000-and-10-000-elements">
+<h3>Uniform meshes: 100, 1’000 and 10’000 elements<a class="headerlink" href="#uniform-meshes-100-1-000-and-10-000-elements" title="Link to this heading">#</a></h3>
+<p>We solve with each preconditioner and each method, to a relative residual of <span class="math notranslate nohighlight">\(10^{-8}\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">uniform</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">):</span>
+    <span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">w_exact</span> <span class="o">=</span> <span class="n">griffith</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">H</span><span class="o">.</span><span class="n">full_blocks</span><span class="p">()</span>  <span class="c1"># near field, extracted once (cached)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> elements (</span><span class="si">{</span><span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> unknowns), compression ratio </span><span class="si">{</span><span class="n">H</span><span class="o">.</span><span class="n">getCompression</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">,"</span>
+          <span class="sa">f</span><span class="s2">" near field extracted in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+    <span class="n">uniform</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">CASES</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">dd</span><span class="p">:</span> <span class="n">opening_error</span><span class="p">(</span><span class="n">dd</span><span class="p">,</span> <span class="n">w_exact</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>100 elements (200 unknowns), compression ratio 0.735, near field extracted in 0.001 s
+preconditioner           method    conv.   iter. products solve(s) prec.(s)      error
+none                     gmres     True       51       54    0.005    0.000  1.123e-02
+none                     bicgstab  True       23       47    0.002    0.000  1.123e-02
+jacobi                   gmres     True       51       54    0.004    0.000  1.123e-02
+jacobi                   bicgstab  True       23       47    0.002    0.000  1.123e-02
+block-jacobi             gmres     True       51       54    0.004    0.000  1.123e-02
+block-jacobi             bicgstab  True       23       47    0.002    0.000  1.123e-02
+ilu                      gmres     True        8        9    0.001    0.000  1.123e-02
+ilu                      bicgstab  True        4        9    0.000    0.000  1.123e-02
+
+1000 elements (2000 unknowns), compression ratio 0.159, near field extracted in 0.003 s
+preconditioner           method    conv.   iter. products solve(s) prec.(s)      error
+none                     gmres     True      413      434    0.048    0.000  1.300e-03
+none                     bicgstab  True       75      151    0.009    0.000  1.300e-03
+jacobi                   gmres     True      413      434    0.046    0.000  1.300e-03
+jacobi                   bicgstab  True       72      144    0.009    0.000  1.300e-03
+block-jacobi             gmres     True      413      434    0.049    0.001  1.300e-03
+block-jacobi             bicgstab  True       76      153    0.010    0.001  1.300e-03
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ilu                      gmres     True       28       30    0.004    0.005  1.300e-03
+ilu                      bicgstab  True       18       37    0.003    0.005  1.300e-03
+
+10000 elements (20000 unknowns), compression ratio 0.021, near field extracted in 0.024 s
+preconditioner           method    conv.   iter. products solve(s) prec.(s)      error
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                     gmres     True     3847     4040    2.556    0.000  1.455e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                     bicgstab  True      238      477    0.247    0.000  1.455e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>jacobi                   gmres     True     3847     4040    2.664    0.004  1.455e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>jacobi                   bicgstab  True      240      481    0.260    0.004  1.455e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>block-jacobi             gmres     True     3847     4040    2.862    0.010  1.455e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>block-jacobi             bicgstab  True      244      489    0.292    0.010  1.455e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ilu                      gmres     True      259      272    0.288    0.037  1.455e-04
+ilu                      bicgstab  True       60      121    0.116    0.037  1.455e-04
+</pre></div>
+</div>
+</div>
+</div>
+<p>The measured iterations (GMRES / BiCGStab). The GMRES counts are reproducible; the BiCGStab counts vary by a few per cent from one run to the next (the products are summed in parallel, so their round-off changes, and BiCGStab is sensitive to it): where they varied, the table gives the range over four runs. Times depend on the machine.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>elements</p></th>
+<th class="head"><p>none (GMRES / BiCGStab)</p></th>
+<th class="head"><p>Jacobi</p></th>
+<th class="head"><p>block-Jacobi</p></th>
+<th class="head"><p>ILU</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>100</p></td>
+<td><p>51 / 23</p></td>
+<td><p>51 / 23</p></td>
+<td><p>51 / 23</p></td>
+<td><p>8 / 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>1’000</p></td>
+<td><p>413 / 74–80</p></td>
+<td><p>413 / 74–76</p></td>
+<td><p>413 / 75–76</p></td>
+<td><p>28 / 18</p></td>
+</tr>
+<tr class="row-even"><td><p>10’000</p></td>
+<td><p>3847 / 225–248</p></td>
+<td><p>3847 / 244–249</p></td>
+<td><p>3847 / 218–245</p></td>
+<td><p>259 / 63</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>What they show:</p>
+<ul class="simple">
+<li><p><strong>The solution does not depend on the solver.</strong> Every solve reaches the tolerance, and the error on the opening is the discretisation error: <span class="math notranslate nohighlight">\(1.12\times10^{-2}\)</span>, <span class="math notranslate nohighlight">\(1.30\times10^{-3}\)</span> and <span class="math notranslate nohighlight">\(1.46\times10^{-4}\)</span> for 100, 1’000 and 10’000 elements (first order, as expected for piece-wise constant elements, whose tip elements do not represent the <span class="math notranslate nohighlight">\(\sqrt{d}\)</span> opening).</p></li>
+<li><p><strong>Without a preconditioner the iterations grow with the number of elements</strong>, roughly in proportion to it for GMRES. The hypersingular operator is of order +1: the condition number of its matrix grows like <span class="math notranslate nohighlight">\(1/h\)</span>.</p></li>
+<li><p><strong>On a uniform straight crack, Jacobi and block-Jacobi change nothing for GMRES.</strong> All elements have the same length and orientation, so the diagonal of the near field is a constant (checked in the next cell), and so are its <span class="math notranslate nohighlight">\(2\times 2\)</span> blocks. A preconditioner that is a multiple of the identity leaves the Krylov iterates of GMRES unchanged (for BiCGStab, round-off alone makes the small differences).</p></li>
+<li><p><strong>The ILU of the near field divides the GMRES iterations by 6 to 15, and the BiCGStab iterations by 3.5 to 6.</strong> Its iterations grow with refinement too (8, 28, 259 for GMRES).</p></li>
+<li><p><strong>BiCGStab needs fewer products than restarted GMRES here</strong> (about 450 against 4040 without a preconditioner at 10’000 elements; 127 against 272 with the ILU). This is mostly due to the GMRES restart length, examined below.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">w_exact</span> <span class="o">=</span> <span class="n">griffith</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="mi">1001</span><span class="p">))</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">full_blocks</span><span class="p">()</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"uniform mesh, 1000 elements: diagonal of the near field between </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>uniform mesh, 1000 elements: diagonal of the near field between -424.413182 and -424.413182
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-gmres-restart-length">
+<h3>The GMRES restart length<a class="headerlink" href="#the-gmres-restart-length" title="Link to this heading">#</a></h3>
+<p>GMRES builds an orthogonal basis of the Krylov space, one vector per iteration; restarted GMRES(<span class="math notranslate nohighlight">\(m\)</span>) discards it every <span class="math notranslate nohighlight">\(m\)</span> iterations to bound memory and cost. SciPy’s default is <span class="math notranslate nohighlight">\(m = 20\)</span>, short for a system that needs hundreds of iterations. On the 10’000-element mesh:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">w_exact</span> <span class="o">=</span> <span class="n">griffith</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="mi">10001</span><span class="p">))</span>
+<span class="n">M_ilu</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">preconditioner</span><span class="p">(</span><span class="s2">"ilu"</span><span class="p">)</span>
+<span class="n">histories</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'preconditioner'</span><span class="si">:</span><span class="s2">15s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'restart'</span><span class="si">:</span><span class="s2">&gt;7s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'iter.'</span><span class="si">:</span><span class="s2">&gt;6s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'products'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'solve(s)'</span><span class="si">:</span><span class="s2">&gt;8s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">M</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"none"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="s2">"ilu"</span><span class="p">,</span> <span class="n">M_ilu</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">restart</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">):</span>
+        <span class="n">dd</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"gmres"</span><span class="p">,</span> <span class="n">M</span><span class="o">=</span><span class="n">M</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">,</span> <span class="n">restart</span><span class="o">=</span><span class="n">restart</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">info</span><span class="o">.</span><span class="n">converged</span>
+        <span class="n">histories</span><span class="p">[</span><span class="n">label</span><span class="p">,</span> <span class="n">restart</span><span class="p">]</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">history</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">15s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">restart</span><span class="si">:</span><span class="s2">7d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">iterations</span><span class="si">:</span><span class="s2">6d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">n_products</span><span class="si">:</span><span class="s2">8d</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">time</span><span class="si">:</span><span class="s2">8.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>preconditioner  restart  iter. products solve(s)
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                 20   3847     4040    2.692
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                 50   1693     1727    1.478
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                100    849      858    1.006
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ilu                  20    259      272    0.283
+ilu                  50    136      139    0.169
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ilu                 100     84       85    0.122
+</pre></div>
+</div>
+</div>
+</div>
+<p>With a restart of 100, GMRES needs 849 iterations without a preconditioner (against 3847) and 84 with the ILU (against 259), fewer products than BiCGStab with the ILU (85 against about 127). The cost is memory: <span class="math notranslate nohighlight">\(m\)</span> vectors of the size of the system, negligible here (100 vectors of 20’000 entries) but not for very large 3D systems.</p>
+<p>The convergence history (<code class="docutils literal notranslate"><span class="pre">info.history</span></code>, GMRES only) shows the restarts: the residual stagnates at the end of each cycle.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">restart</span><span class="p">),</span> <span class="n">history</span> <span class="ow">in</span> <span class="n">histories</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">restart</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">history</span><span class="p">,</span> <span class="s2">"-"</span> <span class="k">if</span> <span class="n">restart</span> <span class="o">==</span> <span class="mi">20</span> <span class="k">else</span> <span class="s2">"--"</span><span class="p">,</span>
+                    <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'no preconditioner'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'none'</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'ILU'</span><span class="si">}</span><span class="s2">, restart </span><span class="si">{</span><span class="n">restart</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"GMRES iteration"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"preconditioned relative residual"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Griffith crack, 10'000 elements (2DS0)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/15d75ab54d25118f16ddd195f26571e74a134e36d93f5e46a5ec6e3bb02b0051.png" src="../_images/15d75ab54d25118f16ddd195f26571e74a134e36d93f5e46a5ec6e3bb02b0051.png" />
+</div>
+</div>
+</section>
+<section id="a-graded-mesh-when-jacobi-helps">
+<h3>A graded mesh: when Jacobi helps<a class="headerlink" href="#a-graded-mesh-when-jacobi-helps" title="Link to this heading">#</a></h3>
+<p>Meshes refined toward the tips are common (the opening varies fastest there). We use the nodes <span class="math notranslate nohighlight">\(x_k = -a\cos(k\pi/n)\)</span>, whose elements shrink from about <span class="math notranslate nohighlight">\(\pi a / n\)</span> at the centre to about <span class="math notranslate nohighlight">\(\pi^2 a / (2n^2)\)</span> at the tips. The diagonal of <span class="math notranslate nohighlight">\(\mathbb{E}_H\)</span> scales like <span class="math notranslate nohighlight">\(E'/h\)</span>, so it now varies by a factor of about <span class="math notranslate nohighlight">\(2n/\pi\)</span> along the crack, and the diagonal preconditioners correct this scaling.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">graded</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="c1"># without a preconditioner the solves are capped: they do not converge at 10'000 elements</span>
+<span class="n">caps</span> <span class="o">=</span> <span class="p">{(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"gmres"</span><span class="p">):</span> <span class="mi">50</span><span class="p">,</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"bicgstab"</span><span class="p">):</span> <span class="mi">1000</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">):</span>
+    <span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">w_exact</span> <span class="o">=</span> <span class="n">griffith</span><span class="p">(</span><span class="o">-</span><span class="n">a</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="p">))</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">full_blocks</span><span class="p">()</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">graded mesh, </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> elements: |diagonal| from </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">graded</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">CASES</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">dd</span><span class="p">:</span> <span class="n">opening_error</span><span class="p">(</span><span class="n">dd</span><span class="p">,</span> <span class="n">w_exact</span><span class="p">),</span> <span class="n">caps</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>graded mesh, 1000 elements: |diagonal| from 270 to 1.72e+05
+preconditioner           method    conv.   iter. products solve(s) prec.(s)      error
+none                     gmres     False    1000     1050    0.114    0.000  6.107e-02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                     bicgstab  False    1000     2000    0.115    0.000  1.710e-03
+jacobi                   gmres     True      197      207    0.022    0.001  1.711e-03
+jacobi                   bicgstab  True       66      133    0.008    0.001  1.711e-03
+block-jacobi             gmres     True      197      207    0.024    0.002  1.711e-03
+block-jacobi             bicgstab  True       65      131    0.009    0.002  1.711e-03
+ilu                      gmres     True       29       31    0.004    0.006  1.711e-03
+ilu                      bicgstab  True       15       31    0.003    0.006  1.711e-03
+
+graded mesh, 10000 elements: |diagonal| from 2.7e+03 to 1.72e+07
+preconditioner           method    conv.   iter. products solve(s) prec.(s)      error
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                     gmres     False    1000     1050    0.704    0.000  9.514e-01
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                     bicgstab  False    1000     2000    1.119    0.000  5.371e-01
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>jacobi                   gmres     True     1021     1073    0.773    0.003  1.714e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>jacobi                   bicgstab  True      188      377    0.233    0.003  1.714e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>block-jacobi             gmres     True     1080     1134    0.853    0.011  1.714e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>block-jacobi             bicgstab  True      183      367    0.233    0.011  1.714e-04
+ilu                      gmres     True      141      149    0.153    0.036  1.714e-04
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ilu                      bicgstab  True       44       88    0.080    0.036  1.714e-04
+</pre></div>
+</div>
+</div>
+</div>
+<p>On the graded mesh:</p>
+<ul class="simple">
+<li><p>without a preconditioner, neither method converges within the cap of 1000 iterations, at 1’000 or at 10’000 elements (in a separate test, GMRES needed 5444 iterations at 1’000 elements);</p></li>
+<li><p>Jacobi and block-Jacobi now matter: 197 GMRES iterations at 1’000 elements and about 1100 at 10’000 (1080 with Jacobi; between 1080 and 1162 with block-Jacobi from run to run), 65 and about 180 with BiCGStab;</p></li>
+<li><p>the ILU stays the most effective: 29 and 141 GMRES iterations, 15 and 44 BiCGStab iterations;</p></li>
+<li><p>the error on the opening is again independent of the solver (<span class="math notranslate nohighlight">\(1.71\times10^{-3}\)</span> and <span class="math notranslate nohighlight">\(1.71\times10^{-4}\)</span>). It is not smaller than on the uniform mesh: without the tip correction, the tip elements remain too open whatever their size, and the graded mesh puts more collocation points where the relative error is largest (see the notebook on crack tips).</p></li>
+</ul>
+</section>
+</section>
+<section id="d-a-penny-shaped-crack">
+<h2>3D: a penny-shaped crack<a class="headerlink" href="#d-a-penny-shaped-crack" title="Link to this heading">#</a></h2>
+<p>A circular crack of radius <span class="math notranslate nohighlight">\(a\)</span> in the plane <span class="math notranslate nohighlight">\(x_3 = 0\)</span>, under a uniform pressure <span class="math notranslate nohighlight">\(p\)</span>, discretised with constant triangles (<code class="docutils literal notranslate"><span class="pre">3DT0-H</span></code>). The opening is <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../references.html#id6" title="I. N. Sneddon. The distribution of stress in the neighbourhood of a crack in an elastic solid. Proceedings of the Royal Society of London A, 187(1009):229–260, 1946. doi:10.1098/rspa.1946.0077.">Sneddon, 1946</a>]</span></p>
+<div class="math notranslate nohighlight">
+\[
+w(r) = \frac{8(1-\nu^2)\,p}{\pi E}\sqrt{a^2 - r^2}.
+\]</div>
+<p>We triangulate the disk with NumPy and SciPy: the centre and <span class="math notranslate nohighlight">\(n\)</span> concentric rings of <span class="math notranslate nohighlight">\(6k\)</span> nodes (<span class="math notranslate nohighlight">\(k = 1, \dots, n\)</span>), joined by a Delaunay triangulation. The vertices of each triangle are ordered counterclockwise seen from <span class="math notranslate nohighlight">\(+\mathbf{e}_3\)</span>, so that the normals are <span class="math notranslate nohighlight">\(+\mathbf{e}_3\)</span>: the + face of the crack is its upper face. We check this with <code class="docutils literal notranslate"><span class="pre">get_element_normals</span></code>.</p>
+<p>The outer nodes lie on the circle, so the mesh is an inscribed polygon slightly smaller than the disk: we compare with the closed form at the radius of the disk of the same area.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">disk_triangles</span><span class="p">(</span><span class="n">n_rings</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Triangulated disk of radius a in the plane x3 = 0: the centre and n_rings rings</span>
+<span class="sd">    of 6k nodes, Delaunay triangles, counterclockwise seen from +e3."""</span>
+    <span class="n">pts</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_rings</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">pts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="n">a</span> <span class="o">/</span> <span class="n">n_rings</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">t</span><span class="p">)])</span>
+    <span class="n">xy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">pts</span><span class="p">)</span>
+    <span class="n">conn</span> <span class="o">=</span> <span class="n">Delaunay</span><span class="p">(</span><span class="n">xy</span><span class="p">)</span><span class="o">.</span><span class="n">simplices</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">d1</span><span class="p">,</span> <span class="n">d2</span> <span class="o">=</span> <span class="n">xy</span><span class="p">[</span><span class="n">conn</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]]</span> <span class="o">-</span> <span class="n">xy</span><span class="p">[</span><span class="n">conn</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]],</span> <span class="n">xy</span><span class="p">[</span><span class="n">conn</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]]</span> <span class="o">-</span> <span class="n">xy</span><span class="p">[</span><span class="n">conn</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]]</span>
+    <span class="n">clockwise</span> <span class="o">=</span> <span class="n">d1</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">d2</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">d1</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">d2</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span>
+    <span class="n">conn</span><span class="p">[</span><span class="n">clockwise</span><span class="p">]</span> <span class="o">=</span> <span class="n">conn</span><span class="p">[</span><span class="n">clockwise</span><span class="p">][:,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">xy</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">xy</span><span class="p">))],</span> <span class="n">conn</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">penny</span><span class="p">(</span><span class="n">n_rings</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""BEMatrix, right-hand side, exact opening at the collocation points."""</span>
+    <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span> <span class="o">=</span> <span class="n">disk_triangles</span><span class="p">(</span><span class="n">n_rings</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">bw</span><span class="o">.</span><span class="n">BEMatrix</span><span class="p">(</span><span class="s2">"3DT0-H"</span><span class="p">,</span> <span class="n">coor</span><span class="p">,</span> <span class="n">conn</span><span class="p">,</span> <span class="p">[</span><span class="n">E</span><span class="p">,</span> <span class="n">nu</span><span class="p">],</span> <span class="n">max_leaf_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">eta</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">eps_aca</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span>
+                    <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">normals</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">get_element_normals</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">normals</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>  <span class="c1"># every normal is +e3</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">coor</span><span class="p">[</span><span class="n">conn</span><span class="p">]</span>
+    <span class="n">area</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">v</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">v</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">v</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">a_eq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">area</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>  <span class="c1"># radius of the disk of the same area</span>
+    <span class="c1"># pressure p on the faces: H . DD = -p e3, written in the local frames of the elements</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="o">-</span><span class="n">H</span><span class="o">.</span><span class="n">convert_to_local</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">p</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">conn</span><span class="p">)))</span>
+    <span class="n">xc</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">getCollocationPoints</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">width_penny</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">xc</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">xc</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">a_eq</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">nu</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">penny_error</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">dd</span><span class="p">,</span> <span class="n">w_exact</span><span class="p">):</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">convert_to_global</span><span class="p">(</span><span class="n">dd</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)[:,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w</span> <span class="o">-</span> <span class="n">w_exact</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">w_exact</span><span class="p">)</span>
+
+
+<span class="n">coor</span><span class="p">,</span> <span class="n">conn</span> <span class="o">=</span> <span class="n">disk_triangles</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">triplot</span><span class="p">(</span><span class="n">coor</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coor</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">conn</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"disk mesh, 8 rings (384 triangles)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/f4051a1a1bfa8b0a3b2053562c3c5c85870d783d8519ca59dfe1e1e5ea4d3373.png" src="../_images/f4051a1a1bfa8b0a3b2053562c3c5c85870d783d8519ca59dfe1e1e5ea4d3373.png" />
+</div>
+</div>
+<p>We compare the preconditioners on 16 rings (1’536 triangles, 4’608 unknowns) and 32 rings (6’144 triangles, 18’432 unknowns). For the ILU we also try two other choices of truncation: the whole near field (<code class="docutils literal notranslate"><span class="pre">radius=None,</span> <span class="pre">row_drop=0</span></code>) and the former default, the 1 % magnitude drop without a distance cut (<code class="docutils literal notranslate"><span class="pre">radius=None,</span> <span class="pre">row_drop=0.01</span></code>).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">CASES_3D</span> <span class="o">=</span> <span class="n">CASES</span> <span class="o">+</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"ilu (whole near field)"</span><span class="p">,</span> <span class="s2">"ilu"</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">row_drop</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s2">"ilu (1 </span><span class="si">% d</span><span class="s2">rop)"</span><span class="p">,</span> <span class="s2">"ilu"</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">row_drop</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)),</span>
+<span class="p">]</span>
+<span class="n">penny_runs</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">n_rings</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">):</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">w_exact</span> <span class="o">=</span> <span class="n">penny</span><span class="p">(</span><span class="n">n_rings</span><span class="p">)</span>
+    <span class="n">t_build</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">full_blocks</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">n_rings</span><span class="si">}</span><span class="s2"> rings: </span><span class="si">{</span><span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> unknowns, H-matrix built in </span><span class="si">{</span><span class="n">t_build</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s,"</span>
+          <span class="sa">f</span><span class="s2">" near field (</span><span class="si">{</span><span class="n">S</span><span class="o">.</span><span class="n">nnz</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> non-zeros per row) in </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+    <span class="n">penny_runs</span><span class="p">[</span><span class="n">n_rings</span><span class="p">]</span> <span class="o">=</span> <span class="n">compare</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">CASES_3D</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">dd</span><span class="p">:</span> <span class="n">penny_error</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">dd</span><span class="p">,</span> <span class="n">w_exact</span><span class="p">),</span>
+                                  <span class="p">{(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"gmres"</span><span class="p">):</span> <span class="mi">100</span><span class="p">,</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"bicgstab"</span><span class="p">):</span> <span class="mi">1000</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>16 rings: 4608 unknowns, H-matrix built in 0.08 s, near field (531 non-zeros per row) in 0.06 s
+preconditioner           method    conv.   iter. products solve(s) prec.(s)      error
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                     gmres     True       25       27    0.012    0.000  3.554e-02
+none                     bicgstab  True       15       31    0.011    0.000  3.554e-02
+jacobi                   gmres     True       30       32    0.014    0.002  3.554e-02
+jacobi                   bicgstab  True       15       31    0.011    0.002  3.554e-02
+block-jacobi             gmres     True       30       32    0.014    0.008  3.554e-02
+block-jacobi             bicgstab  True       15       31    0.012    0.008  3.554e-02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ilu                      gmres     True        9       10    0.009    0.302  3.554e-02
+ilu                      bicgstab  True        4        9    0.008    0.302  3.554e-02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ilu (whole near field)   gmres     True        7        8    0.012    0.352  3.554e-02
+ilu (whole near field)   bicgstab  True        4        8    0.010    0.352  3.554e-02
+ilu (1 % drop)           gmres     True       11       12    0.007    0.050  3.554e-02
+ilu (1 % drop)           bicgstab  True        7       14    0.007    0.050  3.554e-02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>32 rings: 18432 unknowns, H-matrix built in 0.50 s, near field (579 non-zeros per row) in 0.29 s
+preconditioner           method    conv.   iter. products solve(s) prec.(s)      error
+none                     gmres     True       49       52    0.114    0.000  1.903e-02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>none                     bicgstab  True       24       48    0.100    0.000  1.903e-02
+jacobi                   gmres     True       53       56    0.120    0.008  1.903e-02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>jacobi                   bicgstab  True       26       53    0.108    0.008  1.903e-02
+block-jacobi             gmres     True       53       56    0.123    0.038  1.903e-02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>block-jacobi             bicgstab  True       26       53    0.111    0.038  1.903e-02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ilu                      gmres     True       13       14    0.062    1.493  1.903e-02
+ilu                      bicgstab  True        7       15    0.060    1.493  1.903e-02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ilu (whole near field)   gmres     True       10       11    0.074    2.029  1.903e-02
+ilu (whole near field)   bicgstab  True        6       12    0.072    2.029  1.903e-02
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ilu (1 % drop)           gmres     True       18       19    0.059    0.238  1.903e-02
+ilu (1 % drop)           bicgstab  True       11       22    0.062    0.238  1.903e-02
+</pre></div>
+</div>
+</div>
+</div>
+<p>Measured (GMRES / BiCGStab iterations):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>preconditioner</p></th>
+<th class="head"><p>16 rings</p></th>
+<th class="head"><p>32 rings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>none</p></td>
+<td><p>25 / 15</p></td>
+<td><p>49 / 24</p></td>
+</tr>
+<tr class="row-odd"><td><p>Jacobi</p></td>
+<td><p>30 / 15</p></td>
+<td><p>53 / 26</p></td>
+</tr>
+<tr class="row-even"><td><p>block-Jacobi</p></td>
+<td><p>30 / 15</p></td>
+<td><p>53 / 26</p></td>
+</tr>
+<tr class="row-odd"><td><p>ILU, cut at 4 element sizes (default, <code class="docutils literal notranslate"><span class="pre">ilu</span></code>)</p></td>
+<td><p>9 / 4</p></td>
+<td><p>13 / 7</p></td>
+</tr>
+<tr class="row-even"><td><p>ILU, whole near field</p></td>
+<td><p>7 / 4</p></td>
+<td><p>10 / 6</p></td>
+</tr>
+<tr class="row-odd"><td><p>ILU, 1 % drop</p></td>
+<td><p>11 / 7</p></td>
+<td><p>18 / 11</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>The triangles of this mesh have nearly equal areas, so the diagonal of the near field is nearly constant, and Jacobi and block-Jacobi bring nothing (they even cost a few GMRES iterations).</p></li>
+<li><p>The default ILU (cut at 4 element sizes, no magnitude drop) needs 3 to 4 times fewer iterations than no preconditioner, and its iterations grow slowly with refinement (9 to 13 for GMRES when the element size is halved, against 25 to 49 without a preconditioner).</p></li>
+<li><p>The ILU of the whole near field takes a few iterations fewer, but its construction is slower and needs more memory (it keeps every near-field entry); the 1 % drop is cheaper to build and takes more iterations. These are the trade-offs reported in <code class="docutils literal notranslate"><span class="pre">docs/near_field_preconditioners.md</span></code> for cracks alone (e.g. 11, 9 and 16 iterations for a 16-ring mesh at a tighter tolerance).</p></li>
+<li><p><strong>On these crack-only 3D meshes, the ILU does not save time.</strong> Its construction (0.3 s at 16 rings, 1.5 s at 32 rings with the default cut, 2.1 s for the whole near field) exceeds the whole unpreconditioned solve (about 0.1 s at 32 rings, 49 products). It pays when the same operator is solved for many right-hand sides (the preconditioner is built once), when the unpreconditioned iterations are many (finer meshes, systems with a boundary), or when each product is expensive.</p></li>
+<li><p>The error on the opening, <span class="math notranslate nohighlight">\(3.6\times10^{-2}\)</span> at 16 rings and <span class="math notranslate nohighlight">\(1.9\times10^{-2}\)</span> at 32 rings, is again independent of the solver: first order, the error of the P0 elements at the front.</p></li>
+</ul>
+<p>The GMRES histories on 32 rings:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"none"</span><span class="p">,</span> <span class="s2">"jacobi"</span><span class="p">,</span> <span class="s2">"ilu"</span><span class="p">,</span> <span class="s2">"ilu (whole near field)"</span><span class="p">,</span> <span class="s2">"ilu (1 </span><span class="si">% d</span><span class="s2">rop)"</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">penny_runs</span><span class="p">[</span><span class="mi">32</span><span class="p">][</span><span class="n">label</span><span class="p">,</span> <span class="s2">"gmres"</span><span class="p">]</span><span class="o">.</span><span class="n">history</span><span class="p">,</span> <span class="s2">".-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"GMRES iteration"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"preconditioned relative residual"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"penny-shaped crack, 32 rings (3DT0, 18'432 unknowns)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/535f218d0b2d6e48108edfd6c9825cee452528401d9824d11a25d585572aaf4b.png" src="../_images/535f218d0b2d6e48108edfd6c9825cee452528401d9824d11a25d585572aaf4b.png" />
+</div>
+</div>
+</section>
+<section id="what-the-bigwham-documentation-says-beyond-cracks-alone">
+<h2>What the BigWham documentation says beyond cracks alone<a class="headerlink" href="#what-the-bigwham-documentation-says-beyond-cracks-alone" title="Link to this heading">#</a></h2>
+<p>The measurements above concern a crack alone, whose operator <span class="math notranslate nohighlight">\(\mathbb{E}_H\)</span> is dominated by its local part. For systems with a finite boundary (<code class="docutils literal notranslate"><span class="pre">ElasticSystem</span></code>, which also involves the single- and double-layer operators), the BigWham documentation (<code class="docutils literal notranslate"><span class="pre">docs/near_field_preconditioners.md</span></code>) reports:</p>
+<ul class="simple">
+<li><p><strong>In 3D</strong>, without the distance cut, the ILU of the near field stalled for displacement data (e.g. 380 GMRES iterations on a sphere with 1’280 triangles, against 46 for block-Jacobi). With the cut at 4 element sizes it beat block-Jacobi in every benchmark (e.g. 25 → 32 → 40 iterations on a crack in a box, against 98 → 235 → 340).</p></li>
+<li><p><strong>In 2D</strong>, no such cut is possible (the <span class="math notranslate nohighlight">\(\ln r\)</span> kernel is not definite under it), and the ILU of the 1 %-dropped near field degrades with refinement: on a disk with displacement data, 6 → 16 → 100 iterations from 64 to 1’024 segments, against 23 → 35 → 40 for block-Jacobi.</p></li>
+<li><p>Hence <code class="docutils literal notranslate"><span class="pre">ElasticSystem.solve</span></code> uses <code class="docutils literal notranslate"><span class="pre">M=&quot;auto&quot;</span></code>: the ILU in 3D and block-Jacobi in 2D.</p></li>
+</ul>
+<p>For the 2D crack alone, we measured the same trend (ILU: 8 → 28 → 259 GMRES iterations from 100 to 10’000 elements, with a restart of 20), but the ILU remained the fastest of the three preconditioners at every size. We have not tested systems with a boundary here.</p>
+</section>
+<section id="summary-choosing-a-solver-and-a-preconditioner">
+<h2>Summary: choosing a solver and a preconditioner<a class="headerlink" href="#summary-choosing-a-solver-and-a-preconditioner" title="Link to this heading">#</a></h2>
+<p>For cracks alone, the options measured here:</p>
+<ul class="simple">
+<li><p><strong>ILU (<code class="docutils literal notranslate"><span class="pre">M=&quot;ilu&quot;</span></code>)</strong>: the fewest iterations in every case, 2D and 3D. Costs: the construction (cheap in 2D, more than the whole solve on the 3D crack meshes above), the memory of the factors, and, in 2D, iterations that grow with refinement. With the defaults (<code class="docutils literal notranslate"><span class="pre">radius=&quot;auto&quot;</span></code>), 3D operators use the distance cut.</p></li>
+<li><p><strong>Block-Jacobi (<code class="docutils literal notranslate"><span class="pre">M=&quot;block-jacobi&quot;</span></code>)</strong> or <strong>Jacobi</strong>: almost free to build and to apply, and insensitive to the scaling of the unknowns; useful when the element sizes vary (graded meshes), useless on uniform meshes of a single crack, where the diagonal is constant. Block-Jacobi is the 2D default of <code class="docutils literal notranslate"><span class="pre">ElasticSystem</span></code>.</p></li>
+<li><p><strong>No preconditioner</strong>: only for small or well-conditioned problems; the iterations grow like <span class="math notranslate nohighlight">\(1/h\)</span> in 2D.</p></li>
+<li><p><strong>GMRES or BiCGStab</strong>: BiCGStab needs no restart parameter and little memory, but provides no residual history in <code class="docutils literal notranslate"><span class="pre">SolveInfo</span></code>; GMRES with a restart longer than SciPy’s default of 20 (e.g. <code class="docutils literal notranslate"><span class="pre">restart=100</span></code>) gave the fewest products in 2D. Both reach the same solution, within the tolerance.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./getting-started"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="bigwham_first_steps_griffith.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">First steps with BigWham: the 2D Griffith crack</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="crack_tips_and_sif.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Crack tips: tip correction and stress intensity factors</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bw-solve-and-solveinfo"><code class="docutils literal notranslate"><span class="pre">bw.solve</span></code> and <code class="docutils literal notranslate"><span class="pre">SolveInfo</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preconditioners-from-the-near-field">Preconditioners from the near field</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-a-griffith-crack">2D: a Griffith crack</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uniform-meshes-100-1-000-and-10-000-elements">Uniform meshes: 100, 1’000 and 10’000 elements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-gmres-restart-length">The GMRES restart length</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-graded-mesh-when-jacobi-helps">A graded mesh: when Jacobi helps</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-a-penny-shaped-crack">3D: a penny-shaped crack</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-bigwham-documentation-says-beyond-cracks-alone">What the BigWham documentation says beyond cracks alone</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary-choosing-a-solver-and-a-preconditioner">Summary: choosing a solver and a preconditioner</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Brice Lecampion
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>
+© Copyright 2025.
+</p>   
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
