@@ -260,6 +260,14 @@ For each notebook: run it with bigwham4py 2.0, then
   plane (z' == 0): on a tilted element round-off gives a finite one-sided
   value (documented rule, `kernel_conventions.md` §9.4).
 
+#### Found in step C, for BigWham
+- Triangle tip correction and mesh grading: on meshes strongly graded towards
+  the front (gmsh Threshold field, a/50 on the front to a/7 at 0.5a), K_I is
+  9-10 % too large (penny-shaped crack, `3DT0-H` and `HS-3DT0-H`, and the
+  half-penny); near-uniform meshes give 1.00-1.02. The calibration
+  (gamma_edge, gamma_vertex) assumes neighbours of similar size: worth a
+  sentence in the `bigwham4py.fracture` docstring.
+
 ## Step C: new examples
 
 Status: TBD to do, TBF exists elsewhere and to be finished, (B…) a BigWham
@@ -283,6 +291,14 @@ benchmark (`BigWham_dev/benchmarks/`) to start from.
   dislocation [TBD] (moved from the BigWham benchmarks, H1)
 - Penny-shaped crack parallel to the free surface, depth study [TBD]
 - Spherical cavity in a half space against Mogi [TBD] (F5)
+- Half-penny-shaped surface crack normal to the free surface, uniform
+  tension, `HS-3DT0-H`, K_I along the front against Tada et al. §28.1
+  [done: `half-space/half_penny_surface_crack.md`, 2026-12-15].
+  K_I / K_Tada 0.96-1.04, median within ~1 % (h = a/10 to a/28). Contours
+  of u1, u2, u3 on the free surface; stresses in the plane x1 = 0, zero
+  traction on x3 = 0 and on the crack faces. nu is not reported by Tada: nu = 0.3
+  adopted, as Frangi et al. (2002, §4.2). References added to
+  `references.bib`.
 
 ### bounded-bodies/2d
 - Circular cavity in an unbounded medium, anisotropic far field and internal
@@ -308,6 +324,10 @@ benchmark (`BigWham_dev/benchmarks/`) to start from.
 - Penny-shaped crack under internal pressure in a finite cube [TBD] (X1)
 - Penny-shaped crack intersecting a borehole [TBD]
 - Saw-cut cylindrical sample [TBD]
+- Semi-circular surface crack in a plate of finite size under tension,
+  nu = 0.3, against Raju & Newman (1979) and Frangi et al. (2002, §4.2:
+  H/a = b/a = 5, a/t = 0.4) [TBD]; finite-body counterpart of the half-penny
+  crack of `half-space/`
 
 ## Open questions
 

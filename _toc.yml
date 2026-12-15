@@ -46,6 +46,7 @@ parts:
   - caption: Half space
     chapters:
     - file: half-space/half_space_deep_penny_shaped_crack_tensile_T0.md
+    - file: half-space/half_penny_surface_crack.md
   - caption: Bodies with a boundary - 2D
     chapters:
     - file: bounded-bodies/2d/uniaxial_pull_2d.md
